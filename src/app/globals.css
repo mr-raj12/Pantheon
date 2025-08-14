@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "pricedown";
+  src: url("/pricedown.otf");
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -354,7 +359,7 @@ body {
   transition: all 0.4s ease;
   display: block;
   padding: 15px 0;
-  font-family: 'Arial', sans-serif;
+  font-family: 'pricedown', sans-serif;
 }
 
 .pantheon-nav-link:hover {
