@@ -9,10 +9,14 @@
     "lint": "next lint"
   },
   "dependencies": {
+<<<<<<< HEAD
     "@auth/prisma-adapter": "^2.10.0",
     "@gsap/react": "^2.1.2",
     "@prisma/client": "^6.14.0",
     "bcryptjs": "^3.0.2",
+=======
+    "@gsap/react": "^2.1.2",
+>>>>>>> 7f61c3ec91e895b52a2959376fa3a7dced10d010
     "gsap": "^3.13.0",
     "next": "15.4.6",
     "next-auth": "^4.24.11",
