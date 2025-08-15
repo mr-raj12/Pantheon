@@ -97,8 +97,8 @@ export default function PantheonHomepage() {
       },
     });
 
-    tl.set(heroMainContainerRef.current, { scale: 1.25 });
-    tl.to(heroMainContainerRef.current, { scale: 1, duration: 1 });
+    tl.set(heroMainContainerRef.current, { scale: 1 });
+    tl.to(heroMainContainerRef.current, { scale: 1.5, duration: 1 });
 
     tl.to(heroMainLogoRef.current, { opacity: 0, duration: 0.5 }, "<");
     tl.to(heroMainImageRef.current, { opacity: 0, duration: 0.9, ease: "power2.out" }, "<+=0.5");
@@ -206,7 +206,7 @@ export default function PantheonHomepage() {
         <div ref={hero1ContainerRef} className="w-full h-screen relative">
           <div
             ref={heroMainContainerRef}
-            className="w-full h-screen relative transform scale-125 bg-no-repeat bg-center bg-origin-content pb-[200px]"
+            className="w-full h-screen relative transform scale-100 bg-no-repeat bg-center bg-origin-content pb-[200px]"
             style={{
               backgroundImage: "url('/logo_white.svg')",
               backgroundSize: "1000vh",
@@ -297,7 +297,7 @@ export default function PantheonHomepage() {
               Tradition to Technology
             </h3>
             <p className="leading-tight text-[24px] md:text-[36px]">
-              Pantheon is the annual science and technology festival of Birla Institute of Technology, Mesra. It's a platform for students to showcase their technical skills and creativity through various events and workshops. The festival theme often revolves around "Science and Technology for Societal Development."
+              Pantheon is the annual science and technology festival of Birla Institute of Technology, Mesra. It&apos;s a platform for students to showcase their technical skills and creativity through various events and workshops. The festival theme often revolves around{" "}Science and Technology for Societal Development.
             </p>
           </div>
         </div>
