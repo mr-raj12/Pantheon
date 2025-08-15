@@ -7,6 +7,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useSession, signIn } from 'next-auth/react';
 
+
 interface NavigationProps {
   isOpen: boolean;
   onToggle: () => void;
@@ -130,14 +131,27 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
   return (
     <>
       {/* Hamburger Button */}
-      <button
-        ref={hamburgerRef}
-        onClick={onToggle}
-        className="fixed top-[30px] right-[30px] z-[1001] bg-transparent border-none cursor-pointer p-2.5 flex flex-col gap-1.5 md:top-5 md:right-5"
-      >
-        <span className="w-[30px] h-[3px] bg-white"></span>
-        <span className="w-[30px] h-[3px] bg-white"></span>
-        <span className="w-[30px] h-[3px] bg-white"></span>
+        <div
+        className="fixed top-[30px] left-[30px] z-[1001] bg-transparent border-none cursor-pointer p-2.5 gap-1.5 md:top-5 md:right-5"
+        >
+          <Image
+            src="/pantheon_logo_purple.png"
+            width={40}
+            height={40}
+          />
+        </div>
+        <button
+          ref={hamburgerRef}
+          onClick={onToggle}
+          className="flex w-full justify-around "
+        >
+        <div
+        className="fixed top-[40px] right-[30px] z-[1001] bg-transparent border-none cursor-pointer p-2.5 flex flex-col gap-1.5 md:top-5 md:right-5"
+        >
+          <span className="w-[30px] h-[3px] bg-white"></span>
+          <span className="w-[30px] h-[3px] bg-white"></span>
+          <span className="w-[30px] h-[3px] bg-white"></span>
+        </div>
       </button>
 
       {/* Navigation Overlay */}
@@ -150,12 +164,12 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
 
           {/* Left side - Image with radial gradient */}
           {/* Left side - Image with GTA VI style vignette radial gradient */}
-        <div className="flex-none md:flex-[0_0_50%] flex items-center justify-center relative overflow-hidden h-[35%] md:h-full">
-          {/* Enhanced Circular Gradient Background */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background: `
+          <div className="flex-none md:flex-[0_0_50%] flex items-center justify-center relative overflow-hidden h-[35%] md:h-full">
+            {/* Enhanced Circular Gradient Background */}
+            <div
+              className="absolute inset-0"
+              style={{
+                background: `
                 radial-gradient(
                 circle at 50% 50%,
                 rgba(200, 160, 90, 0.8) 0%,    /* dark golden center */
@@ -164,36 +178,36 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
                 rgba(120, 35, 85, 0.6) 60%,    /* dark magenta */
                 rgba(30, 25, 60, 0) 100%       /* fade to near-black edges */
               )`
-            }}
-          ></div>
+              }}
+            ></div>
 
-          {/* Image Preview */}
-          <div ref={previewRef} className="flex items-center justify-center relative z-[2] w-full h-full">
-            <div ref={imageWrapperRef} className="w-full h-full relative">
-              {imageSrc && (
-                <Image
-                  src={imageSrc}
-                  alt="Preview"
-                  fill
-                  priority
-                  className="object-cover brightness-[1.2] contrast-[1.1]"
-                />
-              )}
-              {!imageSrc && (
-                <div className="w-full h-full flex justify-center items-center">
+            {/* Image Preview */}
+            <div ref={previewRef} className="flex items-center justify-center relative z-[2] w-full h-full">
+              <div ref={imageWrapperRef} className="w-full h-full relative">
+                {imageSrc && (
                   <Image
-                    src={defaultImage}
+                    src={imageSrc}
                     alt="Preview"
-                    width={300}
-                    height={400}
+                    fill
                     priority
                     className="object-cover brightness-[1.2] contrast-[1.1]"
                   />
-                </div>
-              )}
+                )}
+                {!imageSrc && (
+                  <div className="w-full h-full flex justify-center items-center">
+                    <Image
+                      src={defaultImage}
+                      alt="Preview"
+                      width={300}
+                      height={400}
+                      priority
+                      className="object-cover brightness-[1.2] contrast-[1.1]"
+                    />
+                  </div>
+                )}
+              </div>
             </div>
           </div>
-        </div>
 
 
           {/* Right side - Menu Items */}
