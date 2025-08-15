@@ -12,7 +12,6 @@ import ScrollIndicator from './Homepage/ScrollIndicator';
 import ErrorBoundary from './ErrorBoundary';
 import type { HeroSectionRefs } from '@/types';
 import Footer from './Homepage/Footer'
-import Footer from './Homepage/Footer'
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
