@@ -11,11 +11,6 @@ const EventsSection = forwardRef<HTMLElement, SectionProps>(
   ({ id = 'events', className = '' }, ref) => {
     const [isLoading, setIsLoading] = useState(true);
     const [imageError, setImageError] = useState(false);
-    const [isNavOpen, setIsNavOpen] = useState(false);
-
-    const toggleNavigation = () => {
-      setIsNavOpen(!isNavOpen);
-    };
 
     useEffect(() => {
       // Simulate loading time for smooth experience
@@ -39,7 +34,7 @@ const EventsSection = forwardRef<HTMLElement, SectionProps>(
         ref={ref}
         className={`min-h-screen w-full relative flex items-center justify-center bg-gradient-to-br from-[#1c1829] via-[#1b1828] via-[#19172c] via-[#161520] via-[#14131c] via-[#121218] to-[#111117] ${className}`}
       >
-        <Navigation isOpen={isNavOpen} onToggle={toggleNavigation} />
+        <Navigation isOpen={false} onToggle={() => {}} />
         
         {/* Background decoration */}
         <div className="absolute inset-0 opacity-10">

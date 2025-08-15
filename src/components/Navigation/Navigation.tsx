@@ -41,10 +41,9 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
   const navItems = [
     { name: 'SIGN IN', href: '/auth/signin', img: "/events.jpg", type: 'cta' },
     { name: 'DEVS', href: '/devs', img: "/dev.webp", type: 'link' },
-    { name: 'CONTACT US', href: '/team', img: "/team.webp", type: 'link' },
     { name: session ?`HI,${session?.user?.name}` : 'SIGN IN', href: session ? '/dashboard' : '/auth/signin', img: "/events.jpg", type: 'cta' },
     { name: 'DEVS', href: '#hackquest', img: "/hackathon.jpeg", type: 'link' },
-    { name: 'CONTACT US', href: '#gallery', img: "/gallery.webp", type: 'link' },
+    { name: 'CONTACT', href: '#gallery', img: "/gallery.webp", type: 'link' },
     { name: 'TEAM', href: '#team', img: "/team.webp", type: 'link' },
   ];
 
@@ -204,9 +203,9 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
           {/* Right side - Menu Items */}
           <div className="flex-1 flex flex-col px-10 md:px-20 bg-slate-800">
             {/* Top navigation bar */}
-            <nav className="flex justify-evenly px-10 h-40  items-center py-8 border-b border-slate-700/50">
+            <nav className="flex justify-between items-center px-10 h-40 py-8 border-b border-slate-700/50">
               {/* Left side nav items */}
-              <div className="flex gap-8 items-center">
+              <div className="flex gap-6 md:gap-8 items-center">
                 {navItems.filter(item => item.type === 'link').map((item, index) => (
                   <Link
                     key={index}
@@ -222,7 +221,7 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
               </div>
 
               {/* Right side CTA */}
-              <div className="flex items-center">
+              <div className="flex items-center ml-8">
                 {/* Merged Authentication Button/User Display */}
                 {session ? (
                   <a
@@ -231,7 +230,7 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
                                shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out
                                before:absolute before:inset-0 before:rounded-full before:bg-black/20 
                                before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300
-                               overflow-hidden flex items-center gap-1 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-1 py-1"
+                               overflow-hidden flex items-center gap-2 md:gap-3 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-2 py-2 md:px-3 md:py-2"
                   >
                     {/* User Avatar */}
                     <div className="relative">
@@ -287,7 +286,7 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
                                shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out
                                before:absolute before:inset-0 before:rounded-full before:bg-black/20 
                                before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300
-                               overflow-hidden flex items-center gap-1 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-1 py-1"
+                               overflow-hidden flex items-center gap-2 md:gap-3 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-2 py-2 md:px-3 md:py-2"
                   >
                     {/* Guest Icon */}
                     <div className="w-8 h-8 bg-gradient-to-br from-slate-400 to-slate-600 rounded-full flex items-center justify-center">

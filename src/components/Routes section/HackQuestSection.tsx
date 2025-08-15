@@ -1,8 +1,7 @@
 'use client';
 
-import { forwardRef, useState } from 'react';
+import { forwardRef } from 'react';
 import Image from 'next/image';
-import Navigation from '../Navigation/Navigation';
 
 interface HackQuestSectionProps {
   id?: string;
@@ -10,19 +9,12 @@ interface HackQuestSectionProps {
 
 const HackQuestSection = forwardRef<HTMLElement, HackQuestSectionProps>(
   ({ id = 'hackathon' }, ref) => {
-    const [isNavOpen, setIsNavOpen] = useState<boolean>(false);
-
-    const toggleNavigation = () => {
-      setIsNavOpen(prev => !prev);
-    };
     return (
       <section
         id={id}
         ref={ref}
         className="min-h-screen w-full relative flex items-center justify-center bg-gradient-to-br from-[#1c1829] via-[#1b1828] via-[#19172c] via-[#161520] via-[#14131c] via-[#121218] to-[#111117]"
       >
-        <Navigation isOpen={isNavOpen} onToggle={toggleNavigation} />
-        
         {/* Background decoration */}
         <div className="absolute inset-0 opacity-10">
           <Image

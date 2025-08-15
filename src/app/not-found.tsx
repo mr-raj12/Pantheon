@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import Navigation from '@/components/Navigation/Navigation';
 
 export const metadata: Metadata = {
   title: '404 - Page Not Found | Pantheon 2025',
@@ -10,8 +9,6 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#1c1829] via-[#19172c] via-[#161520] via-[#14131c] via-[#121218] to-[#111117] flex items-center justify-center px-6 py-16 sm:py-20 md:py-24">
-      <Navigation isOpen={false} onToggle={() => {}} />
-      
       <div className="text-center max-w-4xl mx-auto space-y-12 sm:space-y-14 md:space-y-16 lg:space-y-20">
         
         {/* 404 Section */}
