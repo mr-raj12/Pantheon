@@ -32,7 +32,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
           style={{
             backgroundImage: "url('/logo_white.svg')",
             backgroundSize: "1000vh",
-            backgroundPosition: "50% 41.7%",
+            backgroundPosition: "50% 60%",
           }}
         >
           <div
@@ -62,14 +62,14 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
             ref={heroMainLogoRef}
             className="w-full h-screen absolute inset-0 z-[1] flex items-center justify-center gap-6 pointer-events-none"
           >
-            <Image
+            {/* <Image
               src="/pantheon_logo_purple.png"
               alt="Pantheon Emblem"
               width={200}
               height={200}
               className="h-[20vh] pb-14 w-auto object-contain"
               draggable={false}
-            />
+            /> */}
             <Image
               src="/logo_white.svg"
               alt="Pantheon Logo"

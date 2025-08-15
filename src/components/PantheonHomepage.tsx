@@ -120,7 +120,7 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
 
     tl.to(heroMainLogoRef.current, { opacity: 0, duration: 0.5 }, '<');
     tl.to(heroMainImageRef.current, { opacity: 0, duration: 0.9, ease: 'power2.out' }, '<+=0.5');
-    tl.to(heroMainContainerRef.current, { backgroundSize: '28vh', duration: 1.5 }, '<+=0.2');
+    tl.to(heroMainContainerRef.current, { backgroundSize: '40vh', duration: 1.5 }, '<+=0.2');
 
     tl.fromTo(
       heroTextRef.current,
@@ -253,10 +253,10 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
 
           <AboutSection hero2ContainerRef={hero2ContainerRef} />
 
+          <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
       </div>
       <Footer />
 
-      <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
     </div>
     </ErrorBoundary>
   );
