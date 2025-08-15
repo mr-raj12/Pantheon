@@ -5,7 +5,7 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from './Navigation';
-import ShinyLoader from './Loader'; // your SVG shiny loader component
+import ShinyLoader from './Loader/Loader'; // your SVG shiny loader component
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -19,7 +19,7 @@ export default function PantheonHomepage() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 1000); // 1s loader
+    }, 3000); // 3s loader
     return () => clearTimeout(timer);
   }, []);
 
@@ -39,7 +39,7 @@ export default function PantheonHomepage() {
   };
 
   useGSAP(() => {
-    if (isLoading) return; // ❗ Don't start GSAP animations until loader finishes
+    if (isLoading) return; 
 
     // First step
     gsap.from(heroMainContainerRef.current, {
@@ -55,8 +55,27 @@ export default function PantheonHomepage() {
       onComplete: () => {
         document.body.style.overflow = "visible";
         document.body.style.overflowX = "hidden";
+        gsap.to(containerRef.current, {
+          filter: "brightness(1)",
+          duration: 4.5,
+          ease: "power1.inOut"
+        });
       },
     });
+
+    gsap.fromTo(
+      containerRef.current,
+      { 
+        opacity: 0.7, 
+        filter: "brightness(0.5) saturate(0.8)" 
+      },
+      { 
+        opacity: 1, 
+        filter: "brightness(1) saturate(1)", 
+        duration: 4, 
+        ease: "power2.out"
+      }
+    );
 
     // Scroll Indicator
     const bounceTimeline = gsap.timeline({ repeat: -1, yoyo: true });
@@ -82,7 +101,7 @@ export default function PantheonHomepage() {
     tl.to(heroMainContainerRef.current, { scale: 1, duration: 1 });
 
     tl.to(heroMainLogoRef.current, { opacity: 0, duration: 0.5 }, "<");
-    tl.to(heroMainImageRef.current, { opacity: 0, duration: 0.9 }, "<+=0.5");
+    tl.to(heroMainImageRef.current, { opacity: 0, duration: 0.9, ease: "power2.out" }, "<+=0.5");
     tl.to(heroMainContainerRef.current, { backgroundSize: "28vh", duration: 1.5 }, "<+=0.2");
 
     tl.fromTo(
@@ -181,6 +200,7 @@ export default function PantheonHomepage() {
       <div
         ref={containerRef}
         className="min-h-screen relative bg-gradient-to-br from-[#1c1829] via-[#1b1828] via-[#19172c] via-[#161520] via-[#14131c] via-[#121218] to-[#111117]"
+        style={{ filter: "brightness(1.4)" }}
       >
         <div ref={overlayRef} className="fixed inset-0 bg-black z-[1] pointer-events-none" />
         <div ref={hero1ContainerRef} className="w-full h-screen relative">
@@ -193,8 +213,40 @@ export default function PantheonHomepage() {
               backgroundPosition: "50% 41.7%"
             }}
           >
-            <img ref={heroMainImageRef} className="w-full h-screen absolute inset-0 object-cover" draggable={false} src="/pantheon_hero.webp" alt="pantheon hero" />
-            <img ref={heroMainLogoRef} className="w-full h-screen absolute inset-0 z-[1] object-cover" draggable={false} src="/pantheon_logo_cut.webp" alt="pantheon logo" />
+            <div
+              ref={heroMainImageRef}
+              className="w-full h-screen absolute inset-0 flex"
+            >
+              {["/Copy of DSC_1826.jpg", "/_MG_0017.jpg", "/_DSC0044.jpg", "/_MG_2177.jpg"].map((src, i) => (
+                <div key={i} className="relative flex-1 overflow-hidden group">
+                  <img
+                    src={src}
+                    alt={`Hero ${i}`}
+                    className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105 brightness-25 group-hover:brightness-100"
+                    draggable={false}
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* Two side-by-side logo images */}
+            <div
+              ref={heroMainLogoRef}
+              className="w-full h-screen absolute inset-0 z-[1] flex items-center justify-center gap-6 pointer-events-none"
+            >
+              <img
+                src="/pantheon_logo_purple.png"
+                alt="Pantheon Emblem"
+                className="h-[20vh] object-contain"
+                draggable={false}
+              />
+              <img
+                src="/logo_white.svg"
+                alt="Pantheon Logo"
+                className="h-[20vh] object-contain"
+                draggable={false}
+              />
+            </div>
           </div>
 
           {/* Section 2 */}
@@ -230,19 +282,24 @@ export default function PantheonHomepage() {
           </div>
         </div>
 
+        {/* About Section */}
         <div
           ref={hero2ContainerRef}
-          className="w-full h-screen absolute inset-0 opacity-0 object-cover flex flex-col gap-8 justify-center items-start text-left px-8 lg:px-0 lg:max-w-[60%] lg:mx-auto invisible text-3xl lg:text-6xl"
+          className="absolute inset-0 flex justify-center items-center h-screen opacity-0 invisible"
           style={{
             backgroundImage: `radial-gradient(circle at 50% 200vh, rgba(255,214,135,0) 0, rgba(157,47,106,0.5) 90vh, rgba(157,47,106,0.8) 120vh, rgba(32,31,66,0) 150vh)`,
             WebkitTextFillColor: 'transparent',
             backgroundClip: 'text'
           }}
         >
-          <h3 className="text-4xl lg:text-6xl">Tradition to Technology</h3>
-          <p className="max-w-[90%] text-base lg:text-2xl">
-            Experience the convergence of ancient wisdom and cutting-edge innovation.
-          </p>
+          <div className="flex flex-col gap-6 text-left max-w-[900px] w-full [padding-left:40px!important] [padding-right:40px!important] md:px-12">
+            <h3 className="font-extrabold leading-[1.1] text-[56px] md:text-[79px]">
+              Tradition to Technology
+            </h3>
+            <p className="leading-tight text-[24px] md:text-[36px]">
+              Pantheon is the annual science and technology festival of Birla Institute of Technology, Mesra. It's a platform for students to showcase their technical skills and creativity through various events and workshops. The festival theme often revolves around "Science and Technology for Societal Development."
+            </p>
+          </div>
         </div>
 
         {/* Scroll Indicator */}
