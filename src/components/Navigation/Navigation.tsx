@@ -136,6 +136,7 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
         >
           <Image
             src="/pantheon_logo_purple.png"
+            alt='Pantheon logo'
             width={40}
             height={40}
           />

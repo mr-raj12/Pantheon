@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import type { Metadata } from 'next';
+import RouteLayout from '@/components/Layout/RouteLayout';
 
 export const metadata: Metadata = {
   title: '404 - Page Not Found | Pantheon 2025',
@@ -8,77 +10,117 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#1c1829] via-[#19172c] via-[#161520] via-[#14131c] via-[#121218] to-[#111117] flex items-center justify-center px-6 py-16 sm:py-20 md:py-24">
-      <div className="text-center max-w-4xl mx-auto space-y-12 sm:space-y-14 md:space-y-16 lg:space-y-20">
-        
-        {/* 404 Section */}
-        <div className="space-y-6 sm:space-y-8">
-          <h1
-            className="text-7xl sm:text-8xl md:text-9xl lg:text-[10rem] xl:text-[12rem] font-bold tracking-wider"
-            style={{
-              backgroundImage: `radial-gradient(circle at 50% 50%, rgb(255,213,133) 0%, rgb(247,77,82) 30%, rgb(145,42,105) 60%, rgba(32,31,66,0.8) 90%)`,
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-            }}
-          >
-            404
-          </h1>
-          <div className="w-24 sm:w-32 lg:w-40 h-1 bg-gradient-to-r from-[#ff6b9d] to-[#9d2f6a] mx-auto"></div>
-        </div>
+    <RouteLayout>
+      <div className="w-full h-screen relative overflow-hidden">
+        {/* Background with Pantheon logo watermark */}
+        <div
+          className="w-full h-screen absolute inset-0 bg-no-repeat bg-center bg-origin-content"
+          style={{
+            backgroundImage: "url('/logo_white.svg')",
+            backgroundSize: "800vh",
+            backgroundPosition: "50% 50%",
+            opacity: 0.03,
+          }}
+        />
 
-        {/* Message Section */}
-        <div className="space-y-8 sm:space-y-10 md:space-y-12">
-          <h2
-            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold tracking-wide leading-tight"
-            style={{
-              backgroundImage: `linear-gradient(135deg, #ffb0c4 0%, #ff6b9d 50%, #9d2f6a 100%)`,
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-            }}
-          >
-            Page Not Found
-          </h2>
-
-          <div className="max-w-2xl mx-auto space-y-5">
-            <p className="text-[#ffb0c4] text-lg sm:text-xl md:text-2xl leading-relaxed opacity-90">
-              The page you&apos;re looking for doesn&apos;t exist or has been moved.
-            </p>
-            <p className="text-[#ffb0c4] text-base sm:text-lg md:text-xl leading-relaxed opacity-75">
-              Let&apos;s get you back to exploring Pantheon 2025!
-            </p>
-          </div>
-        </div>
-        <br />
-
-        {/* Buttons Section */}
-        <div className="flex flex-col sm:flex-row gap-6 lg:gap-8 justify-center">
-          <Link
-            href="/"
-            className="bg-gradient-to-r from-[#ff6b9d] to-[#9d2f6a] text-white px-10 lg:px-14 py-4 lg:py-5 rounded-full font-semibold text-lg tracking-wide hover:shadow-lg hover:shadow-[#ff6b9d]/25 transition-all duration-300 hover:scale-105"
-          >
-            Back to Home
-          </Link>
-
-          <Link
-            href="/events"
-            className="border-2 border-[#ff6b9d] text-[#ff6b9d] px-8 lg:px-12 py-3 lg:py-4 rounded-full font-semibold text-lg tracking-wide hover:bg-[#ff6b9d] hover:text-white transition-all duration-300"
-          >
-            View Events
-          </Link>
-        </div>
-        <br />
-
-        {/* Decorative elements */}
-        <div className="flex justify-center items-center gap-3 sm:gap-4 lg:gap-6">
-          {[1, 2, 3].map((dot) => (
-            <div
-              key={dot}
-              className="w-2 h-2 sm:w-3 sm:h-3 lg:w-4 lg:h-4 rounded-full bg-gradient-to-r from-[#ff6b9d] to-[#9d2f6a] animate-pulse"
-              style={{ animationDelay: `${dot * 0.5}s` }}
-            />
+        {/* Hero images grid - darker overlay */}
+        <div className="w-full h-screen absolute inset-0 flex">
+          {[
+            "/Copy of DSC_1826.jpg",
+            "/_MG_0017.jpg",
+            "/_DSC0044.jpg",
+            "/_MG_2177.jpg",
+          ].map((src, i) => (
+            <div key={i} className="relative flex-1 overflow-hidden">
+              <Image
+                src={src}
+                alt={`Background ${i}`}
+                fill
+                className="object-cover brightness-[0.15] transition-all duration-700"
+                draggable={false}
+              />
+            </div>
           ))}
         </div>
+
+        {/* Dark overlay for better text readability */}
+        <div className="absolute inset-0 bg-black/40" />
+
+        {/* Main content */}
+        <div className="relative z-10 w-full h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
+
+
+          {/* 404 with gradient text effect */}
+          <div className="text-center mb-8 sm:mb-12">
+            <h1
+              className="text-8xl sm:text-9xl md:text-[10rem] lg:text-[12rem]s leading-[0.9] tracking-tight"
+              style={{
+                backgroundImage: `radial-gradient(circle at 50% 200vh, rgba(255,214,255,0) 0, rgba(178,102,255,0.8) 90vh, rgba(178,102,255,1) 120vh, rgba(255,102,178,0.8) 150vh)`,
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+                fontFamily: "pricedown"
+              }}
+            >
+              404
+            </h1>
+
+
+          </div>
+
+          {/* Error message */}
+          <div className="text-center mb-12 sm:mb-16 space-y-4">
+            <h2 className="text-[#ffb0c4] text-2xl sm:text-3xl md:text-4xl font-semibold uppercase tracking-wide" style={{fontFamily: "pricedown"}} >
+              Page Not Found
+            </h2>
+            <p className="text-[#ffb0c4] text-lg sm:text-xl md:text-2xl opacity-80 max-w-2xl mx-auto leading-relaxed " style={{fontFamily:"pricedown"}} >
+              The page you're looking for doesn't exist or another error occurred.
+            </p>
+          </div>
+
+          {/* Return home button with Pantheon styling */}
+          <div className="flex flex-col sm:flex-row gap-6 items-center justify-center">
+            <Link
+              href="/"
+              className="bg-gradient-to-r from-[#ff6b9d] to-[#9d2f6a] text-white px-10 sm:px-14 py-4 sm:py-5 rounded-full font-extralight text-lg sm:text-xl tracking-wide hover:shadow-lg hover:shadow-[#ff6b9d]/25 transition-all duration-300 hover:scale-105 uppercase  "
+              style={{fontFamily: "pricedown"}}
+            >
+              Return Home
+            </Link>
+
+            <Link
+              href="/events"
+              className="border-2 border-[#ff6b9d] text-[#ff6b9d] px-8 sm:px-12 py-3 sm:py-4 rounded-full font-extralight text-lg sm:text-xl tracking-wide hover:bg-[#ff6b9d] hover:text-white transition-all duration-300 uppercase"
+              style={{fontFamily: "pricedown"}}
+            >
+              View Events
+            </Link>
+          </div>
+
+
+          {/* Date text in similar style to hero */}
+          <div className="absolute bottom-8 sm:bottom-12 left-0 right-0">
+            <h3
+              className="text-[#ffb0c4] text-center uppercase text-2xl sm:text-3xl md:text-4xl leading-[0.9] opacity-60"
+              style={{
+                backgroundImage: `radial-gradient(circle at 50% 200vh, rgba(255,214,135,0) 0, rgba(157,47,106,0.5) 90vh, rgba(157,47,106,0.8) 120vh, rgba(32,31,66,0) 150vh)`,
+                WebkitTextFillColor: "transparent",
+                backgroundClip: "text",
+              }}
+            >
+              Pantheon 2025
+            </h3>
+          </div>
+        </div>
+
+        {/* Decorative gradient overlay */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: `radial-gradient(circle at 50% 50%, transparent 0%, rgba(157,47,106,0.1) 70%, rgba(32,31,66,0.2) 100%)`
+          }}
+        />
       </div>
-    </div>
+
+    </RouteLayout>
   );
 }
