@@ -1,4 +1,5 @@
 import DevsSection from "@/components/Routes section/DevsSection";
+import RouteLayout from "@/components/Layout/RouteLayout";
 
 export const metadata = {
   title: "Developers - Pantheon 2025",
@@ -6,5 +7,9 @@ export const metadata = {
 };
 
 export default function DevsPage() {
-  return <DevsSection />;
+  return (
+    <RouteLayout>
+      <DevsSection />
+    </RouteLayout>
+  );
 }

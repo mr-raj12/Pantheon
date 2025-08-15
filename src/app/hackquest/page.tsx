@@ -1,4 +1,5 @@
 import HackQuestSection from "@/components/Routes section/HackQuestSection";
+import RouteLayout from "@/components/Layout/RouteLayout";
 
 export const metadata = {
   title: "HackQuest - Pantheon 2025",
@@ -6,5 +7,9 @@ export const metadata = {
 };
 
 export default function HackQuestPage() {
-  return <HackQuestSection />;
+  return (
+    <RouteLayout>
+      <HackQuestSection />
+    </RouteLayout>
+  );
 }

@@ -1,4 +1,5 @@
 import SponsorsSection from "@/components/Routes section/SponsorsSection";
+import RouteLayout from "@/components/Layout/RouteLayout";
 
 export const metadata = {
   title: "Sponsors - Pantheon 2025",
@@ -6,5 +7,9 @@ export const metadata = {
 };
 
 export default function SponsorsPage() {
-  return <SponsorsSection />;
+  return (
+    <RouteLayout>
+      <SponsorsSection />
+    </RouteLayout>
+  );
 }

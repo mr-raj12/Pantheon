@@ -1,4 +1,5 @@
 import GallerySection from "@/components/Routes section/GallerySection";
+import RouteLayout from "@/components/Layout/RouteLayout";
 
 export const metadata = {
   title: "Gallery - Pantheon 2025",
@@ -6,5 +7,9 @@ export const metadata = {
 };
 
 export default function GalleryPage() {
-  return <GallerySection />;
+  return (
+    <RouteLayout>
+      <GallerySection />
+    </RouteLayout>
+  );
 }

@@ -1,4 +1,5 @@
 import TeamSection from "@/components/Routes section/TeamSection";
+import RouteLayout from "@/components/Layout/RouteLayout";
 
 export const metadata = {
   title: "Team - Pantheon 2025",
@@ -6,5 +7,9 @@ export const metadata = {
 };
 
 export default function TeamPage() {
-  return <TeamSection />;
+  return (
+    <RouteLayout>
+      <TeamSection />
+    </RouteLayout>
+  );
 }

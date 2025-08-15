@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import { forwardRef } from 'react';
 import Image from 'next/image';
-import Navigation from '../Navigation/Navigation';
 import { LoadingSpinner } from '../LoadingPage';
 import type { SectionProps } from '@/types';
 
@@ -34,8 +33,6 @@ const EventsSection = forwardRef<HTMLElement, SectionProps>(
         ref={ref}
         className={`min-h-screen w-full relative flex items-center justify-center bg-gradient-to-br from-[#1c1829] via-[#1b1828] via-[#19172c] via-[#161520] via-[#14131c] via-[#121218] to-[#111117] ${className}`}
       >
-        <Navigation isOpen={false} onToggle={() => {}} />
-        
         {/* Background decoration */}
         <div className="absolute inset-0 opacity-10">
           {!imageError && (
