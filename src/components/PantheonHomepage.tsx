@@ -11,6 +11,7 @@ import AboutSection from './Homepage/AboutSection';
 import ScrollIndicator from './Homepage/ScrollIndicator';
 import ErrorBoundary from './ErrorBoundary';
 import type { HeroSectionRefs } from '@/types';
+import Footer from './Homepage/Footer'
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -256,5 +257,10 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
         </div>
       </div>
     </ErrorBoundary>
+      </div>
+      <Footer />
+
+      <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
+    </div>
   );
 }
