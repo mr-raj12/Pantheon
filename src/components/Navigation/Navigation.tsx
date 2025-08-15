@@ -37,7 +37,7 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
   ];
 
   const navItems = [
-    { name: session ? `HI,${session?.user?.name}` : 'SIGN IN', href: session ? '/dashboard' : '/auth/signin', img: "/events.jpg", type: 'cta' },
+    { name: session ? `HI,${session?.user?.name}` : 'SIGN IN', href: session ? '/' : '/auth/signin', img: "/events.jpg", type: 'cta' },
     { name: 'DEVS', href: '#hackquest', img: "/hackathon.jpeg", type: 'link' },
     { name: 'CONTACT US', href: '#gallery', img: "/gallery.webp", type: 'link' },
     { name: 'TEAM', href: '#team', img: "/team.webp", type: 'link' },
@@ -217,7 +217,7 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
               {/* CTA */}
               <div className="flex items-center">
                 {session ? (
-                  <a href="/dashboard" className="group relative rounded-full font-semibold text-sm tracking-wide shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out before:absolute before:inset-0 before:rounded-full before:bg-black/20 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 overflow-hidden flex items-center gap-1 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-1 py-1">
+                  <a href="/team" className="group relative rounded-full font-semibold text-sm tracking-wide shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out before:absolute before:inset-0 before:rounded-full before:bg-black/20 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 overflow-hidden flex items-center gap-1 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-1 py-1">
                     {session.user?.image ? (
                       <Image
                         src={session.user.image}
@@ -243,7 +243,7 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
                     </svg>
                   </a>
                 ) : (
-                  <button onClick={() => signIn("google", { callbackUrl: "/dashboard" })} className="group relative rounded-full font-semibold text-sm tracking-wide shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out before:absolute before:inset-0 before:rounded-full before:bg-black/20 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 overflow-hidden flex items-center gap-1 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-1 py-1">
+                  <button onClick={() => signIn("google", { callbackUrl: "/" })} className="group relative rounded-full font-semibold text-sm tracking-wide shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out before:absolute before:inset-0 before:rounded-full before:bg-black/20 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 overflow-hidden flex items-center gap-1 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-1 py-1">
                     <div className="w-8 h-8 bg-gradient-to-br from-slate-400 to-slate-600 rounded-full flex items-center justify-center">
                       <svg className="w-4 h-4 text-slate-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
