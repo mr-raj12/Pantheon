@@ -334,6 +334,7 @@ import ShinyLoader from './Loader/Loader';
 import HeroSection from './Homepage/HeroSection';
 import AboutSection from './Homepage/AboutSection';
 import ScrollIndicator from './Homepage/ScrollIndicator';
+import Footer from './Homepage/Footer'
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -541,8 +542,10 @@ export default function PantheonHomepage() {
 
         <AboutSection hero2ContainerRef={hero2ContainerRef} />
 
-        <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
       </div>
+      <Footer />
+
+      <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
     </div>
   );
 }
