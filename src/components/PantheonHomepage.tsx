@@ -253,10 +253,6 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
 
           <AboutSection hero2ContainerRef={hero2ContainerRef} />
 
-          <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
-        </div>
-      </div>
-    </ErrorBoundary>
       </div>
       <Footer />
 
