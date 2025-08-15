@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import Image from 'next/image';
+import Link from 'next/link';
 
 interface NavigationProps {
   isOpen: boolean;
@@ -26,18 +27,18 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
   const [imageSrc, setImageSrc] = useState('');
 
   const menuItems = [
-    { name: 'EVENTS', href: '#events', img: "/events.jpg" },
-    { name: 'HACKQUEST', href: '#hackquest', img: "/hackathon.jpeg" },
-    { name: 'GALLERY', href: '#gallery', img: "/gallery.webp" },
-    { name: 'TEAM', href: '#team', img: "/team.webp" },
-    { name: 'SPONSORS', href: '#sponsors', img: "/sponsor.jpg" },
-    { name: 'DEVS', href: '#devs', img: "/dev.webp" },
+    { name: 'EVENTS', href: '/events', img: "/events.jpg" },
+    { name: 'HACKQUEST', href: '/hackquest', img: "/hackathon.jpeg" },
+    { name: 'GALLERY', href: '/gallery', img: "/gallery.webp" },
+    { name: 'TEAM', href: '/team', img: "/team.webp" },
+    { name: 'SPONSORS', href: '/sponsors', img: "/sponsor.jpg" },
+    { name: 'DEVS', href: '/devs', img: "/dev.webp" },
   ];
 
   const navItems = [
-    { name: 'SIGN IN', href: '#events', img: "/events.jpg", type: 'cta' },
-    { name: 'DEVS', href: '#hackquest', img: "/hackathon.jpeg", type: 'link' },
-    { name: 'CONTACT US', href: '#gallery', img: "/gallery.webp", type: 'link' },
+    { name: 'SIGN IN', href: '/auth/signin', img: "/events.jpg", type: 'cta' },
+    { name: 'DEVS', href: '/devs', img: "/dev.webp", type: 'link' },
+    { name: 'CONTACT US', href: '/team', img: "/team.webp", type: 'link' },
     { name: 'TEAM', href: '#team', img: "/team.webp", type: 'link' },
   ];
 
@@ -202,7 +203,7 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
               {/* Left side nav items */}
               <div className="flex gap-8 items-center">
                 {navItems.filter(item => item.type === 'link').map((item, index) => (
-                  <a
+                  <Link
                     key={index}
                     href={item.href}
                     className="group relative text-slate-300 text-sm md:text-base font-light tracking-[1.5px] uppercase 
@@ -211,14 +212,14 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
                     {item.name}
                     <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-gradient-to-r from-amber-400 to-amber-200 
                                    group-hover:w-full transition-all duration-300 ease-out"></span>
-                  </a>
+                  </Link>
                 ))}
               </div>
 
               {/* Right side CTA */}
               <div className="flex items-center">
                 {navItems.filter(item => item.type === 'cta').map((item, index) => (
-                  <a
+                  <Link
                     key={index}
                     href={item.href}
                     className="group relative bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-400 
@@ -240,20 +241,22 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                       </svg>
                     </span>
-                  </a>
+                  </Link>
                 ))}
               </div>
             </nav>
 
             {/* Menu items list */}
             <div className="flex-1 flex flex-col items-center justify-center">
+              <h2 id="nav-heading" className="sr-only">Main Navigation</h2>
               <ul
                 ref={menuItemsRef}
                 className="flex flex-col w-full max-w-sm pl-5 md:pl-[60px]"
+                role="list"
               >
                 {menuItems.map((item, index) => (
                   <li key={index}>
-                    <a
+                    <Link
                       onMouseEnter={() => handleMouseEnter(item.img)}
                       onMouseLeave={handleMouseLeave}
                       href={item.href}
@@ -263,7 +266,7 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
                       style={{ fontFamily: '"pricedown", sans-serif' }}
                     >
                       {item.name}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
