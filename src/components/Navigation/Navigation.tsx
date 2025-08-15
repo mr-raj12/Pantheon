@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import Image from 'next/image';
+import { useSession, signIn } from 'next-auth/react';
 
 interface NavigationProps {
   isOpen: boolean;
@@ -11,6 +12,7 @@ interface NavigationProps {
 }
 
 export default function Navigation({ isOpen, onToggle }: NavigationProps) {
+  const { data: session } = useSession();
   const navOverlayRef = useRef<HTMLDivElement>(null);
   const navContentRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
@@ -35,7 +37,7 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
   ];
 
   const navItems = [
-    { name: 'SIGN IN', href: '#events', img: "/events.jpg", type: 'cta' },
+    { name: session ?`HI,${session?.user?.name}` : 'SIGN IN', href: session ? '/dashboard' : '/auth/signin', img: "/events.jpg", type: 'cta' },
     { name: 'DEVS', href: '#hackquest', img: "/hackathon.jpeg", type: 'link' },
     { name: 'CONTACT US', href: '#gallery', img: "/gallery.webp", type: 'link' },
     { name: 'TEAM', href: '#team', img: "/team.webp", type: 'link' },
@@ -55,7 +57,6 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
       .to(navOverlayRef.current, { x: '0%', duration: 0.6, ease: 'power3.inOut' })
       .to(previewRef.current, { x: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, '-=0.3')
       .to(menuItemsRef.current?.children || [], { x: 0, opacity: 1, duration: 0.4, stagger: 0.1, ease: 'power3.out' }, '-=0.2');
-
     return () => {
       tl.current?.kill();
     };
@@ -217,31 +218,106 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
 
               {/* Right side CTA */}
               <div className="flex items-center">
-                {navItems.filter(item => item.type === 'cta').map((item, index) => (
+                {/* Merged Authentication Button/User Display */}
+                {session ? (
                   <a
-                    key={index}
-                    href={item.href}
-                    className="group relative bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-400 
-                               text-slate-900 px-10 py-2.5 rounded-full font-semibold text-sm tracking-wide 
-                               shadow-lg shadow-amber-500/25 hover:shadow-xl hover:shadow-amber-500/40
-                               hover:scale-105 transform transition-all duration-300 ease-out
-                               before:absolute before:inset-0 before:rounded-full before:bg-white/20 
+                    href="/dashboard"
+                    className="group relative rounded-full font-semibold text-sm tracking-wide 
+                               shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out
+                               before:absolute before:inset-0 before:rounded-full before:bg-black/20 
                                before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300
-                               overflow-hidden"
+                               overflow-hidden flex items-center gap-1 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-8 py-4"
                   >
-                    <span className="relative z-10 flex items-center justify-center gap-2 h-10 w-30 text-center ">
-                      {item.name}
+                    {/* User Avatar */}
+                    <div className="relative">
+                      {session.user?.image ? (
+                        <Image
+                          src={session.user.image}
+                          alt={session.user.name || 'User'}
+                          width={32}
+                          height={32}
+                          className="rounded-full border-2 border-green-400"
+                        />
+                      ) : (
+                        <div className="w-8 h-8 bg-gradient-to-br from-amber-400 to-yellow-400 rounded-full flex items-center justify-center">
+                          <svg 
+                            className="w-4 h-4 text-slate-900" 
+                            fill="none" 
+                            viewBox="0 0 24 24" 
+                            stroke="currentColor"
+                          >
+                            <path 
+                              strokeLinecap="round" 
+                              strokeLinejoin="round" 
+                              strokeWidth={2} 
+                              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" 
+                            />
+                          </svg>
+                        </div>
+                      )}
+                      <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-400 rounded-full animate-pulse border-2 border-slate-800"></div>
+                    </div>
+                    
+                    {/* User Info */}
+                    <div className="flex flex-col">
+                      <span className="text-sm text-slate-900 font-semibold">
+                        {(session.user?.name?.split(' ')[0]) || session.user?.email}
+                      </span>
+                    </div>
+                    
+                    {/* Arrow Icon */}
+                    <svg 
+                      className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform duration-300" 
+                      fill="none" 
+                      viewBox="0 0 24 24" 
+                      stroke="currentColor"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </a>
+                ) : (
+                  <button
+                    onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
+                    className="group relative rounded-full font-semibold text-sm tracking-wide 
+                               shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out
+                               before:absolute before:inset-0 before:rounded-full before:bg-black/20 
+                               before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300
+                               overflow-hidden flex items-center gap-1 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-6 py-3"
+                  >
+                    {/* Guest Icon */}
+                    <div className="w-8 h-8 bg-gradient-to-br from-slate-400 to-slate-600 rounded-full flex items-center justify-center">
                       <svg 
-                        className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform duration-300" 
+                        className="w-4 h-4 text-slate-200" 
                         fill="none" 
                         viewBox="0 0 24 24" 
                         stroke="currentColor"
                       >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                        <path 
+                          strokeLinecap="round" 
+                          strokeLinejoin="round" 
+                          strokeWidth={2} 
+                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" 
+                        />
                       </svg>
-                    </span>
-                  </a>
-                ))}
+                    </div>
+                    
+                    {/* Sign In Text */}
+                    <div className="flex flex-col">
+                      <span className="text-xs font-medium text-slate-600">Guest</span>
+                      <span className="text-xs text-slate-900 font-semibold">SIGN IN</span>
+                    </div>
+                    
+                    {/* Arrow Icon */}
+                    <svg 
+                      className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform duration-300" 
+                      fill="none" 
+                      viewBox="0 0 24 24" 
+                      stroke="currentColor"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                )}
               </div>
             </nav>
 
