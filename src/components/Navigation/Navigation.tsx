@@ -226,7 +226,7 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
                                shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out
                                before:absolute before:inset-0 before:rounded-full before:bg-black/20 
                                before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300
-                               overflow-hidden flex items-center gap-1 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-8 py-4"
+                               overflow-hidden flex items-center gap-1 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-1 py-1"
                   >
                     {/* User Avatar */}
                     <div className="relative">
@@ -282,7 +282,7 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
                                shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out
                                before:absolute before:inset-0 before:rounded-full before:bg-black/20 
                                before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300
-                               overflow-hidden flex items-center gap-1 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-6 py-3"
+                               overflow-hidden flex items-center gap-1 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-1 py-1"
                   >
                     {/* Guest Icon */}
                     <div className="w-8 h-8 bg-gradient-to-br from-slate-400 to-slate-600 rounded-full flex items-center justify-center">
