@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSession, signIn } from 'next-auth/react';
+import Link from 'next/link';
 
 interface NavigationProps {
   isOpen: boolean;

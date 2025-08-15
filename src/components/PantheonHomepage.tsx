@@ -262,5 +262,6 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
 
       <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
     </div>
+    </ErrorBoundary>
   );
 }
