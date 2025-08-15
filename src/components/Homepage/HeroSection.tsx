@@ -4,15 +4,13 @@ import { useRef, forwardRef } from "react";
 import Image from "next/image";
 
 interface HeroSectionProps {
-  heroMainContainerRef: React.RefObject<HTMLDivElement>;
-  heroMainLogoRef: React.RefObject<HTMLDivElement>;
-  heroMainImageRef: React.RefObject<HTMLDivElement>;
-  heroTextRef: React.RefObject<HTMLHeadingElement>;
-  heroTextLogoRef: React.RefObject<HTMLDivElement>;
-  hero1ContainerRef: React.RefObject<HTMLDivElement>;
+  heroMainContainerRef: React.RefObject<HTMLDivElement|null>;
+  heroMainLogoRef: React.RefObject<HTMLDivElement|null>;
+  heroMainImageRef: React.RefObject<HTMLDivElement|null>;
+  heroTextRef: React.RefObject<HTMLHeadingElement|null>;
+  heroTextLogoRef: React.RefObject<HTMLDivElement|null>;
+  hero1ContainerRef: React.RefObject<HTMLDivElement|null>;
 }
-
-
 
 const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
   (
@@ -62,7 +60,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
           {/* Two side-by-side logo images */}
           <div
             ref={heroMainLogoRef}
-            className="w-full h-screen absolute inset-0 z-[1] flex items-center justify-evenly gap-6 pointer-events-none"
+            className="w-full h-screen absolute inset-0 z-[1] flex items-center justify-center gap-6 pointer-events-none"
           >
             <Image
               src="/pantheon_logo_purple.png"

@@ -425,8 +425,8 @@ export default function PantheonHomepage() {
       },
     });
 
-    tl.set(heroMainContainerRef.current, { scale: 1 });
-    tl.to(heroMainContainerRef.current, { scale: 1.5, duration: 1 });
+    tl.set(heroMainContainerRef.current, { scale: 1.25 });
+    tl.to(heroMainContainerRef.current, { scale: 1, duration: 1 });
 
     tl.to(heroMainLogoRef.current, { opacity: 0, duration: 0.5 }, '<');
     tl.to(heroMainImageRef.current, { opacity: 0, duration: 0.9, ease: 'power2.out' }, '<+=0.5');
