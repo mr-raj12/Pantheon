@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useSession, signIn } from 'next-auth/react';
 
 interface NavigationProps {
