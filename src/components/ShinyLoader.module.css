@@ -1,6 +1,7 @@
 .loader {
   position: relative;
   display: inline-block;
+  background: #ff4f81;
   overflow: hidden; /* Keeps shine inside image bounds */
 }
 
