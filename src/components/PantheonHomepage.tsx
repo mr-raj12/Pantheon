@@ -233,7 +233,7 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
   return (
     <ErrorBoundary>
       <div className={className}>
-        <Navigation isOpen={isNavOpen} onToggle={toggleNavigation} />
+        <Navigation isOpen={isNavOpen} setIsOpen={setIsNavOpen} onToggle={toggleNavigation} />
 
         <div
           ref={containerRef}
