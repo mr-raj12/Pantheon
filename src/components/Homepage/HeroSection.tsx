@@ -25,7 +25,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
     ref
   ) => {
     return (
-      <div ref={hero1ContainerRef} className="w-full h-screen relative">
+      <div ref={hero1ContainerRef} id="hero" className="w-full h-screen relative">
         <div
           ref={heroMainContainerRef}
           className="w-full h-screen relative transform scale-100 bg-no-repeat bg-center bg-origin-content pb-[200px]"
@@ -97,7 +97,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
           <div>
             <h3
               ref={heroTextRef}
-              className="text-[#ffb0c4] text-center uppercase text-7xl lg:text-8xl leading-[0.9] w-full"
+              className="text-[#ffb0c4] text-center capitalize text-7xl lg:text-8xl leading-[0.9] w-full"
               style={{
                 backgroundImage: `radial-gradient(circle at 50% 200vh, rgba(255,214,135,0) 0, rgba(157,47,106,0.5) 90vh, rgba(157,47,106,0.8) 120vh, rgba(32,31,66,0) 150vh)`,
                 WebkitTextFillColor: "transparent",
@@ -106,11 +106,12 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
+                fontFamily : "pricedown"
               }}
             >
-              Sep 5 - 7
+              TRADITION TO
               <br />
-              2025
+              TECHNOLOGY
             </h3>
           </div>
         </div>

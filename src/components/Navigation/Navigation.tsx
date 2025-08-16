@@ -10,10 +10,11 @@ import { useSession, signIn } from 'next-auth/react';
 
 interface NavigationProps {
   isOpen: boolean;
+  setIsOpen: (isOpen: boolean) => void;
   onToggle: () => void;
 }
 
-export default function Navigation({ isOpen, onToggle }: NavigationProps) {
+export default function Navigation({ isOpen , setIsOpen , onToggle }: NavigationProps) {
   const { data: session } = useSession();
   const navOverlayRef = useRef<HTMLDivElement>(null);
   const navContentRef = useRef<HTMLDivElement>(null);
@@ -29,18 +30,18 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
   const [imageSrc, setImageSrc] = useState('');
 
   const menuItems = [
-    { name: 'EVENTS', href: '/events', img: "/events.jpg" },
     { name: 'HACKQUEST', href: '/hackquest', img: "/hackathon.jpeg" },
+    { name: 'EVENTS', href: '/events', img: "/events.jpg" },
     { name: 'GALLERY', href: '/gallery', img: "/gallery.webp" },
-    { name: 'TEAM', href: '/team', img: "/team.webp" },
+    // { name: 'TEAM', href: '/team', img: "/team.webp" },
     { name: 'SPONSORS', href: '/sponsors', img: "/sponsor.jpg" },
-    { name: 'DEVS', href: '/devs', img: "/dev.webp" },
+    { name: 'LEADERBOARD', href: '/leaderboard', img: "/dev.webp" },
   ];
 
   const navItems = [
     { name: session ? `HI,${session?.user?.name}` : 'SIGN IN', href: session ? '/' : '/auth/signin', img: "/events.jpg", type: 'cta' },
     { name: 'DEVS', href: '#hackquest', img: "/hackathon.jpeg", type: 'link' },
-    { name: 'CONTACT US', href: '#gallery', img: "/gallery.webp", type: 'link' },
+    { name: 'CONTACT US', href: '#contact', img: "/gallery.webp", type: 'link' },
     { name: 'TEAM', href: '#team', img: "/team.webp", type: 'link' },
   ];
 
@@ -133,13 +134,17 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
       {/* Hamburger Button */}
         <div
         className="fixed top-[30px] left-[30px] z-[1001] bg-transparent border-none cursor-pointer p-2.5 gap-1.5 md:top-5 md:right-5"
+        onClick={() => {setIsOpen(false) }}
         >
-          <Image
-            src="/pantheon_logo_purple.png"
-            alt='Pantheon logo'
-            width={40}
-            height={40}
-          />
+          <a href="#hero">
+            <Image
+              src="/pantheon_logo_purple.png"
+              alt='Pantheon logo'
+              
+              width={40}
+              height={40}
+            />
+          </a>
         </div>
         <button
           ref={hamburgerRef}
@@ -221,6 +226,7 @@ export default function Navigation({ isOpen, onToggle }: NavigationProps) {
                   <a
                     key={index}
                     href={item.href}
+                    onClick={()=> setIsOpen(!isOpen) }
                     className="group relative text-slate-300 text-sm md:text-base font-light tracking-[1.5px] uppercase hover:text-white transition-all duration-300 ease-out"
                   >
                     {item.name}

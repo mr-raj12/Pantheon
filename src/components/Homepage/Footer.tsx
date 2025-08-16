@@ -4,7 +4,7 @@ import React from 'react';
 
 const Footer = () => {
   return (
-    <footer className=" min-h-80 bg-[#14131c] bg-gradient-to-br from-[#1c1829] via-[#1b1828] via-[#19172c] via-[#161520] via-[#14131c] via-[#121218] to-[#111117] text-gray-300 py-12 px-6 border-t border-gray-800/30 flex justify-center "
+    <footer id='contact' className=" min-h-80 bg-[#14131c] bg-gradient-to-br from-[#1c1829] via-[#1b1828] via-[#19172c] via-[#161520] via-[#14131c] via-[#121218] to-[#111117] text-gray-300 py-12 px-6 border-t border-gray-800/30 flex justify-center "
     
     >
       <div className="w-10/12 max-w-7xl mx-auto flex flex-col justify-evenly ">
