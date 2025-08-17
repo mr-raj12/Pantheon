@@ -76,130 +76,130 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
         ease: 'power3.out',
       });
 
-    gsap.to(overlayRef.current, {
-      opacity: 0,
-      duration: 0.8,
-      ease: 'power3.out',
-      onComplete: () => {
-        document.body.style.overflow = 'visible';
-        document.body.style.overflowX = 'hidden';
-        gsap.to(containerRef.current, {
-          filter: 'brightness(1)',
-          duration: 4.5,
-          ease: 'power1.inOut',
-        });
-      },
-    });
-
-    gsap.fromTo(
-      containerRef.current,
-      {
-        opacity: 0.7,
-        filter: 'brightness(0.5) saturate(0.8)',
-      },
-      {
-        opacity: 1,
-        filter: 'brightness(1) saturate(1)',
-        duration: 4,
-        ease: 'power2.out',
-      }
-    );
-
-    // Scroll Indicator bounce
-    const bounceTimeline = gsap.timeline({ repeat: -1, yoyo: true });
-    bounceTimeline.to(scrollIndicatorRef.current, {
-      y: 0,
-      opacity: 0.6,
-      duration: 2.8,
-      ease: 'power1.inOut',
-    });
-
-    // Scroll animations
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: containerRef.current,
-        scrub: 2,
-        pin: true,
-        start: 'top top',
-        end: '+=2000',
-      },
-    });
-
-    tl.set(heroMainContainerRef.current, { scale: 1.25 });
-    tl.to(heroMainContainerRef.current, { scale: 1, duration: 1 });
-
-    tl.to(heroMainLogoRef.current, { opacity: 0, duration: 0.5 }, '<');
-    tl.to(heroMainImageRef.current, { opacity: 0, duration: 0.9, ease: 'power2.out' }, '<+=0.5');
-    tl.to(heroMainContainerRef.current, { backgroundSize: '40vh', duration: 1.5 }, '<+=0.2');
-
-    tl.fromTo(
-      heroTextRef.current,
-      {
-        backgroundImage: `radial-gradient(circle at 50% 200vh, rgba(255,214,135,0) 0, rgba(157,47,106,0.5) 90vh, rgba(157,47,106,0.8) 120vh, rgba(32,31,66,0) 150vh)`,
-      },
-      {
-        backgroundImage: `radial-gradient(circle at 50% 3.9575vh, rgb(255,213,133) 0vh, rgb(247,77,82) 50.011vh, rgb(145,42,105) 90.0183vh, rgba(32,31,66,0) 140.599vh)`,
-        duration: 3,
-      },
-      '<1.2'
-    );
-
-    tl.fromTo(
-      heroTextLogoRef.current,
-      {
+      gsap.to(overlayRef.current, {
         opacity: 0,
-        maskImage: `radial-gradient(circle at 50% 145.835%, rgb(0,0,0) 36.11%, rgba(0,0,0,0) 68.055%)`,
-      },
-      {
-        opacity: 1,
-        maskImage: `radial-gradient(circle at 50% 105.594%, rgb(0,0,0) 62.9372%, rgba(0,0,0,0) 81.4686%)`,
-        duration: 3,
-      },
-      '<0.2'
-    );
+        duration: 0.8,
+        ease: 'power3.out',
+        onComplete: () => {
+          document.body.style.overflow = 'visible';
+          document.body.style.overflowX = 'hidden';
+          gsap.to(containerRef.current, {
+            filter: 'brightness(1)',
+            duration: 4.5,
+            ease: 'power1.inOut',
+          });
+        },
+      });
 
-    tl.set(heroMainContainerRef.current, { opacity: 0 });
-    tl.to(hero1ContainerRef.current, { scale: 0.85, duration: 3 }, '<-=3');
+      gsap.fromTo(
+        containerRef.current,
+        {
+          opacity: 0.7,
+          filter: 'brightness(0.5) saturate(0.8)',
+        },
+        {
+          opacity: 1,
+          filter: 'brightness(1) saturate(1)',
+          duration: 4,
+          ease: 'power2.out',
+        }
+      );
 
-    tl.set(
-      hero1ContainerRef.current,
-      {
-        maskImage: `radial-gradient(circle at 50% 16.1137vh, rgb(0,0,0) 96.1949vh, rgba(0,0,0,0) 112.065vh)`,
-      },
-      '<+=2.1'
-    );
+      // Scroll Indicator bounce
+      const bounceTimeline = gsap.timeline({ repeat: -1, yoyo: true });
+      bounceTimeline.to(scrollIndicatorRef.current, {
+        y: 0,
+        opacity: 0.6,
+        duration: 2.8,
+        ease: 'power1.inOut',
+      });
 
-    tl.to(
-      hero1ContainerRef.current,
-      {
-        maskImage: `radial-gradient(circle at 50% -40vh, rgb(0,0,0) 0vh, rgba(0,0,0,0) 80vh)`,
-        duration: 2,
-      },
-      '<+=0.2'
-    );
+      // Scroll animations
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: containerRef.current,
+          scrub: 2,
+          pin: true,
+          start: 'top top',
+          end: '+=2000',
+        },
+      });
 
-    tl.to(heroTextLogoRef.current, { opacity: 0, duration: 2 }, '<1.5');
-    tl.set(hero1ContainerRef.current, { opacity: 0 });
-    tl.set(hero2ContainerRef.current, { visibility: 'visible' });
+      tl.set(heroMainContainerRef.current, { scale: 1.25 });
+      tl.to(heroMainContainerRef.current, { scale: 1, duration: 1 });
 
-    tl.to(hero2ContainerRef.current, { opacity: 1, duration: 3 }, '<+=0.2');
+      tl.to(heroMainLogoRef.current, { opacity: 0, duration: 0.5 }, '<');
+      tl.to(heroMainImageRef.current, { opacity: 0, duration: 0.9, ease: 'power2.out' }, '<+=0.5');
+      tl.to(heroMainContainerRef.current, { backgroundSize: '40vh', duration: 1.5 }, '<+=0.2');
 
-    tl.fromTo(
-      hero2ContainerRef.current,
-      {
-        backgroundImage: `radial-gradient(circle at 50% 200vh, rgba(255,214,135,0) 0, rgba(157,47,106,0.5) 90vh, rgba(157,47,106,0.8) 120vh, rgba(32,31,66,0) 150vh)`,
-      },
-      {
-        backgroundImage: `radial-gradient(circle at 50% 3.9575vh, rgb(255,213,133) 0vh, rgb(247,77,82) 50.011vh, rgb(145,42,105) 90.0183vh, rgba(32,31,66,0) 140.599vh)`,
-        duration: 3,
-      },
-      '<1.2'
-    );
+      tl.fromTo(
+        heroTextRef.current,
+        {
+          backgroundImage: `radial-gradient(circle at 50% 200vh, rgba(255,214,135,0) 0, rgba(157,47,106,0.5) 90vh, rgba(157,47,106,0.8) 120vh, rgba(32,31,66,0) 150vh)`,
+        },
+        {
+          backgroundImage: `radial-gradient(circle at 50% 3.9575vh, rgb(255,213,133) 0vh, rgb(247,77,82) 50.011vh, rgb(145,42,105) 90.0183vh, rgba(32,31,66,0) 140.599vh)`,
+          duration: 3,
+        },
+        '<1.2'
+      );
 
-    return () => {
-      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-      bounceTimeline?.kill();
-    };
+      tl.fromTo(
+        heroTextLogoRef.current,
+        {
+          opacity: 0,
+          maskImage: `radial-gradient(circle at 50% 145.835%, rgb(0,0,0) 36.11%, rgba(0,0,0,0) 68.055%)`,
+        },
+        {
+          opacity: 1,
+          maskImage: `radial-gradient(circle at 50% 105.594%, rgb(0,0,0) 62.9372%, rgba(0,0,0,0) 81.4686%)`,
+          duration: 3,
+        },
+        '<0.2'
+      );
+
+      tl.set(heroMainContainerRef.current, { opacity: 0 });
+      tl.to(hero1ContainerRef.current, { scale: 0.85, duration: 3 }, '<-=3');
+
+      tl.set(
+        hero1ContainerRef.current,
+        {
+          maskImage: `radial-gradient(circle at 50% 16.1137vh, rgb(0,0,0) 96.1949vh, rgba(0,0,0,0) 112.065vh)`,
+        },
+        '<+=2.1'
+      );
+
+      tl.to(
+        hero1ContainerRef.current,
+        {
+          maskImage: `radial-gradient(circle at 50% -40vh, rgb(0,0,0) 0vh, rgba(0,0,0,0) 80vh)`,
+          duration: 2,
+        },
+        '<+=0.2'
+      );
+
+      tl.to(heroTextLogoRef.current, { opacity: 0, duration: 2 }, '<1.5');
+      tl.set(hero1ContainerRef.current, { opacity: 0 });
+      tl.set(hero2ContainerRef.current, { visibility: 'visible' });
+
+      tl.to(hero2ContainerRef.current, { opacity: 1, duration: 3 }, '<+=0.2');
+
+      tl.fromTo(
+        hero2ContainerRef.current,
+        {
+          backgroundImage: `radial-gradient(circle at 50% 200vh, rgba(255,214,135,0) 0, rgba(157,47,106,0.5) 90vh, rgba(157,47,106,0.8) 120vh, rgba(32,31,66,0) 150vh)`,
+        },
+        {
+          backgroundImage: `radial-gradient(circle at 50% 3.9575vh, rgb(255,213,133) 0vh, rgb(247,77,82) 50.011vh, rgb(145,42,105) 90.0183vh, rgba(32,31,66,0) 140.599vh)`,
+          duration: 3,
+        },
+        '<1.2'
+      );
+
+      return () => {
+        ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+        bounceTimeline?.kill();
+      };
     } catch (error) {
       console.error('GSAP Animation Error:', error);
       setError('Animation failed to load');

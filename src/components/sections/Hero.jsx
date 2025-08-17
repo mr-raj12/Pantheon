@@ -32,24 +32,27 @@ const Hero = () => {
       .to('.scale-out', { scale: 1, ease: 'power1.inOut' })
       .to('.mask-wrapper', { maskSize, ease: 'power1.inOut' }, '<')
       .to('.mask-wrapper', { opacity: 0 })
-      .to('.overlay-logo', { opacity: 1, onComplete: () => {
-        gsap.to('.overlay-logo', { opacity: 0 });
-      } }, '<')
+      .to('.overlay-logo', {
+        opacity: 1, onComplete: () => {
+          gsap.to('.overlay-logo', { opacity: 0 });
+        }
+      }, '<')
       .to('.entrance-message', { duration: 1, ease: 'power1.inOut', maskImage: 'radial-gradient(circle at 50% 0vh, black 50%, transparent 100%)' }, '<')
   });
 
   return (
     <section className="hero-section">
       <div className="size-full mask-wrapper">
-        <img src="/images/hero-bg.webp" alt="background" className="scale-out" />
-        <img src="/images/hero-text.webp" alt="hero-logo" className="title-logo fade-out" />
-        <img  src="/images/watch-trailer.png" alt="trailer" className="trailer-logo fade-out" />
+        <img src="/saved/poster1.png" alt="background" className="scale-out h-full mx-auto" />
+        {/* <img src="/images/hero-text.webp" alt="hero-logo" className="title-logo fade-out" /> */}
+        {/* <img src="/saved/logo1.png" alt="hero-logo" className="title-logo fade-out" /> */}
+        <img src="/images/watch-trailer.png" alt="trailer" className="trailer-logo fade-out" />
         <div className="play-img fade-out">
           <img src="/images/play.png" alt="play" className="w-7 ml-1" />
         </div>
       </div>
 
-      <div>
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
         <img src="/images/big-hero-text.svg" alt="logo" className="size-full object-cover mask-logo" />
       </div>
 
