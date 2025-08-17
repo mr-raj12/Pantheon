@@ -30,6 +30,15 @@ const AboutSection = forwardRef<HTMLDivElement, AboutSectionProps>(
             events and workshops. The festival theme often revolves around{' '}
             Science and Technology for Societal Development.
           </p>
+          
+          <div className="mt-8">
+            <a
+              href="/gta6"
+              className="inline-block bg-gradient-to-r from-[#ff6b9d] to-[#9d2f6a] text-white px-8 py-4 rounded-full text-lg font-semibold hover:scale-105 transition-transform duration-300 shadow-lg"
+            >
+              Experience GTA6 Style ✨
+            </a>
+          </div>
         </div>
       </div>
     );

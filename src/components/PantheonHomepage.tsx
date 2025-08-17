@@ -10,11 +10,10 @@ import HeroSection from './Homepage/HeroSection';
 import AboutSection from './Homepage/AboutSection';
 import ScrollIndicator from './Homepage/ScrollIndicator';
 import ErrorBoundary from './ErrorBoundary';
-import Footer from './Homepage/Footer'
+import Footer from './Homepage/Footer';
 
-// GTA Sections and Styles
+// GTA sections with videos
 import './sections/gta6.css';
-import GTANavBar from './sections/NavBar';
 import GTAHero from './sections/Hero';
 import FirstVideo from './sections/FirstVideo';
 import Jason from './sections/Jason';
@@ -264,28 +263,23 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
 
           <AboutSection hero2ContainerRef={hero2ContainerRef} />
 
-          {/* GTA Sections */}
-          <GTANavBar />
+          <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
+        </div>
+
+        {/* GTA sections with Jason and Lucia videos */}
+        <div className="gta-sections-wrapper relative z-0">
           <GTAHero />
           <FirstVideo />
           <Jason />
-          
           <SecondVideo />
           <Lucia />
-
           <PostCard />
           <Final />
           <Outro />
+        </div>
 
-          <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
-
- 
-
-
+        <Footer />
       </div>
-      <Footer />
-
-    </div>
     </ErrorBoundary>
   );
 }
