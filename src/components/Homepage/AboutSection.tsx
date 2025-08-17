@@ -30,7 +30,7 @@ const AboutSection = forwardRef<HTMLDivElement, AboutSectionProps>(
             events and workshops. The festival theme often revolves around{' '}
             Science and Technology for Societal Development.
           </p>
-          
+
           <div className="mt-8">
             <a
               href="/gta6"
