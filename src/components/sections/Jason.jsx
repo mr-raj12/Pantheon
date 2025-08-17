@@ -1,51 +1,93 @@
-import gsap from "gsap"
-import { useGSAP } from "@gsap/react"
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Jason = () => {
-  useGSAP(() => {
-    gsap.set('.jason', { marginTop: '-80vh' });
+  const jasonRef = useRef(null);
 
-    gsap.timeline({
-      scrollTrigger: {
-        trigger: '.jason',
-        start: 'top 90%',
-        end: '10% center',
-        scrub: 2,
-      }
-    }).to('.first-vd', { opacity: 0, duration: 1, ease: 'power1.inOut' });
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".fade-in",
+        { opacity: 0, y: 50 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1,
+          stagger: 0.2,
+          scrollTrigger: {
+            trigger: jasonRef.current,
+            start: "top 80%",
+            end: "bottom 20%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+    }, jasonRef);
 
-    gsap.to('.jason .img-box', {
-      scrollTrigger: {
-        trigger: '.jason',
-        start: 'top center',
-        end: '80% center',
-        scrub: 2
-      }, y: -300, duration: 1, ease: 'power1.inOut'
-    }, '<')
-  }) 
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section className="jason">
-      <div className="max-w-lg jason-content">
-        <h1>Jason Duval</h1>
-        <h2>Jason wants an easy life, but things just keep getting harder.</h2>
-        <p>Jason grew up around grifters and crooks. After a stint in the Army trying to shake off his troubled teens, he found himself in the Keys doing what he knows best, working for local drug runners. It might be time to try something new.</p>
+    <section ref={jasonRef} className="relative min-h-screen flex items-center justify-center p-4">
+      <div className="w-full max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+        <div className="space-y-6 fade-in">
+          <div className="space-y-4">
+            <h2 className="text-5xl lg:text-7xl font-bold text-white leading-tight">
+              MEET
+              <br />
+              <span className="text-[#ffb0c4]">AARAV</span>
+            </h2>
+            <div className="w-24 h-1 bg-[#ffb0c4]" />
+          </div>
+          
+          <div className="space-y-4 text-lg text-gray-300">
+            <p>
+              A brilliant computer science student and lead developer at Pantheon 2025. 
+              Aarav represents the spirit of innovation and technical excellence that 
+              drives our premier technical festival.
+            </p>
+            <p>
+              From hackathons to cutting-edge workshops, Aarav embodies the passion 
+              for technology that makes Pantheon the ultimate destination for tech 
+              enthusiasts across the nation.
+            </p>
+            <p>
+              Join Aarav and thousands of other innovators at Pantheon 2025 - 
+              where technology meets creativity, and the future is built by brilliant 
+              minds like yours.
+            </p>
+          </div>
 
-        <div className="jason-2">
-          <img src="/images/jason-2.webp" />
+          <div className="space-y-2">
+            <div className="text-2xl font-bold text-[#fff9cb]">
+              5th to 7th September 2025
+            </div>
+            <div className="text-xl text-[#ffb0c4]">
+              PANTHEON 2025
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div className="space-y-5 mt-96 img-box">
-        <div className="jason-1">
-          <img src="/images/jason-1.webp" />
-        </div>
-        <div className="jason-3">
-          <img src="/images/jason-3.webp" />
+        <div className="relative fade-in">
+          <div className="relative aspect-[3/4] max-w-md mx-auto">
+            <img
+              src="/images/jason-1.webp"
+              alt="Aarav - Lead Developer"
+              className="w-full h-full object-cover rounded-lg shadow-2xl"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-lg" />
+            <div className="absolute bottom-4 left-4 right-4">
+              <div className="text-white font-bold text-xl">AARAV</div>
+              <div className="text-[#ffb0c4] text-sm">Lead Developer & Innovator</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Jason
+export default Jason;

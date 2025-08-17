@@ -72,8 +72,8 @@ const Footer = () => {
             </div>
             <p className="text-gray-400 leading-relaxed max-w-md">
               Experience the ultimate fusion of tradition and technology at Pantheon 2025. 
-              Join us for an immersive journey through Vice City&apos;s neon-lit streets and 
-              cutting-edge innovation.
+              Join us for an immersive journey through innovation, creativity, and 
+              cutting-edge technological advancement at BIT Mesra.
             </p>
             
             {/* Social Links */}
@@ -128,14 +128,14 @@ const Footer = () => {
                 fontFamily: '"Round Bold", sans-serif'
               }}
             >
-              EXPLORE VICE CITY
+              EXPLORE PANTHEON
             </h4>
             <div className="space-y-3">
               <a href="#" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300 block font-medium">
                 About Pantheon
               </a>
               <a href="#" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300 block font-medium">
-                Events & Heists
+                Events & Workshops
               </a>
               <a href="#" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300 block font-medium">
                 Tech Workshops
@@ -205,7 +205,7 @@ const Footer = () => {
         <div className="border-t pt-8" style={{ borderColor: 'rgba(255, 176, 196, 0.2)' }}>
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-500 text-sm">
-              © {new Date().getFullYear()} PANTHEON VICE CITY. All rights reserved.
+              © {new Date().getFullYear()} PANTHEON 2025. All rights reserved.
             </p>
             <div className="flex gap-6 text-sm text-gray-500">
               <a href="#" className="hover:text-[#fff9cb] transition-colors duration-300 font-medium">

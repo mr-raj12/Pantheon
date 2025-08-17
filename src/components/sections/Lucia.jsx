@@ -37,16 +37,16 @@ const Lucia = () => {
 
       <div className="lg:w-1/2 lucia-life-content">
         <div className="max-w-xl lg:ps-32 ps-10">
-          <h1>Lucia Caminos</h1>
-          <h2>Lucia’s father taught her to fight as soon as she could walk.</h2>
-          <p>Life has been coming at her swinging ever since. Fighting for her family landed her in the Leonida Penitentiary. Sheer luck got her out. Lucia’s learned her lesson — only smart moves from here.</p>
+          <h1>PRIYA SHARMA</h1>
+          <h2>AI researcher and robotics engineer leading innovation at Pantheon 2025.</h2>
+          <p>From machine learning breakthroughs to revolutionary robotics, Priya has been pushing the boundaries of artificial intelligence since her first semester. With expertise in neural networks, computer vision, and autonomous systems, she's ready to showcase the future at Pantheon 2025.</p>
         </div>
 
         <div className="lucia-2">
           <img src="/images/lucia-2.webp" />
         </div>
 
-        <p className="max-w-xl lg:ps-32 ps-10">More than anything, Lucia wants the good life her mom has dreamed of since their days in Liberty City — but instead of half-baked fantasies, Lucia is prepared to take matters into her own hands.</p>
+        <p className="max-w-xl lg:ps-32 ps-10">More than anything, Priya wants to create AI that makes a real difference in people's lives. Instead of just studying algorithms, she's building intelligent systems that solve real-world problems at BIT Mesra.</p>
       </div>
     </section>
   )

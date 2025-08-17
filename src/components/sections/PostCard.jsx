@@ -37,7 +37,7 @@ const PostCard = () => {
         />
 
         <button className="group-hover:bg-yellow text-cyan-700 transation duration-700">
-          Explore Leonida Keys
+          Explore Pantheon 2025
         </button>
       </div>
     </section>

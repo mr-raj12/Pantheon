@@ -25,7 +25,7 @@ const Outro = () => {
 
         <div>
           <h3 className="gradient-title">
-            Coming <br /> May 26th <br /> 2026
+            Pantheon <br /> 5th to 7th <br /> September 2025
           </h3>
         </div>
 
