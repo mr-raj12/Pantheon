@@ -10,8 +10,19 @@ import HeroSection from './Homepage/HeroSection';
 import AboutSection from './Homepage/AboutSection';
 import ScrollIndicator from './Homepage/ScrollIndicator';
 import ErrorBoundary from './ErrorBoundary';
-import type { HeroSectionRefs } from '@/types';
 import Footer from './Homepage/Footer'
+
+// GTA Sections and Styles
+import './sections/gta6.css';
+import GTANavBar from './sections/NavBar';
+import GTAHero from './sections/Hero';
+import FirstVideo from './sections/FirstVideo';
+import Jason from './sections/Jason';
+import SecondVideo from './sections/SecondVideo';
+import Lucia from './sections/Lucia';
+import PostCard from './sections/PostCard';
+import Final from './sections/Final';
+import Outro from './sections/Outro';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -253,7 +264,24 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
 
           <AboutSection hero2ContainerRef={hero2ContainerRef} />
 
+          {/* GTA Sections */}
+          <GTANavBar />
+          <GTAHero />
+          <FirstVideo />
+          <Jason />
+          
+          <SecondVideo />
+          <Lucia />
+
+          <PostCard />
+          <Final />
+          <Outro />
+
           <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
+
+ 
+
+
       </div>
       <Footer />
 
