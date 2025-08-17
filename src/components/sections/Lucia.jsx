@@ -28,25 +28,25 @@ const Lucia = () => {
     <section className="lucia-life">
       <div className="flex flex-col gap-5 items-end img-box lg:1/2 ps-10 mt-96">
         <div className="lucia-1">
-          <img src="/images/lucia-1.webp" />
+          <img src="/Copy of DSC_1826.jpg" />
         </div>
         <div className="lucia-3">
-          <img src="/images/lucia-3.webp" />
+          <img src="/images/a3.jpg" />
         </div>
       </div>
 
       <div className="lg:w-1/2 lucia-life-content">
         <div className="max-w-xl lg:ps-32 ps-10">
-          <h1>PRIYA SHARMA</h1>
-          <h2>AI researcher and robotics engineer leading innovation at Pantheon 2025.</h2>
-          <p>From machine learning breakthroughs to revolutionary robotics, Priya has been pushing the boundaries of artificial intelligence since her first semester. With expertise in neural networks, computer vision, and autonomous systems, she's ready to showcase the future at Pantheon 2025.</p>
+          <h1>ALANKRITA BHARALI</h1>
+          <h2>Cultural Head and talented violinist bringing harmony to Pantheon 2025.</h2>
+          <p>From orchestral performances to cultural event management, Alankrita has been creating beautiful melodies and memorable experiences since her first semester. With expertise in music, event coordination, and creative arts, she's ready to make Pantheon 2025 unforgettable.</p>
         </div>
 
         <div className="lucia-2">
-          <img src="/images/lucia-2.webp" />
+          <img src="/images/a2.jpg" />
         </div>
 
-        <p className="max-w-xl lg:ps-32 ps-10">More than anything, Priya wants to create AI that makes a real difference in people's lives. Instead of just studying algorithms, she's building intelligent systems that solve real-world problems at BIT Mesra.</p>
+        <p className="max-w-xl lg:ps-32 ps-10">More than anything, Alankrita wants to create cultural experiences that bring people together through the power of music and art. Instead of just organizing events, she's crafting magical moments that celebrate creativity at BIT Mesra.</p>
       </div>
     </section>
   )
