@@ -268,7 +268,7 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
 
         {/* GTA sections with Jason and Lucia videos */}
         <div className="gta-sections-wrapper relative z-0">
-          <GTAHero />
+          {/* <GTAHero /> */}
           <FirstVideo />
           <Jason />
           <SecondVideo />

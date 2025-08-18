@@ -33,7 +33,7 @@ export default function Navigation({ isOpen , setIsOpen , onToggle }: Navigation
     { name: 'HACKQUEST', href: '/hackquest', img: "/hackathon.jpeg" },
     { name: 'EVENTS', href: '/events', img: "/events.jpg" },
     { name: 'GALLERY', href: '/gallery', img: "/gallery.webp" },
-    { name: 'GTA6 EXPERIENCE', href: '/gta6', img: "/pantheon_hero.webp" },
+    // { name: 'GTA6 EXPERIENCE', href: '/gta6', img: "/pantheon_hero.webp" },
     // { name: 'TEAM', href: '/team', img: "/team.webp" },
     { name: 'SPONSORS', href: '/sponsors', img: "/sponsor.jpg" },
     { name: 'LEADERBOARD', href: '/leaderboard', img: "/dev.webp" },

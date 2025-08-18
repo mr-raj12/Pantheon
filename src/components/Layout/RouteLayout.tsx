@@ -17,7 +17,7 @@ export default function RouteLayout({ children, className = '' }: RouteLayoutPro
 
   return (
     <div className={`min-h-screen ${className}`}>
-      <Navigation isOpen={isNavOpen} onToggle={toggleNavigation} />
+      <Navigation setIsOpen={setIsNavOpen} isOpen={isNavOpen} onToggle={toggleNavigation} />
       {children}
     </div>
   );

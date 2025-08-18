@@ -1,5 +1,6 @@
 import EventsSection from "@/components/Routes section/EventsSection";
 import RouteLayout from "@/components/Layout/RouteLayout";
+import ComingSoonPageWithImage from "@/components/ComingSoon/ComingSoonPageWithImage";
 
 export const metadata = {
   title: "Events - Pantheon 2025",
@@ -9,7 +10,7 @@ export const metadata = {
 export default function EventsPage() {
   return (
     <RouteLayout>
-      <EventsSection />
+      <ComingSoonPageWithImage />
     </RouteLayout>
   );
 }
