@@ -3,6 +3,7 @@
 import React from 'react';
 import { Terminal, TypingAnimation } from '@/components/magicui/terminal';
 import FaultyTerminal from '@/components/jsrepo/TerminalBG';
+import DotGrid from '@/components/jsrepo/DotBG';
 
 const HackQuestTracks = () => {
     const tracks = [
@@ -53,32 +54,51 @@ const HackQuestTracks = () => {
     return (
         <section id="tracks" className="py-20 px-6 bg-black/90 text-white relative z-10">
             <div className="max-w-7xl mx-auto">
-                <div className="text-center mb-16"
+                <div className="text-center mb-16 relative"
                     style={{
                         background: 'rgba(0, 0, 0, 0.8)',
                         padding: '2rem',
                         borderRadius: '1rem',
-                        backdropFilter: 'blur(10px)'
+                        backdropFilter: 'blur(10px)',
+                        overflow: 'hidden'
                     }}
                 >
-                    <h2
-                        className="text-4xl md:text-6xl font-bold mb-6"
-                        style={{
-                            fontFamily: '"Martian Mono", monospace',
-                            background: 'linear-gradient(135deg, #fff9cb 0%, #00f8f1 100%)',
-                            backgroundClip: 'text',
-                            WebkitBackgroundClip: 'text',
-                            WebkitTextFillColor: 'transparent'
-                        }}
-                    >
-                        MISSION TRACKS
-                    </h2>
-                    <p
-                        className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed"
-                        style={{ fontFamily: '"Martian Mono", monospace' }}
-                    >
-                        Choose your mission path and embark on a journey to solve real-world challenges
-                    </p>
+                    {/* DotGrid Background */}
+                    <div className="absolute inset-0" style={{ width: '100%', height: '100%', position: 'absolute' }}>
+                        <DotGrid
+                            dotSize={10}
+                            gap={15}
+                            baseColor="#5227FF"
+                            activeColor="#5227FF"
+                            proximity={120}
+                            shockRadius={250}
+                            shockStrength={5}
+                            resistance={750}
+                            returnDuration={1.5}
+                        />
+                    </div>
+                    
+                    {/* Content overlay */}
+                    <div className="relative z-10">
+                        <h2
+                            className="text-4xl md:text-6xl font-bold mb-6"
+                            style={{
+                                fontFamily: '"Martian Mono", monospace',
+                                background: 'linear-gradient(135deg, #fff9cb 0%, #00f8f1 100%)',
+                                backgroundClip: 'text',
+                                WebkitBackgroundClip: 'text',
+                                WebkitTextFillColor: 'transparent'
+                            }}
+                        >
+                            MISSION TRACKS
+                        </h2>
+                        <p
+                            className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed"
+                            style={{ fontFamily: '"Martian Mono", monospace' }}
+                        >
+                            Choose your mission path and embark on a journey to solve real-world challenges
+                        </p>
+                    </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

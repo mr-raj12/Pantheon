@@ -24,7 +24,7 @@ const HackQuestHero = () => {
     <div className="relative z-10 flex items-center justify-center min-h-screen">
       <div className="text-center px-6 max-w-4xl mx-auto">
         {/* Main Title */}
-        <div className="mb-16">
+        <div className="mb-4">
         <h1 
           className="text-6xl md:text-8xl font-light mb-8 tracking-wider"
           style={{
@@ -44,7 +44,7 @@ const HackQuestHero = () => {
         </h1>
         
         <div 
-          className="text-lg md:text-xl text-white/60 font-light tracking-widest"
+          className="text-lg mt-20 md:text-xl text-white/60 font-light tracking-widest"
           style={{ 
             fontFamily: '"Martian Mono", monospace'
           }}
