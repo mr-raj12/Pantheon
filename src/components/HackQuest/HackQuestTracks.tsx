@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { Terminal, TypingAnimation } from '@/components/magicui/terminal';
 
 const HackQuestTracks = () => {
     const tracks = [
@@ -131,6 +132,48 @@ const HackQuestTracks = () => {
                             </div>
                         </div>
                     ))}
+                </div>
+
+                {/* Live Coding Challenge Terminal */}
+                <div className="mt-20 flex justify-center">
+                    <div className="max-w-4xl w-full">
+                        <h3 
+                            className="text-3xl font-bold text-center mb-8"
+                            style={{
+                                fontFamily: '"Martian Mono", monospace',
+                                background: 'linear-gradient(135deg, #fff9cb 0%, #00f8f1 100%)',
+                                backgroundClip: 'text',
+                                WebkitBackgroundClip: 'text',
+                                WebkitTextFillColor: 'transparent'
+                            }}
+                        >
+                            PREVIEW: LIVE CODING CHALLENGE
+                        </h3>
+                        <Terminal 
+                            className="shadow-2xl border-2 border-[#00f8f1] bg-black/90 text-white max-w-4xl w-full mx-auto"
+                            sequence={true}
+                            startOnView={true}
+                        >
+                            <TypingAnimation duration={40} className="text-green-400">
+                                {`hackquest@pantheon:~$ Starting HackQuest 2025 Challenge...`}
+                            </TypingAnimation>
+                            <TypingAnimation duration={30} className="text-cyan-400">
+                                {`hackquest@pantheon:~$ Loading problem statement...`}
+                            </TypingAnimation>
+                            <TypingAnimation duration={25} className="text-white">
+                                {`hackquest@pantheon:~$ Challenge: Build a smart city traffic optimization system`}
+                            </TypingAnimation>
+                            <TypingAnimation duration={35} className="text-yellow-400">
+                                {`hackquest@pantheon:~$ Technologies: AI/ML, Real-time data processing, IoT sensors`}
+                            </TypingAnimation>
+                            <TypingAnimation duration={30} className="text-pink-400">
+                                {`hackquest@pantheon:~$ Prize Pool: ₹1,00,000+ | Time Limit: 48 hours`}
+                            </TypingAnimation>
+                            <TypingAnimation duration={25} className="text-green-400">
+                                {`hackquest@pantheon:~$ Ready to code? Let's hack the future! 🚀`}
+                            </TypingAnimation>
+                        </Terminal>
+                    </div>
                 </div>
 
                 {/* Call to Action */}

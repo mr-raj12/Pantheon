@@ -1,376 +1,139 @@
-// import Link from 'next/link';
-// import Image from 'next/image';
-// import type { Metadata } from 'next';
-// import RouteLayout from '@/components/Layout/RouteLayout';
+'use client';
 
-// export const metadata: Metadata = {
-//   title: '404 - Page Not Found | Pantheon 2025',
-//   description: 'The requested page could not be found.',
-// };
-
-// export default function NotFound() {
-//   return (
-//     <RouteLayout>
-//       <div className="w-full h-screen relative overflow-hidden">
-//         {/* Background with Pantheon logo watermark */}
-//         <div
-//           className="w-full h-screen absolute inset-0 bg-no-repeat bg-center bg-origin-content"
-//           style={{
-//             backgroundImage: "url('/logo_white.svg')",
-//             backgroundSize: "800vh",
-//             backgroundPosition: "50% 50%",
-//             opacity: 0.03,
-//           }}
-//         />
-
-//         {/* Hero images grid - darker overlay */}
-//         <div className="w-full h-screen absolute inset-0 flex">
-//           {[
-//             "/Copy of DSC_1826.jpg",
-//             "/_MG_0017.jpg",
-//             "/_DSC0044.jpg",
-//             "/_MG_2177.jpg",
-//           ].map((src, i) => (
-//             <div key={i} className="relative flex-1 overflow-hidden">
-//               <Image
-//                 src={src}
-//                 alt={`Background ${i}`}
-//                 fill
-//                 className="object-cover brightness-[0.15] transition-all duration-700"
-//                 draggable={false}
-//               />
-//             </div>
-//           ))}
-//         </div>
-
-//         {/* Dark overlay for better text readability */}
-//         <div className="absolute inset-0 bg-black/40" />
-
-//         {/* Main content */}
-//         <div className="relative z-10 w-full h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
-
-
-//           {/* 404 with gradient text effect */}
-//           <div className="text-center mb-8 sm:mb-12">
-//             <h1
-//               className="text-8xl sm:text-9xl md:text-[10rem] lg:text-[12rem]s leading-[0.9] tracking-tight"
-//               style={{
-//                 backgroundImage: `radial-gradient(circle at 50% 200vh, rgba(255,214,255,0) 0, rgba(178,102,255,0.8) 90vh, rgba(178,102,255,1) 120vh, rgba(255,102,178,0.8) 150vh)`,
-//                 WebkitTextFillColor: "transparent",
-//                 backgroundClip: "text",
-//                 fontFamily: "pricedown"
-//               }}
-//             >
-//               404
-//             </h1>
-
-
-//           </div>
-
-//           {/* Error message */}
-//           <div className="text-center mb-12 sm:mb-16 space-y-4">
-//             <h2 className="text-[#ffb0c4] text-2xl sm:text-3xl md:text-4xl font-semibold uppercase tracking-wide" style={{fontFamily: "pricedown"}} >
-//               Page Not Found
-//             </h2>
-//             <p className="text-[#ffb0c4] text-lg sm:text-xl md:text-2xl opacity-80 max-w-2xl mx-auto leading-relaxed " style={{fontFamily:"pricedown"}} >
-//               The page you're looking for doesn't exist or another error occurred.
-//             </p>
-//           </div>
-
-//           {/* Return home button with Pantheon styling */}
-//           <div className="flex flex-col sm:flex-row gap-6 items-center justify-center">
-//             <Link
-//               href="/"
-//               className="bg-gradient-to-r from-[#ff6b9d] to-[#9d2f6a] text-white px-10 sm:px-14 py-4 sm:py-5 rounded-full font-extralight text-lg sm:text-xl tracking-wide hover:shadow-lg hover:shadow-[#ff6b9d]/25 transition-all duration-300 hover:scale-105 uppercase  "
-//               style={{fontFamily: "pricedown"}}
-//             >
-//               Return Home
-//             </Link>
-
-//             <Link
-//               href="/events"
-//               className="border-2 border-[#ff6b9d] text-[#ff6b9d] px-8 sm:px-12 py-3 sm:py-4 rounded-full font-extralight text-lg sm:text-xl tracking-wide hover:bg-[#ff6b9d] hover:text-white transition-all duration-300 uppercase"
-//               style={{fontFamily: "pricedown"}}
-//             >
-//               View Events
-//             </Link>
-//           </div>
-
-
-//           {/* Date text in similar style to hero */}
-//           <div className="absolute bottom-8 sm:bottom-12 left-0 right-0">
-//             <h3
-//               className="text-[#ffb0c4] text-center uppercase text-2xl sm:text-3xl md:text-4xl leading-[0.9] opacity-60"
-//               style={{
-//                 backgroundImage: `radial-gradient(circle at 50% 200vh, rgba(255,214,135,0) 0, rgba(157,47,106,0.5) 90vh, rgba(157,47,106,0.8) 120vh, rgba(32,31,66,0) 150vh)`,
-//                 WebkitTextFillColor: "transparent",
-//                 backgroundClip: "text",
-//               }}
-//             >
-//               Pantheon 2025
-//             </h3>
-//           </div>
-//         </div>
-
-//         {/* Decorative gradient overlay */}
-//         <div
-//           className="absolute inset-0 pointer-events-none"
-//           style={{
-//             background: `radial-gradient(circle at 50% 50%, transparent 0%, rgba(157,47,106,0.1) 70%, rgba(32,31,66,0.2) 100%)`
-//           }}
-//         />
-//       </div>
-
-//     </RouteLayout>
-//   );
-// }
-
-
-
+import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import type { Metadata } from 'next';
-import RouteLayout from '@/components/Layout/RouteLayout';
-import ComingSoonPage from '@/components/ComingSoon/ComingSoonPage';
-
-export const metadata: Metadata = {
-  title: '404 - Page Not Found | Pantheon 2025',
-  description: 'The requested page could not be found.',
-};
-
-// export default function NotFound() {
-//   return (
-//     <RouteLayout>
-//       <div className="w-full min-h-screen relative overflow-hidden">
-//         {/* Background with Pantheon logo watermark */}
-//         <div
-//           className="w-full h-screen absolute inset-0 bg-no-repeat bg-center bg-origin-content"
-//           style={{
-//             backgroundImage: "url('/logo_white.svg')",
-//             backgroundSize: "800vh",
-//             backgroundPosition: "50% 50%",
-//             opacity: 0.03,
-//           }}
-//         />
-
-//         {/* Hero images grid - darker overlay */}
-//         <div className="w-full h-full absolute inset-0 flex">
-//           {[
-//             "/Copy of DSC_1826.jpg",
-//             "/_MG_0017.jpg",
-//             "/_DSC0044.jpg",
-//             "/_MG_2177.jpg",
-//           ].map((src, i) => (
-//             <div key={i} className="relative flex-1 overflow-hidden">
-//               <Image
-//                 src={src}
-//                 alt={`Background ${i}`}
-//                 fill
-//                 className="object-cover brightness-[0.15] transition-all duration-700"
-//                 draggable={false}
-//               />
-//             </div>
-//           ))}
-//         </div>
-
-//         {/* Dark overlay for better text readability */}
-//         <div className="absolute inset-0 bg-black/40" />
-
-//         {/* Decorative gradient overlay */}
-//         <div
-//           className="absolute inset-0 pointer-events-none"
-//           style={{
-//             background: `radial-gradient(circle at 50% 50%, transparent 0%, rgba(157,47,106,0.1) 70%, rgba(32,31,66,0.2) 100%)`
-//           }}
-//         />
-
-//         {/* Main content */}
-//         <div className="relative z-10 w-full min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
-//           {/* 404 with gradient text effect */}
-//           <div className="text-center mb-8 sm:mb-12">
-//             <h1
-//               className="text-8xl sm:text-9xl md:text-[10rem] lg:text-[12rem] leading-[0.9] tracking-tight"
-//               style={{
-//                 backgroundImage: `radial-gradient(circle at 50% 200vh, rgba(255,214,255,0) 0, rgba(178,102,255,0.8) 90vh, rgba(178,102,255,1) 120vh, rgba(255,102,178,0.8) 150vh)`,
-//                 WebkitTextFillColor: "transparent",
-//                 backgroundClip: "text",
-//                 fontFamily: "pricedown"
-//               }}
-//             >
-//               404
-//             </h1>
-//           </div>
-
-//           {/* Error message */}
-//           <div className="text-center mb-12 sm:mb-16 space-y-4">
-//             <h2 className="text-[#ffb0c4] text-2xl sm:text-3xl md:text-4xl font-semibold uppercase tracking-wide" style={{ fontFamily: "pricedown" }} >
-//               Page Not Found
-//             </h2>
-//             <p className="text-[#ffb0c4] text-lg sm:text-xl md:text-2xl opacity-80 max-w-2xl mx-auto leading-relaxed" style={{ fontFamily: "pricedown" }} >
-//               The page you're looking for doesn't exist or another error occurred.
-//             </p>
-//           </div>
-
-//           {/* Return home button with Pantheon styling */}
-//           <div className="flex flex-col sm:flex-row gap-6 items-center justify-center mb-12">
-//             <Link
-//               href="/"
-//               className="bg-gradient-to-r from-[#ff6b9d] to-[#9d2f6a] text-white px-10 sm:px-14 py-4 sm:py-5 rounded-full font-extralight text-lg sm:text-xl tracking-wide hover:shadow-lg hover:shadow-[#ff6b9d]/25 transition-all duration-300 hover:scale-105 uppercase"
-//               style={{ fontFamily: "pricedown" }}
-//             >
-//               Return Home
-//             </Link>
-
-//             <Link
-//               href="/events"
-//               className="border-2 border-[#ff6b9d] text-[#ff6b9d] px-8 sm:px-12 py-3 sm:py-4 rounded-full font-extralight text-lg sm:text-xl tracking-wide hover:bg-[#ff6b9d] hover:text-white transition-all duration-300 uppercase"
-//               style={{ fontFamily: "pricedown" }}
-//             >
-//               View Events
-//             </Link>
-//           </div>
-
-//           {/* Coming Soon Integration */}
-//           <div className="w-full max-w-4xl">
-//             <ComingSoonPage />
-//           </div>
-
-//           {/* Date text in similar style to hero */}
-//           <div className="absolute bottom-8 sm:bottom-12 left-0 right-0">
-//             <h3
-//               className="text-[#ffb0c4] text-center uppercase text-2xl sm:text-3xl md:text-4xl leading-[0.9] opacity-60"
-//               style={{
-//                 backgroundImage: `radial-gradient(circle at 50% 200vh, rgba(255,214,135,0) 0, rgba(157,47,106,0.5) 90vh, rgba(157,47,106,0.8) 120vh, rgba(32,31,66,0) 150vh)`,
-//                 WebkitTextFillColor: "transparent",
-//                 backgroundClip: "text",
-//                 fontFamily: "pricedown"
-//               }}
-//             >
-//               Pantheon 2025
-//             </h3>
-//           </div>
-//         </div>
-//       </div>
-//     </RouteLayout>
-//   );
-// }
+import { Terminal, TypingAnimation } from '@/components/magicui/terminal';
 
 export default function NotFound() {
   return (
-    <RouteLayout>
-      {/* Outer wrapper should allow scroll */}
-      <div className="w-full min-h-screen relative overflow-hidden">
-        
-        {/* Background with Pantheon logo watermark */}
-        <div
-          className="fixed inset-0 bg-no-repeat bg-center bg-origin-content"
-          style={{
-            backgroundImage: "url('/logo_white.svg')",
-            backgroundSize: "800vh",
-            backgroundPosition: "50% 50%",
-            opacity: 0.03,
-          }}
-        />
-
-        {/* Hero images grid */}
-        <div className="fixed inset-0 flex">
-          {[
-            "/Copy of DSC_1826.jpg",
-            "/_MG_0017.jpg",
-            "/_DSC0044.jpg",
-            "/_MG_2177.jpg",
-          ].map((src, i) => (
-            <div key={i} className="relative flex-1 overflow-hidden">
-              <Image
-                src={src}
-                alt={`Background ${i}`}
-                fill
-                className="object-cover brightness-[0.15] transition-all duration-700"
-                draggable={false}
-              />
-            </div>
-          ))}
-        </div>
-
-        {/* Dark overlay */}
-        <div className="fixed inset-0 bg-black/40" />
-
-        {/* Gradient overlay */}
-        <div
-          className="fixed inset-0 pointer-events-none"
-          style={{
-            background: `radial-gradient(circle at 50% 50%, transparent 0%, rgba(157,47,106,0.1) 70%, rgba(32,31,66,0.2) 100%)`
-          }}
-        />
-
-        {/* SCROLLABLE CONTENT */}
-<div className="relative z-10 w-full min-h-screen flex flex-col items-center px-4 sm:px-6 lg:px-8 py-16">
-          {/* 404 Heading */}
-          <div className="text-center mb-8 sm:mb-12">
-            <h1
-              className="text-8xl sm:text-9xl md:text-[10rem] lg:text-[12rem] leading-[0.9] tracking-tight"
-              style={{
-                backgroundImage: `radial-gradient(circle at 50% 200vh, rgba(255,214,255,0) 0, rgba(178,102,255,0.8) 90vh, rgba(178,102,255,1) 120vh, rgba(255,102,178,0.8) 150vh)`,
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-                fontFamily: "pricedown",
-              }}
-            >
-              404
-            </h1>
-          </div>
-
-          {/* Error message */}
-          <div className="text-center mb-12 sm:mb-16 space-y-4">
-            <h2 className="text-[#ffb0c4] text-2xl sm:text-3xl md:text-4xl font-semibold uppercase tracking-wide" style={{ fontFamily: "pricedown" }}>
-              Page Not Found
-            </h2>
-            <p className="text-[#ffb0c4] text-lg sm:text-xl md:text-2xl opacity-80 max-w-2xl mx-auto leading-relaxed" style={{ fontFamily: "pricedown" }}>
-              The page you're looking for doesn't exist or another error occurred.
-            </p>
-          </div>
-
-          {/* Buttons */}
-          <div className="flex flex-col sm:flex-row gap-6 items-center justify-center mb-12">
-            <Link
-              href="/"
-              className="bg-gradient-to-r from-[#ff6b9d] to-[#9d2f6a] text-white px-10 sm:px-14 py-4 sm:py-5 rounded-full font-extralight text-lg sm:text-xl tracking-wide hover:shadow-lg hover:shadow-[#ff6b9d]/25 transition-all duration-300 hover:scale-105 uppercase"
-              style={{ fontFamily: "pricedown" }}
-            >
-              Return Home
-            </Link>
-
-            <Link
-              href="/events"
-              className="border-2 border-[#ff6b9d] text-[#ff6b9d] px-8 sm:px-12 py-3 sm:py-4 rounded-full font-extralight text-lg sm:text-xl tracking-wide hover:bg-[#ff6b9d] hover:text-white transition-all duration-300 uppercase"
-              style={{ fontFamily: "pricedown" }}
-            >
-              View Events
-            </Link>
-          </div>
-
-          {/* Coming Soon section */}
-            <div className="w-full max-w-4xl mt-16">
-
-            <ComingSoonPage />
-          </div>
-
-          {/* Footer text */}
-          <div className="mt-16 mb-12">
-            <h3
-              className="text-[#ffb0c4] text-center uppercase text-2xl sm:text-3xl md:text-4xl leading-[0.9] opacity-60"
-              style={{
-                backgroundImage: `radial-gradient(circle at 50% 200vh, rgba(255,214,135,0) 0, rgba(157,47,106,0.5) 90vh, rgba(157,47,106,0.8) 120vh, rgba(32,31,66,0) 150vh)`,
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-                fontFamily: "pricedown",
-              }}
-            >
-              Pantheon 2025
-            </h3>
-          </div>
-        </div>
+    <div className="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#16213e] flex items-center justify-center px-4">
+      {/* Animated background particles */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl top-20 left-20 animate-pulse"></div>
+        <div className="absolute w-96 h-96 bg-pink-500/10 rounded-full blur-3xl bottom-20 right-20 animate-pulse delay-1000"></div>
+        <div className="absolute w-64 h-64 bg-yellow-500/10 rounded-full blur-3xl top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 animate-pulse delay-500"></div>
       </div>
-    </RouteLayout>
+
+      <div className="relative z-10 text-center max-w-4xl mx-auto">
+        {/* Main 404 Title */}
+        <div className="mb-12">
+          <h1 
+            className="text-8xl md:text-9xl font-black mb-4 glitch-text"
+            style={{
+              fontFamily: '"Martian Mono", monospace',
+              background: 'linear-gradient(135deg, #ff006e 0%, #00f5ff 50%, #ffbe0b 100%)',
+              backgroundClip: 'text',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              filter: 'drop-shadow(0 0 30px rgba(255, 0, 110, 0.3))',
+              animation: 'glitch 2s infinite'
+            }}
+          >
+            404
+          </h1>
+          <h2 
+            className="text-3xl md:text-4xl font-bold text-white/90 mb-6"
+            style={{ 
+              fontFamily: '"Martian Mono", monospace',
+              textShadow: '0 0 20px rgba(255, 255, 255, 0.3)'
+            }}
+          >
+            PAGE NOT FOUND
+          </h2>
+          <p 
+            className="text-xl text-cyan-300 font-medium"
+            style={{ 
+              fontFamily: '"Martian Mono", monospace',
+              textShadow: '0 0 10px rgba(0, 245, 255, 0.5)'
+            }}
+          >
+            This page has ventured beyond the digital frontier
+          </p>
+        </div>
+
+        {/* Terminal Error Simulation */}
+        <div className="mb-12 flex justify-center">
+          <Terminal 
+            className="shadow-2xl border-2 border-red-500 bg-black/90 text-white max-w-2xl w-full"
+            sequence={true}
+            startOnView={true}
+          >
+            <TypingAnimation duration={30} className="text-red-400">
+              {`pantheon@server:~$ ERROR: Route not found`}
+            </TypingAnimation>
+            <TypingAnimation duration={25} className="text-yellow-400">
+              {`pantheon@server:~$ Status: 404 - Page does not exist`}
+            </TypingAnimation>
+            <TypingAnimation duration={35} className="text-cyan-400">
+              {`pantheon@server:~$ Searching alternate dimensions...`}
+            </TypingAnimation>
+             
+          </Terminal>
+        </div>
+
+        {/* Main CTA Button */}
+        <Link href="/">
+          <button
+            className="px-12 py-5 text-xl font-black text-black rounded-2xl transition-all duration-300 hover:scale-110 hover:shadow-2xl transform"
+            style={{
+              background: 'linear-gradient(135deg, #ffbe0b 0%, #00f5ff 100%)',
+              fontFamily: '"Martian Mono", monospace',
+              boxShadow: '0 10px 40px rgba(255, 190, 11, 0.4), 0 0 20px rgba(0, 245, 255, 0.3)',
+              textShadow: '0 2px 4px rgba(0, 0, 0, 0.3)'
+            }}
+          >
+            RETURN HOME
+          </button>
+        </Link>
+
+        {/* Fun message */}
+        <p 
+          className="mt-8 text-white/60 text-sm"
+          style={{ fontFamily: '"Martian Mono", monospace' }}
+        >
+          Lost in cyberspace? Don&apos;t worry, even the best hackers get lost sometimes! 🚀
+        </p>
+      </div>
+
+      {/* Custom CSS for glitch effect */}
+      <style jsx>{`
+        @keyframes glitch {
+          0% { transform: translateX(0); }
+          20% { transform: translateX(-2px); }
+          40% { transform: translateX(2px); }
+          60% { transform: translateX(-2px); }
+          80% { transform: translateX(2px); }
+          100% { transform: translateX(0); }
+        }
+        .glitch-text {
+          position: relative;
+        }
+        .glitch-text::before,
+        .glitch-text::after {
+          content: '404';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(135deg, #ff006e 0%, #00f5ff 50%, #ffbe0b 100%);
+          background-clip: text;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+        .glitch-text::before {
+          animation: glitch 2s infinite;
+          clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+          transform: translateX(-2px);
+          filter: hue-rotate(90deg);
+        }
+        .glitch-text::after {
+          animation: glitch 3s infinite reverse;
+          clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+          transform: translateX(2px);
+          filter: hue-rotate(180deg);
+        }
+      `}</style>
+    </div>
   );
 }
