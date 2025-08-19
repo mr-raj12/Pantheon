@@ -18,15 +18,14 @@ export default function NotFound() {
         {/* Main 404 Title */}
         <div className="mb-12">
           <h1 
-            className="text-8xl md:text-9xl font-black mb-4 glitch-text"
+            className="text-8xl md:text-9xl font-black mb-4 relative animate-glitch"
             style={{
               fontFamily: '"Martian Mono", monospace',
               background: 'linear-gradient(135deg, #ff006e 0%, #00f5ff 50%, #ffbe0b 100%)',
               backgroundClip: 'text',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
-              filter: 'drop-shadow(0 0 30px rgba(255, 0, 110, 0.3))',
-              animation: 'glitch 2s infinite'
+              filter: 'drop-shadow(0 0 30px rgba(255, 0, 110, 0.3))'
             }}
           >
             404
@@ -74,7 +73,7 @@ export default function NotFound() {
         {/* Main CTA Button */}
         <Link href="/">
           <button
-            className="px-12 py-5 text-xl font-black text-black rounded-2xl transition-all duration-300 hover:scale-110 hover:shadow-2xl transform"
+            className="p-4 rounded-lg font-bold text-black transition-transform hover:scale-105"
             style={{
               background: 'linear-gradient(135deg, #ffbe0b 0%, #00f5ff 100%)',
               fontFamily: '"Martian Mono", monospace',
@@ -94,46 +93,6 @@ export default function NotFound() {
           Lost in cyberspace? Don&apos;t worry, even the best hackers get lost sometimes! 🚀
         </p>
       </div>
-
-      {/* Custom CSS for glitch effect */}
-      <style jsx>{`
-        @keyframes glitch {
-          0% { transform: translateX(0); }
-          20% { transform: translateX(-2px); }
-          40% { transform: translateX(2px); }
-          60% { transform: translateX(-2px); }
-          80% { transform: translateX(2px); }
-          100% { transform: translateX(0); }
-        }
-        .glitch-text {
-          position: relative;
-        }
-        .glitch-text::before,
-        .glitch-text::after {
-          content: '404';
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background: linear-gradient(135deg, #ff006e 0%, #00f5ff 50%, #ffbe0b 100%);
-          background-clip: text;
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-        }
-        .glitch-text::before {
-          animation: glitch 2s infinite;
-          clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
-          transform: translateX(-2px);
-          filter: hue-rotate(90deg);
-        }
-        .glitch-text::after {
-          animation: glitch 3s infinite reverse;
-          clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
-          transform: translateX(2px);
-          filter: hue-rotate(180deg);
-        }
-      `}</style>
     </div>
   );
 }
