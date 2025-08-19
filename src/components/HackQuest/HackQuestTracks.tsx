@@ -319,7 +319,7 @@ const HackQuestTracks = () => {
                 {/* Call to Action */}
                 <div className="text-center mt-16">
                     <p
-                        className="text-lg text-gray-400 my-8"
+                        className="text-lg text-gray-400 my-8 mt-9"
                         style={{ fontFamily: '"Martian Mono", monospace' }}
                     >
                         Can&apos;t decide? You can switch tracks during the event!
