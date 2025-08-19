@@ -1,5 +1,7 @@
 import TeamSection from "@/components/Routes section/TeamSection";
 import RouteLayout from "@/components/Layout/RouteLayout";
+import { ComingSoon } from "@/components/GTA6Sections";
+import ComingSoonPageWithImage from "@/components/ComingSoon/ComingSoonPageWithImage";
 
 export const metadata = {
   title: "Team - Pantheon 2025",
@@ -9,7 +11,7 @@ export const metadata = {
 export default function TeamPage() {
   return (
     <RouteLayout>
-      <TeamSection />
+      <ComingSoonPageWithImage />
     </RouteLayout>
   );
 }
