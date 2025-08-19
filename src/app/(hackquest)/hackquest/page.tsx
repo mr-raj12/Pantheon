@@ -1,4 +1,6 @@
 
+import { HackQuestNavbar, HackQuestAbout, HackQuestTracks } from '@/components/HackQuest';
+
 export const metadata = {
   title: "HackQuest - Pantheon 2025",
   description: "Join HackQuest, the premier hackathon at Pantheon 2025.",
@@ -6,8 +8,12 @@ export const metadata = {
 
 export default function HackQuestPage() {
   return (
-    <div className="relative min-h-screen overflow-hidden">
-      {/* Background Space Animation */}
+    <>
+      {/* HackQuest Navbar */}
+      <HackQuestNavbar />
+      
+      <div className="relative min-h-screen overflow-hidden">
+        {/* Background Space Animation */}
       <div className="absolute inset-0 w-full h-full">
         <iframe
           src="/space/index.html"
@@ -162,5 +168,10 @@ export default function HackQuestPage() {
         </div>
       </div>
     </div>
+    
+    {/* Additional Sections */}
+    <HackQuestAbout />
+    <HackQuestTracks />
+    </>
   );
 }
