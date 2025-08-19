@@ -8,13 +8,14 @@ export const metadata = {
 
 export default function HackQuestPage() {
   return (
-    <>
+    <div className="relative" style={{ overflowY: 'auto', minHeight: '100vh' }}>
       {/* HackQuest Navbar */}
       <HackQuestNavbar />
       
-      <div className="relative min-h-screen overflow-hidden">
-        {/* Background Space Animation */}
-      <div className="absolute inset-0 w-full h-full">
+      {/* Hero Section with Space Background */}
+      <div className="relative min-h-screen">
+        {/* Background Space Animation - Fixed position to avoid scroll interference */}
+      <div className="fixed inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
         <iframe
           src="/space/index.html"
           title="HackQuest Space Background"
@@ -28,7 +29,8 @@ export default function HackQuestPage() {
       </div>
       
       {/* Hero Content Overlay */}
-      <div className="relative z-10 flex items-center justify-center min-h-screen bg-black/20">
+      <div className="relative z-10 flex items-center justify-center min-h-screen bg-black/20"
+           style={{ position: 'relative' }}>
         <div className="text-center px-6 max-w-4xl mx-auto">
           {/* Main Title */}
           <div className="mb-8">
@@ -172,6 +174,6 @@ export default function HackQuestPage() {
     {/* Additional Sections */}
     <HackQuestAbout />
     <HackQuestTracks />
-    </>
+    </div>
   );
 }
