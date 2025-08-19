@@ -1,6 +1,6 @@
 
 import { HackQuestNavbar, HackQuestAbout, HackQuestTracks } from '@/components/HackQuest';
-import { TypingAnimation, GlitchText } from '@/components/jsrepo/TextAnimations';
+import GlitchText from '@/components/jsrepo/TextAnimations';
 
 export const metadata = {
   title: "HackQuest - Pantheon 2025",
@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function HackQuestPage() {
   return (
-    <div className="relative" style={{ overflowY: 'auto', minHeight: '100vh' }}>
+    <div className="relative" style={{ overflowY: 'auto', minHeight: '100vh' }} data-page="hackquest">
       {/* HackQuest Navbar */}
       <HackQuestNavbar />
       
@@ -47,7 +47,7 @@ export default function HackQuestPage() {
               }}
             >
             <GlitchText
-              speed={1.2}
+              speed={1}
               enableShadows={true}
               enableOnHover={false}
               className="text-6xl md:text-8xl font-bold"
@@ -75,12 +75,12 @@ export default function HackQuestPage() {
               className="text-lg md:text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto"
               style={{ fontFamily: '"Martian Mono", monospace' }}
             >
-              <TypingAnimation 
+              {/* <TypingAnimation 
                 text="Enter the digital frontier where innovation meets infinity. HackQuest challenges you to push beyond the event horizon of possibility."
                 speed={50}
                 className="text-lg md:text-xl text-gray-300 leading-relaxed"
                 style={{ fontFamily: '"Martian Mono", monospace' }}
-              />
+              /> */}
             </div>
           </div>
 
@@ -184,8 +184,12 @@ export default function HackQuestPage() {
     </div>
     
     {/* Additional Sections */}
-    <HackQuestAbout />
-    <HackQuestTracks />
+    <div className="hackquest-section">
+      <HackQuestAbout />
+    </div>
+    <div className="hackquest-section">
+      <HackQuestTracks />
+    </div>
     </div>
   );
 }

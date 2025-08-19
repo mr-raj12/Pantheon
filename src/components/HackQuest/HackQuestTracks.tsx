@@ -3,151 +3,158 @@
 import React from 'react';
 
 const HackQuestTracks = () => {
-  const tracks = [
-    {
-      title: 'AI & MACHINE LEARNING',
-      description: 'Explore the frontiers of artificial intelligence and create intelligent solutions that can change the world.',
-      icon: '🤖',
-      gradient: 'linear-gradient(135deg, #00f8f1 0%, #ffbd1e 100%)',
-      borderColor: 'rgba(0, 248, 241, 0.3)'
-    },
-    {
-      title: 'WEB3 & BLOCKCHAIN',
-      description: 'Build decentralized applications and explore the future of digital ownership and finance.',
-      icon: '⛓️',
-      gradient: 'linear-gradient(135deg, #ffbd1e 0%, #fe848f 100%)',
-      borderColor: 'rgba(255, 189, 30, 0.3)'
-    },
-    {
-      title: 'CYBERSECURITY',
-      description: 'Protect the digital realm by creating innovative security solutions and ethical hacking tools.',
-      icon: '🛡️',
-      gradient: 'linear-gradient(135deg, #fe848f 0%, #00f8f1 100%)',
-      borderColor: 'rgba(254, 132, 143, 0.3)'
-    },
-    {
-      title: 'MOBILE & IOT',
-      description: 'Connect the physical and digital worlds through mobile apps and Internet of Things solutions.',
-      icon: '📱',
-      gradient: 'linear-gradient(135deg, #00f8f1 0%, #fe848f 100%)',
-      borderColor: 'rgba(0, 248, 241, 0.3)'
-    },
-    {
-      title: 'FINTECH',
-      description: 'Revolutionize financial services with innovative solutions for payments, lending, and wealth management.',
-      icon: '💰',
-      gradient: 'linear-gradient(135deg, #ffbd1e 0%, #00f8f1 100%)',
-      borderColor: 'rgba(255, 189, 30, 0.3)'
-    },
-    {
-      title: 'SUSTAINABILITY',
-      description: 'Create technology solutions that help solve climate change and environmental challenges.',
-      icon: '🌱',
-      gradient: 'linear-gradient(135deg, #fe848f 0%, #ffbd1e 100%)',
-      borderColor: 'rgba(254, 132, 143, 0.3)'
-    }
-  ];
+    const tracks = [
+        {
+            title: 'AI & MACHINE LEARNING',
+            description: 'Explore the frontiers of artificial intelligence and create intelligent solutions that can change the world.',
+            icon: '🤖',
+            gradient: 'linear-gradient(135deg, #00f8f1 0%, #ffbd1e 100%)',
+            borderColor: 'rgba(0, 248, 241, 0.3)'
+        },
+        {
+            title: 'WEB3 & BLOCKCHAIN',
+            description: 'Build decentralized applications and explore the future of digital ownership and finance.',
+            icon: '⛓️',
+            gradient: 'linear-gradient(135deg, #ffbd1e 0%, #fe848f 100%)',
+            borderColor: 'rgba(255, 189, 30, 0.3)'
+        },
+        {
+            title: 'CYBERSECURITY',
+            description: 'Protect the digital realm by creating innovative security solutions and ethical hacking tools.',
+            icon: '🛡️',
+            gradient: 'linear-gradient(135deg, #fe848f 0%, #00f8f1 100%)',
+            borderColor: 'rgba(254, 132, 143, 0.3)'
+        },
+        {
+            title: 'MOBILE & IOT',
+            description: 'Connect the physical and digital worlds through mobile apps and Internet of Things solutions.',
+            icon: '📱',
+            gradient: 'linear-gradient(135deg, #00f8f1 0%, #fe848f 100%)',
+            borderColor: 'rgba(0, 248, 241, 0.3)'
+        },
+        {
+            title: 'FINTECH',
+            description: 'Revolutionize financial services with innovative solutions for payments, lending, and wealth management.',
+            icon: '💰',
+            gradient: 'linear-gradient(135deg, #ffbd1e 0%, #00f8f1 100%)',
+            borderColor: 'rgba(255, 189, 30, 0.3)'
+        },
+        {
+            title: 'SUSTAINABILITY',
+            description: 'Create technology solutions that help solve climate change and environmental challenges.',
+            icon: '🌱',
+            gradient: 'linear-gradient(135deg, #fe848f 0%, #ffbd1e 100%)',
+            borderColor: 'rgba(254, 132, 143, 0.3)'
+        }
+    ];
 
-  return (
-    <section id="tracks" className="py-20 px-6 bg-gray-900">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 
-            className="text-4xl md:text-6xl font-bold mb-6"
-            style={{
-              fontFamily: '"Martian Mono", monospace',
-              background: 'linear-gradient(135deg, #fff9cb 0%, #00f8f1 100%)',
-              backgroundClip: 'text',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent'
-            }}
-          >
-            MISSION TRACKS
-          </h2>
-          <p 
-            className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed"
-            style={{ fontFamily: '"Martian Mono", monospace' }}
-          >
-            Choose your mission path and embark on a journey to solve real-world challenges
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {tracks.map((track, index) => (
-            <div
-              key={index}
-              className="group p-8 rounded-lg border transition-all duration-300 hover:scale-105 hover:shadow-2xl cursor-pointer"
-              style={{
-                background: 'rgba(0, 0, 0, 0.3)',
-                border: `1px solid ${track.borderColor}`,
-                backdropFilter: 'blur(10px)'
-              }}
-            >
-              <div className="text-center mb-6">
-                <div 
-                  className="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center text-4xl transition-all duration-300 group-hover:scale-110"
-                  style={{
-                    background: track.gradient,
-                    boxShadow: `0 0 30px ${track.borderColor}`
-                  }}
+    return (
+        <section id="tracks" className="py-20 px-6 bg-black/90 text-white relative z-10">
+            <div className="max-w-7xl mx-auto">
+                <div className="text-center mb-16"
+                    style={{
+                        background: 'rgba(0, 0, 0, 0.8)',
+                        padding: '2rem',
+                        borderRadius: '1rem',
+                        backdropFilter: 'blur(10px)'
+                    }}
                 >
-                  {track.icon}
+                    <h2
+                        className="text-4xl md:text-6xl font-bold mb-6"
+                        style={{
+                            fontFamily: '"Martian Mono", monospace',
+                            background: 'linear-gradient(135deg, #fff9cb 0%, #00f8f1 100%)',
+                            backgroundClip: 'text',
+                            WebkitBackgroundClip: 'text',
+                            WebkitTextFillColor: 'transparent'
+                        }}
+                    >
+                        MISSION TRACKS
+                    </h2>
+                    <p
+                        className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed"
+                        style={{ fontFamily: '"Martian Mono", monospace' }}
+                    >
+                        Choose your mission path and embark on a journey to solve real-world challenges
+                    </p>
                 </div>
-                <h3 
-                  className="text-xl font-bold mb-4"
-                  style={{ 
-                    color: '#fff9cb',
-                    fontFamily: '"Martian Mono", monospace'
-                  }}
-                >
-                  {track.title}
-                </h3>
-              </div>
-              
-              <p 
-                className="text-gray-300 text-center text-sm leading-relaxed"
-                style={{ fontFamily: '"Martian Mono", monospace' }}
-              >
-                {track.description}
-              </p>
 
-              <div className="mt-6 text-center">
-                <button
-                  className="px-6 py-2 text-sm font-bold text-black rounded-lg transition-all duration-300 hover:scale-105"
-                  style={{
-                    background: track.gradient,
-                    fontFamily: '"Martian Mono", monospace'
-                  }}
-                >
-                  EXPLORE TRACK
-                </button>
-              </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {tracks.map((track, index) => (
+                        <div
+                            key={index}
+                            className="group p-8 rounded-lg border transition-all duration-300 hover:scale-105 hover:shadow-2xl cursor-pointer"
+                            style={{
+                                background: 'rgba(0, 0, 0, 0.3)',
+                                border: `1px solid ${track.borderColor}`,
+                                backdropFilter: 'blur(10px)'
+                            }}
+                        >
+                            <div className="text-center mb-6">
+                                <div
+                                    className="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center text-4xl transition-all duration-300 group-hover:scale-110"
+                                    style={{
+                                        background: track.gradient,
+                                        boxShadow: `0 0 30px ${track.borderColor}`
+                                    }}
+                                >
+                                    {track.icon}
+                                </div>
+                                <h3
+                                    className="text-xl font-bold mb-4"
+                                    style={{
+                                        color: '#fff9cb',
+                                        fontFamily: '"Martian Mono", monospace'
+                                    }}
+                                >
+                                    {track.title}
+                                </h3>
+                            </div>
+
+                            <p
+                                className="text-gray-300 text-center text-sm leading-relaxed"
+                                style={{ fontFamily: '"Martian Mono", monospace' }}
+                            >
+                                {track.description}
+                            </p>
+
+                            <div className="mt-6 text-center">
+                                <button
+                                    className="px-6 py-2 text-sm font-bold text-black rounded-lg transition-all duration-300 hover:scale-105"
+                                    style={{
+                                        background: track.gradient,
+                                        fontFamily: '"Martian Mono", monospace'
+                                    }}
+                                >
+                                    EXPLORE TRACK
+                                </button>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
+                {/* Call to Action */}
+                <div className="text-center mt-16">
+                    <p
+                        className="text-lg text-gray-400 mb-8"
+                        style={{ fontFamily: '"Martian Mono", monospace' }}
+                    >
+                        Can&apos;t decide? You can switch tracks during the event!
+                    </p>
+                    <button
+                        className="px-8 py-4 text-lg font-bold text-black rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg"
+                        style={{
+                            background: 'linear-gradient(135deg, #fff9cb 0%, #ffbd1e 100%)',
+                            fontFamily: '"Martian Mono", monospace',
+                            boxShadow: '0 0 20px rgba(255, 249, 203, 0.3)'
+                        }}
+                    >
+                        REGISTER FOR HACKQUEST
+                    </button>
+                </div>
             </div>
-          ))}
-        </div>
-
-        {/* Call to Action */}
-        <div className="text-center mt-16">
-          <p 
-            className="text-lg text-gray-400 mb-8"
-            style={{ fontFamily: '"Martian Mono", monospace' }}
-          >
-            Can&apos;t decide? You can switch tracks during the event!
-          </p>
-          <button
-            className="px-8 py-4 text-lg font-bold text-black rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg"
-            style={{
-              background: 'linear-gradient(135deg, #fff9cb 0%, #ffbd1e 100%)',
-              fontFamily: '"Martian Mono", monospace',
-              boxShadow: '0 0 20px rgba(255, 249, 203, 0.3)'
-            }}
-          >
-            REGISTER FOR HACKQUEST
-          </button>
-        </div>
-      </div>
-    </section>
-  );
+        </section>
+    );
 };
 
 export default HackQuestTracks;
