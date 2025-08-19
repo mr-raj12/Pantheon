@@ -1,5 +1,6 @@
 
 import { HackQuestNavbar, HackQuestAbout, HackQuestTracks } from '@/components/HackQuest';
+import { TypingAnimation, GlitchText } from '@/components/jsrepo/TextAnimations';
 
 export const metadata = {
   title: "HackQuest - Pantheon 2025",
@@ -45,7 +46,14 @@ export default function HackQuestPage() {
                 textShadow: '0 0 30px rgba(255, 249, 203, 0.5)'
               }}
             >
+            <GlitchText
+              speed={1.2}
+              enableShadows={true}
+              enableOnHover={false}
+              className="text-6xl md:text-8xl font-bold"
+            >
               HACKQUEST
+            </GlitchText>
             </h1>
             <div 
               className="text-xl md:text-2xl text-gray-300 mb-2"
@@ -63,13 +71,17 @@ export default function HackQuestPage() {
 
           {/* Description */}
           <div className="mb-12">
-            <p 
+            <div 
               className="text-lg md:text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto"
               style={{ fontFamily: '"Martian Mono", monospace' }}
             >
-              Enter the digital frontier where innovation meets infinity. 
-              HackQuest challenges you to push beyond the event horizon of possibility.
-            </p>
+              <TypingAnimation 
+                text="Enter the digital frontier where innovation meets infinity. HackQuest challenges you to push beyond the event horizon of possibility."
+                speed={50}
+                className="text-lg md:text-xl text-gray-300 leading-relaxed"
+                style={{ fontFamily: '"Martian Mono", monospace' }}
+              />
+            </div>
           </div>
 
           {/* Call to Action Buttons */}
