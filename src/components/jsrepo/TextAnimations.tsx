@@ -1,4 +1,4 @@
-import { FC, CSSProperties } from "react";
+import React, { FC, CSSProperties } from "react";
 import "./GlitchText.css";
 
 interface GlitchTextProps {
@@ -43,4 +43,20 @@ const GlitchText: FC<GlitchTextProps> = ({
   );
 };
 
-export default GlitchText;
+export { GlitchText };
+
+// Placeholders for other animations
+interface DummyAnimationProps {
+  children: React.ReactNode;
+  [key: string]: unknown;
+}
+
+const DummyAnimation: FC<DummyAnimationProps> = ({ children, ...props }) => <span {...props}>{children}</span>;
+
+export const TypingAnimation = DummyAnimation;
+export const FadeInText = DummyAnimation;
+export const SlideInText = DummyAnimation;
+export const WaveText = DummyAnimation;
+export const MatrixText = DummyAnimation;
+export const GradientText = DummyAnimation;
+export const ScrambleText = DummyAnimation;

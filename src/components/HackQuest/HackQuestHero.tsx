@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useEffect } from 'react';
-import GlitchText from '@/components/jsrepo/TextAnimations';
+import {GlitchText} from '@/components/jsrepo/TextAnimations';
 
 const HackQuestHero = () => {
   return (
