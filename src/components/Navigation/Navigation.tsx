@@ -220,7 +220,7 @@ export default function Navigation({ isOpen , setIsOpen , onToggle }: Navigation
           {/* Right side - Menu Items */}
           <div className="flex-1 flex flex-col px-10 md:px-20 bg-slate-800">
             {/* Top nav bar */}
-            <nav className="flex justify-evenly px-10 h-40 items-center py-8 border-b border-slate-700/50">
+            <div className="flex justify-evenly px-10 h-40 items-center py-8 border-b border-slate-700/50">
               {/* Links */}
               <div className="flex gap-8 items-center">
                 {navItems.filter(item => item.type === 'link').map((item, index) => (
@@ -281,7 +281,7 @@ export default function Navigation({ isOpen , setIsOpen , onToggle }: Navigation
                   </button>
                 )}
               </div>
-            </nav>
+            </div>
 
             {/* Menu items */}
             <div className="flex-1 flex flex-col items-center justify-center">
