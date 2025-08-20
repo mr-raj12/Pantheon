@@ -83,3 +83,20 @@ body {
 .animate-glitch-before {
   animation: glitch var(--before-duration) infinite linear alternate-reverse;
 }
+
+/* Infinite horizontal scroll for sponsor marquee */
+@keyframes scroll-horizontal {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-scroll {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: scroll-horizontal 20s linear infinite;
+}

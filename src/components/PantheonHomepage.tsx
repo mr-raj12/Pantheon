@@ -22,6 +22,7 @@ import Lucia from './sections/Lucia';
 import PostCard from './sections/PostCard';
 import Final from './sections/Final';
 import Outro from './sections/Outro';
+import Sponsors from './PastSponors';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -40,7 +41,7 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 3000);
+    }, 30);
     return () => clearTimeout(timer);
   }, []);
 
@@ -279,13 +280,14 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
           />
 
           <AboutSection hero2ContainerRef={hero2ContainerRef} />
-
+          <Sponsors/> {/* Past Sponsors Section */}
           <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
+          
         </div>
 
         {/* GTA sections with Jason and Lucia videos */}
-        <div className="gta-sections-wrapper relative z-0">
-          {/* <GTAHero /> */}
+        {/* <div className="gta-sections-wrapper relative z-0">
+          {/* <GTAHero /> 
           <FirstVideo />
           <Jason />
           <SecondVideo />
@@ -293,7 +295,7 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
           <PostCard />
           <Final />
           <Outro />
-        </div>
+        </div> */}
 
         <Footer />
       </div>
