@@ -137,7 +137,7 @@ export default function Navigation({ isOpen , setIsOpen , onToggle }: Navigation
         className="fixed top-[30px] left-[30px] z-[1001] bg-transparent border-none cursor-pointer p-2.5 gap-1.5 md:top-5 md:right-5"
         onClick={() => {setIsOpen(false) }}
         >
-          <a href="#hero">
+          <Link href="/">
             <Image
               src="/pantheon_logo_purple.png"
               alt='Pantheon logo'
@@ -145,7 +145,7 @@ export default function Navigation({ isOpen , setIsOpen , onToggle }: Navigation
               width={40}
               height={40}
             />
-          </a>
+          </Link>
         </div>
         <button
           ref={hamburgerRef}
