@@ -31,7 +31,9 @@ const Sponsors = () => {
           transition={{ duration: 0.8 }}
           className="text-5xl md:text-7xl font-bold text-center mb-20"
         >
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#FFD685] via-[#F74D52] to-[#912A69]">
+          <span
+          style={{ fontFamily: "pricedown"}} 
+          className="bg-clip-text text-transparent bg-gradient-to-r from-[#FFD685] via-[#F74D52] to-[#912A69]">
             Past Sponsors
           </span>
         </motion.h2>

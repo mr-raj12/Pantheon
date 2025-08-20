@@ -280,7 +280,11 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
           />
 
           <AboutSection hero2ContainerRef={hero2ContainerRef} />
+          <br />
+          <br />
+          <div>
           <Sponsors/> {/* Past Sponsors Section */}
+          </div>
           <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
           
         </div>
