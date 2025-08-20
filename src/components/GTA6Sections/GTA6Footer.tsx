@@ -110,7 +110,7 @@ const GTA6Footer = () => {
             
             <div className="space-y-4">
               <button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white px-6 py-4 rounded-lg font-bold text-lg transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-purple-500/25 uppercase tracking-wide">
-                Register Now
+                Register Starting Soon
               </button>
               
               <button className="w-full border-2 border-purple-500 text-purple-400 hover:bg-purple-500 hover:text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-105">
