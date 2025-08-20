@@ -5,7 +5,7 @@ import GlitchText from '@/components/jsrepo/TextAnimations';
 
 const HackQuestHero = () => {
   return (
-    <section id="hero" className="relative min-h-screen">      
+    <section id="hero" className=" relative min-h-screen">      
       {/* Hero Content Overlay */}
       <div className="relative z-10 flex items-center justify-center min-h-screen">
         <div className="text-center px-6 max-w-4xl mx-auto">

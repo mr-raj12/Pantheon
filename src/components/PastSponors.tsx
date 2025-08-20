@@ -14,6 +14,7 @@ const sponsors = [
   { text: "Nestle", image: "/sponsors/Nestle.png" },
   { text: "Frostive", image: "/sponsors/Frostive.png" },
 ];
+
 const infiniteSponsors = [...sponsors, ...sponsors];
 
 
@@ -25,10 +26,10 @@ const Sponsors = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#1c1829] via-[#1b1828] via-[#19172c] via-[#161520] via-[#14131c] via-[#121218] to-[#111117] text-white overflow-hidden">
       <div className="relative py-20 px-4 md:px-6 lg:px-8 max-w-7xl mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+        <h2
+          // initial={{ opacity: 0, y: 0 }}
+          // whileInView={{ opacity: 1, y: 0 }}
+          // transition={{ duration: 0.8 }}
           className="text-5xl md:text-7xl font-bold text-center mb-20"
         >
           <span
@@ -36,27 +37,27 @@ const Sponsors = () => {
           className="bg-clip-text text-transparent bg-gradient-to-r from-[#FFD685] via-[#F74D52] to-[#912A69]">
             Past Sponsors
           </span>
-        </motion.h2>
+        </h2>
 
         <div className="relative w-full min-h-[80vh] overflow-hidden">
           <LampContainer className={"cool"}>
-            <motion.div
-              initial={{ opacity: 0.5, y: 100 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.8, ease: "easeInOut" }}
+            <div
+              // initial={{ opacity: 0.5, y: 100 }}
+              // whileInView={{ opacity: 1, y: 0 }}
+              // transition={{ delay: 0.3, duration: 0.8, ease: "easeInOut" }}
               className="relative w-full h-full"
             >
               <div className="relative overflow-hidden w-full">
                 <div className="flex space-x-8 overflow-hidden w-full h-[350px] items-center">
                   {[...Array(3)].map((_, i) => (
                     <motion.div key={i} className="flex space-x-8 animate-scroll">
-                      {sponsors.map((sponsor, index) => (
+                      {infiniteSponsors.map((sponsor, index) => (
                         <div
                           key={index}
-                          className="flex-none w-72 h-72 relative group transition-all duration-300 hover:scale-105"
+                          className="sponsor-card flex-none w-72 h-72 relative group transition-all duration-300 hover:scale-105"
                         >
                           <div className="absolute inset-0 bg-gradient-to-r from-[#FFD685]/20 via-[#F74D52]/20 to-[#912A69]/20 opacity-0 group-hover:opacity-100 rounded-xl transition-opacity duration-300"></div>
-                          <div className="w-full h-full flex flex-col items-center justify-center bg-[#1c1829]/50 backdrop-blur-xl rounded-xl p-6 border border-[#FFD685]/10 group-hover:border-[#FFD685]/50 shadow-lg group-hover:shadow-[0_0_30px_#FFD685] transition-all duration-300">
+                          <div className="w-full h-full flex flex-col items-center justify-center backdrop-blur-xl rounded-xl p-6 border border-[#FFD685]/10 group-hover:border-[#FFD685]/50 shadow-lg group-hover:shadow-[0_0_30px_#FFD685] transition-all duration-300">
                             <motion.img
                               initial={{ scale: 0.8, opacity: 0 }}
                               whileInView={{ scale: 1, opacity: 1 }}
@@ -73,7 +74,7 @@ const Sponsors = () => {
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </div>
           </LampContainer>
         </div>
       </div>

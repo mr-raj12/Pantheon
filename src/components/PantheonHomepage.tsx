@@ -41,7 +41,7 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 30);
+    }, 3000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -55,6 +55,8 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
   const heroTextLogoRef = useRef<HTMLDivElement>(null);
   const hero1ContainerRef = useRef<HTMLDivElement>(null);
   const hero2ContainerRef = useRef<HTMLDivElement>(null);
+  // Add sponsors ref
+  const sponsorsContainerRef = useRef<HTMLDivElement>(null);
 
   const toggleNavigation = () => {
     setIsNavOpen(prev => !prev);
@@ -122,7 +124,7 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
           scrub: 2,
           pin: true,
           start: 'top top',
-          end: '+=2000',
+          end: '+=4000', // Extended for sponsors section
         },
       });
 
@@ -197,7 +199,7 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
             rgba(32,31,66,0) 150vh)`,
         },
         {
-          scale: 1.2, 
+          scale: 1.2,
           maskImage: `linear-gradient(to top, rgb(0,0,0) 85%, rgba(0,0,0,0) 100%)`,
           backgroundImage: `radial-gradient(circle at 50% 3.95vh,
             rgba(255,213,133,0.25) 0vh,
@@ -209,10 +211,63 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
         '<1.2'
       );
 
-      
-      
-      
-      
+      // Transition from About to Sponsors
+      tl.to(
+        hero2ContainerRef.current,
+        {
+          scale: 0.8,
+          opacity: 0,
+          maskImage: `linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 100%)`,
+          duration: 2,
+        },
+        '+=1'
+      );
+
+      // Show sponsors section
+      if (sponsorsContainerRef.current) {
+        tl.set(sponsorsContainerRef.current, { visibility: 'visible', opacity: 0 });
+
+        tl.fromTo(
+          sponsorsContainerRef.current,
+          {
+            opacity: 0,
+            scale: 0.9,
+            y: 100,
+            filter: 'brightness(0.3) saturate(0.5)',
+          },
+          {
+            opacity: 1,
+            scale: 1,
+            y: 0,
+            filter: 'brightness(1) saturate(1)',
+            duration: 3,
+            ease: 'power2.out',
+          },
+          '<+=0.5'
+        );
+
+        // Animate sponsors cards with stagger effect
+        const sponsorCards = sponsorsContainerRef.current.querySelectorAll('.sponsor-card');
+        if (sponsorCards.length > 0) {
+          tl.fromTo(
+            sponsorCards,
+            {
+              y: 0,
+              opacity: 0,
+              scale: 0.8,
+            },
+            {
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 1.5,
+              stagger: 0.2,
+              ease: 'back.out(1.7)',
+            },
+            '<+=1'
+          );
+        }
+      }
 
       return () => {
         ScrollTrigger.getAll().forEach(trigger => trigger.kill());
@@ -280,13 +335,19 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
           />
 
           <AboutSection hero2ContainerRef={hero2ContainerRef} />
-          <br />
-          <br />
-          <div>
-          <Sponsors/> {/* Past Sponsors Section */}
+
+          {/* Sponsors section with ref and initially hidden */}
+          <div
+            ref={sponsorsContainerRef}
+            className="absolute inset-0 w-full min-h-screen flex items-center justify-center"
+            style={{ visibility: 'hidden', opacity: 0 }}
+          >
+            <Sponsors />
           </div>
+
+          <div className='py-20' ></div>
+
           <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
-          
         </div>
 
         {/* GTA sections with Jason and Lucia videos */}

@@ -90,7 +90,7 @@ const AboutSection = forwardRef<HTMLDivElement, AboutSectionProps>(
           sectionRef.current = node;
         }}
         id="about-section"
-        className="absolute inset-0 flex justify-center items-center h-screen opacity-0"
+        className="absolute inset-0 flex justify-center -z-[1] items-center h-screen opacity-0"
         style={{}}
       >
         <section className="text-[#F6F1E2] px-6 py-24 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
@@ -144,7 +144,7 @@ const AboutSection = forwardRef<HTMLDivElement, AboutSectionProps>(
             <div className="mt-8">
               <a
                 href="/gta6"
-                className="inline-block bg-gradient-to-r from-[#ff6b9d] to-[#9d2f6a] text-white px-8 py-4 rounded-full text-lg font-semibold hover:scale-105 transition-transform duration-300 shadow-lg"
+                className="inline-block bg-gradient-to-r from-[#ff6b9d] to-[#9d2f6a] text-white px-8 py-4 rounded-full text-lg font-semibold hover:scale-105 transition-transform duration-300 shadow-lg  "
               >
                 Experience Pantheon 2025 ✨
               </a>

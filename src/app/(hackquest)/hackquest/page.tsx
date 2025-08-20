@@ -117,7 +117,7 @@ export default function HackQuestPage() {
           src="/space/index.html"
           title="HackQuest Space Background"
           className="w-full h-full border-none"
-          style={{ 
+          style={{
             pointerEvents: 'none',
             width: '200vw',
             height: '120vh',
