@@ -1,12 +1,11 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useSession, signIn } from 'next-auth/react';
-
+import { useSession, signIn,signOut } from 'next-auth/react';
 
 interface NavigationProps {
   isOpen: boolean;
@@ -14,27 +13,25 @@ interface NavigationProps {
   onToggle: () => void;
 }
 
-export default function Navigation({ isOpen , setIsOpen , onToggle }: NavigationProps) {
+export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationProps) {
   const { data: session } = useSession();
   const navOverlayRef = useRef<HTMLDivElement>(null);
   const navContentRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const menuItemsRef = useRef<HTMLUListElement>(null);
   const hamburgerRef = useRef<HTMLButtonElement>(null);
-
   const imageWrapperRef = useRef<HTMLDivElement>(null);
+  const userDropdownRef = useRef<HTMLDivElement>(null);
 
   const tl = useRef<gsap.core.Timeline | null>(null);
-
   const defaultImage = "/pantheon_logo_purple.png";
   const [imageSrc, setImageSrc] = useState('');
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const menuItems = [
     { name: 'HACKQUEST', href: '/hackquest', img: "/hackathon.jpeg" },
     { name: 'EVENTS', href: '/events', img: "/events.jpg" },
     { name: 'GALLERY', href: '/gallery', img: "/gallery.webp" },
-    // { name: 'GTA6 EXPERIENCE', href: '/gta6', img: "/pantheon_hero.webp" },
-    // { name: 'TEAM', href: '/team', img: "/team.webp" },
     { name: 'SPONSORS', href: '/sponsors', img: "/sponsor.jpg" },
     { name: 'LEADERBOARD', href: '/leaderboard', img: "/dev.webp" },
   ];
@@ -75,7 +72,6 @@ export default function Navigation({ isOpen , setIsOpen , onToggle }: Navigation
   // Hover image animation
   const handleMouseEnter = (imgSrc: string) => {
     if (imgSrc === imageSrc) return;
-
     gsap.to(imageWrapperRef.current, {
       opacity: 0,
       duration: 0.5,
@@ -95,7 +91,6 @@ export default function Navigation({ isOpen , setIsOpen , onToggle }: Navigation
 
   const handleMouseLeave = () => {
     if (imageSrc === defaultImage) return;
-
     gsap.to(imageWrapperRef.current, {
       opacity: 0,
       duration: 0.4,
@@ -118,7 +113,6 @@ export default function Navigation({ isOpen , setIsOpen , onToggle }: Navigation
   useGSAP(() => {
     const lines = hamburgerRef.current?.querySelectorAll('span');
     if (!lines) return;
-
     if (isOpen) {
       gsap.to(lines[0], { rotation: 45, y: 8, duration: 0.3, ease: 'power2.out' });
       gsap.to(lines[1], { opacity: 0, duration: 0.3, ease: 'power2.out' });
@@ -130,30 +124,40 @@ export default function Navigation({ isOpen , setIsOpen , onToggle }: Navigation
     }
   }, [isOpen]);
 
+  // Close dropdown if click outside
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (userDropdownRef.current && !userDropdownRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   return (
     <>
       {/* Hamburger Button */}
-        <div
+      <div
         className="fixed top-[30px] left-[30px] z-[1001] bg-transparent border-none cursor-pointer p-2.5 gap-1.5 md:top-5 md:right-5"
-        onClick={() => {setIsOpen(false) }}
-        >
-          <Link href="/">
-            <Image
-              src="/pantheon_logo_purple.png"
-              alt='Pantheon logo'
-              
-              width={40}
-              height={40}
-            />
-          </Link>
-        </div>
-        <button
-          ref={hamburgerRef}
-          onClick={onToggle}
-          className="flex w-full justify-around "
-        >
+        onClick={() => setIsOpen(false)}
+      >
+        <Link href="/">
+          <Image
+            src="/pantheon_logo_purple.png"
+            alt='Pantheon logo'
+            width={40}
+            height={40}
+          />
+        </Link>
+      </div>
+      <button
+        ref={hamburgerRef}
+        onClick={onToggle}
+        className="flex w-full justify-around"
+      >
         <div
-        className="fixed top-[40px] right-[30px] z-[1001] bg-transparent border-none cursor-pointer p-2.5 flex flex-col gap-1.5 md:top-5 md:right-5"
+          className="fixed top-[40px] right-[30px] z-[1001] bg-transparent border-none cursor-pointer p-2.5 flex flex-col gap-1.5 md:top-5 md:right-5"
         >
           <span className="w-[30px] h-[3px] bg-white"></span>
           <span className="w-[30px] h-[3px] bg-white"></span>
@@ -170,28 +174,24 @@ export default function Navigation({ isOpen , setIsOpen , onToggle }: Navigation
         <div ref={navContentRef} className="flex w-full h-full relative flex-col md:flex-row">
 
           {/* Left side - Image with radial gradient */}
-          {/* Left side - Image with GTA VI style vignette radial gradient */}
           <div className="flex-none md:flex-[0_0_50%] flex items-center justify-center relative overflow-hidden h-[35%] md:h-full">
-            {/* Enhanced Circular Gradient Background */}
             <div
               className="absolute inset-0"
               style={{
-                background: `
-                radial-gradient(
-                circle at 50% 50%,
-                rgba(200, 160, 90, 0.8) 0%,    /* dark golden center */
-                rgba(200, 160, 90, 0.6) 20%,   /* golden mid */
-                rgba(180, 50, 60, 0.6) 40%,    /* deep crimson */
-                rgba(120, 35, 85, 0.6) 60%,    /* dark magenta */
-                rgba(30, 25, 60, 0) 100%       /* fade to near-black edges */
-              )`
+                background: `radial-gradient(
+                  circle at 50% 50%,
+                  rgba(200, 160, 90, 0.8) 0%,
+                  rgba(200, 160, 90, 0.6) 20%,
+                  rgba(180, 50, 60, 0.6) 40%,
+                  rgba(120, 35, 85, 0.6) 60%,
+                  rgba(30, 25, 60, 0) 100%
+                )`
               }}
             ></div>
 
-            {/* Image Preview */}
             <div ref={previewRef} className="flex items-center justify-center relative z-[2] w-full h-full">
               <div ref={imageWrapperRef} className="w-full h-full relative">
-                {imageSrc && (
+                {imageSrc ? (
                   <Image
                     src={imageSrc}
                     alt="Preview"
@@ -199,8 +199,7 @@ export default function Navigation({ isOpen , setIsOpen , onToggle }: Navigation
                     priority
                     className="object-cover brightness-[1.2] contrast-[1.1]"
                   />
-                )}
-                {!imageSrc && (
+                ) : (
                   <div className="w-full h-full flex justify-center items-center">
                     <Image
                       src={defaultImage}
@@ -216,18 +215,19 @@ export default function Navigation({ isOpen , setIsOpen , onToggle }: Navigation
             </div>
           </div>
 
-
           {/* Right side - Menu Items */}
           <div className="flex-1 flex flex-col px-10 md:px-20 bg-slate-800">
+
             {/* Top nav bar */}
-            <div className="flex justify-evenly px-10 h-40 items-center py-8 border-b border-slate-700/50">
+            <div className="flex justify-between px-10 h-40 items-center py-8 border-b border-slate-700/50">
+
               {/* Links */}
               <div className="flex gap-8 items-center">
                 {navItems.filter(item => item.type === 'link').map((item, index) => (
                   <a
                     key={index}
                     href={item.href}
-                    onClick={()=> setIsOpen(!isOpen) }
+                    onClick={() => setIsOpen(!isOpen)}
                     className="group relative text-slate-300 text-sm md:text-base font-light tracking-[1.5px] uppercase hover:text-white transition-all duration-300 ease-out"
                   >
                     {item.name}
@@ -236,36 +236,65 @@ export default function Navigation({ isOpen , setIsOpen , onToggle }: Navigation
                 ))}
               </div>
 
-              {/* CTA */}
-              <div className="flex items-center">
+              {/* CTA / User Button */}
+              <div className="flex items-center gap-2 relative" ref={userDropdownRef}>
                 {session ? (
-                  <a href="/team" className="group relative rounded-full font-semibold text-sm tracking-wide shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out before:absolute before:inset-0 before:rounded-full before:bg-black/20 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 overflow-hidden flex items-center gap-1 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-1 py-1">
-                    {session.user?.image ? (
+                  <div className="relative">
+                    {/* User Button */}
+                    <button
+                      onClick={() => setDropdownOpen(!dropdownOpen)}
+                      className="flex items-center gap-2 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 px-2 py-1 rounded-full shadow hover:scale-105 transition-transform"
+                    >
                       <Image
-                        src={session.user.image}
-                        alt={session.user.name || 'User'}
+                        src={session.user?.image || "/default-user.png"}
+                        alt={session.user?.name || "User"}
                         width={32}
                         height={32}
                         className="rounded-full border-2 border-green-400"
                       />
-                    ) : (
-                      <div className="w-8 h-8 bg-gradient-to-br from-amber-400 to-yellow-400 rounded-full flex items-center justify-center">
-                        <svg className="w-4 h-4 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                        </svg>
+                      <span className="text-sm font-semibold">
+                        {session.user?.name?.split(" ")[0] || session.user?.email}
+                      </span>
+                      <svg
+                        className={`w-4 h-4 transform transition-transform duration-300 ${dropdownOpen ? "rotate-180" : ""
+                          }`}
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+
+                    {/* Dropdown Menu */}
+                    {dropdownOpen && (
+                      <div className="absolute right-0 mt-2 w-40 bg-slate-800 border border-slate-700 rounded-lg shadow-lg z-50">
+                        <button
+                          onClick={() => signOut({ callbackUrl: "/" })}
+                          className="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-slate-700 rounded-t-lg"
+                        >
+                          Logout
+                        </button>
+                        <a
+                          href="/profile"
+                          className="block px-4 py-2 text-sm text-slate-200 hover:bg-slate-700"
+                        >
+                          Profile
+                        </a>
+                        <a
+                          href="/settings"
+                          className="block px-4 py-2 text-sm text-slate-200 hover:bg-slate-700 rounded-b-lg"
+                        >
+                          Settings
+                        </a>
                       </div>
                     )}
-                    <div className="flex flex-col">
-                      <span className="text-sm text-slate-900 font-semibold">
-                        {(session.user?.name?.split(' ')[0]) || session.user?.email}
-                      </span>
-                    </div>
-                    <svg className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </a>
+                  </div>
                 ) : (
-                  <button onClick={() => signIn("google", { callbackUrl: "/" })} className="group relative rounded-full font-semibold text-sm tracking-wide shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out before:absolute before:inset-0 before:rounded-full before:bg-black/20 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 overflow-hidden flex items-center gap-1 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-1 py-1">
+                  <button
+                    onClick={() => signIn("google", { callbackUrl: "/" })}
+                    className="group relative rounded-full font-semibold text-sm tracking-wide shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out before:absolute before:inset-0 before:rounded-full before:bg-black/20 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 overflow-hidden flex items-center gap-1 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-1 py-1"
+                  >
                     <div className="w-8 h-8 bg-gradient-to-br from-slate-400 to-slate-600 rounded-full flex items-center justify-center">
                       <svg className="w-4 h-4 text-slate-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
