@@ -187,14 +187,31 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
       tl.fromTo(
         hero2ContainerRef.current,
         {
-          backgroundImage: `radial-gradient(circle at 50% 200vh, rgba(255,214,135,0) 0, rgba(157,47,106,0.5) 90vh, rgba(157,47,106,0.8) 120vh, rgba(32,31,66,0) 150vh)`,
+          scale: 1,
+          maskImage: `linear-gradient(to top, rgb(0,0,0) 85%, rgba(0,0,0,0) 100%)`,
+          backgroundImage: `radial-gradient(circle at 50% 200vh,
+            rgba(255,214,135,0) 0,
+            rgba(157,47,106,0.1) 90vh,
+            rgba(157,47,106,0.2) 120vh,
+            rgba(32,31,66,0) 150vh)`,
         },
         {
-          backgroundImage: `radial-gradient(circle at 50% 3.9575vh, rgb(255,213,133) 0vh, rgb(247,77,82) 50.011vh, rgb(145,42,105) 90.0183vh, rgba(32,31,66,0) 140.599vh)`,
+          scale: 1.2, 
+          maskImage: `linear-gradient(to top, rgb(0,0,0) 85%, rgba(0,0,0,0) 100%)`,
+          backgroundImage: `radial-gradient(circle at 50% 3.95vh,
+            rgba(255,213,133,0.25) 0vh,
+            rgba(247,77,82,0.25) 50vh,
+            rgba(145,42,105,0.3) 90vh,
+            rgba(32,31,66,0) 140vh)`,
           duration: 3,
         },
         '<1.2'
       );
+
+      
+      
+      
+      
 
       return () => {
         ScrollTrigger.getAll().forEach(trigger => trigger.kill());
