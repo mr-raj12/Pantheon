@@ -29,7 +29,7 @@ const AboutSection = forwardRef<HTMLDivElement, AboutSectionProps>(
         const visibility = computedStyle.visibility;
         
         // Debug logging
-        console.log('AboutSection visibility check:', { opacity, visibility, isVisible });
+        // console.log('AboutSection visibility check:', { opacity, visibility, isVisible });
         
         // Check if the element is visible (opacity > 0 and visibility is not hidden)
         if (opacity > 0.3 && visibility !== 'hidden') {
@@ -42,7 +42,7 @@ const AboutSection = forwardRef<HTMLDivElement, AboutSectionProps>(
       const initialDelay = setTimeout(() => {
         // Check immediately after delay
         if (checkVisibility()) {
-          console.log('AboutSection visible after delay');
+          // console.log('AboutSection visible after delay');
           setIsVisible(true);
           return;
         }
@@ -50,7 +50,7 @@ const AboutSection = forwardRef<HTMLDivElement, AboutSectionProps>(
         // Set up interval to check visibility
         const interval = setInterval(() => {
           if (checkVisibility()) {
-            console.log('AboutSection became visible');
+            // console.log('AboutSection became visible');
             setIsVisible(true);
             clearInterval(interval);
           }
@@ -58,7 +58,7 @@ const AboutSection = forwardRef<HTMLDivElement, AboutSectionProps>(
 
         // Cleanup interval after 10 seconds to prevent memory leaks
         const timeout = setTimeout(() => {
-          console.log('AboutSection visibility check timeout');
+          // console.log('AboutSection visibility check timeout');
           clearInterval(interval);
         }, 10000);
 
