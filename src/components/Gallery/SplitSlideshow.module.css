@@ -1,0 +1,82 @@
+/* SplitSlideshow.module.css */
+
+/* Main container */
+.splitSlideshow {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  background: #110101;
+  margin-right: 10px;
+  overflow: hidden;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Common styles for both sliders */
+.slideshow {
+  position: absolute;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Left slider container */
+.slideshowLeft {
+  width: 50vw;
+  left: 0;
+  z-index: 2;
+}
+
+/* Right slider container */
+.slideshowRight {
+  width: 50vw;
+  right: 0;
+  left: auto;
+  overflow: hidden;
+  pointer-events: none; /* prevent interaction */
+}
+
+/* Each slide item */
+.item {
+  height: 100vh;
+  width: 100%; /* Fill container width */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Centered text overlay */
+.slideshowText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  font-size: 80px;
+  width: 100vw;
+  text-align: center;
+  color: #fff;
+  font-family: 'Roboto Condensed', sans-serif;
+  font-weight: 100;
+  text-transform: uppercase;
+  letter-spacing: 20px;
+  line-height: 0.8;
+  pointer-events: none;
+}
+
+/* Each text slide item */
+.textItem {
+  display: block;
+}
+
+/* Optional: add a subtle fade effect on slides */
+.slick-slide {
+  transition: opacity 0.8s ease-in-out;
+}
+
+/* Responsive font size for mobile */
+@media (max-width: 767px) {
+  .slideshowText {
+    font-size: 40px;
+    letter-spacing: 10px;
+  }
+}
