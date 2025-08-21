@@ -167,7 +167,7 @@ export default function ComingSoonPage(): JSX.Element {
     }
 
     return (
-        <div className="h-screen relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#16213e]">
+        <div className="min-h-screen relative overflow-hidden flex items-center justify-center bg-gradient-to-br from-[#0a0a0a] via-[#1a1a2e] to-[#16213e]">
             {/* Modern animated background particles */}
             <div className="absolute inset-0 overflow-hidden">
                 <div className="absolute w-96 h-96 bg-pink-500/8 rounded-full blur-3xl top-20 left-20 animate-pulse"></div>
