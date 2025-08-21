@@ -61,24 +61,15 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
   },
   icons: {
-    icon: "/favicon.ico",      // ✅ browser favicon
-    shortcut: "/favicon.ico",  // ✅ fallback
-    apple: "/logo-192.png",    // ✅ Apple Touch Icon
+    icon: "/favicon.ico", // ✅ only one favicon
   },
-  manifest: "/manifest.json", // ✅ required for PWA
+  manifest: "/manifest.json",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000", // ✅ matches your brand / manifest.json
+  themeColor: "#000000",
 };
 
 export default function RootLayout({
