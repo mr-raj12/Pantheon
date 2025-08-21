@@ -39,9 +39,9 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
 
   const navItems = [
     { name: session ? `HI,${session?.user?.name}` : 'SIGN IN', href: session ? '/' : '/auth/signin', img: "/events.jpg", type: 'cta' },
-    { name: 'DEVS', href: '#hackquest', img: "/hackathon.jpeg", type: 'link' },
-    { name: 'CONTACT US', href: '#contact', img: "/gallery.webp", type: 'link' },
-    { name: 'TEAM', href: '#team', img: "/team.webp", type: 'link' },
+    { name: 'DEVS', href: '/devs', img: "/hackathon.jpeg", type: 'link' },
+    { name: 'CONTACT US', href: '/contact', img: "/gallery.webp", type: 'link' },
+    { name: 'TEAM', href: '/team', img: "/team.webp", type: 'link' },
   ];
 
   // Animation setup
@@ -239,9 +239,9 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
         <div
           className="fixed top-[40px] right-[30px] z-[1001] bg-transparent border-none cursor-pointer p-2.5 flex flex-col gap-1.5 md:top-5 md:right-5"
         >
-          <span className="w-[30px] h-[3px] bg-white"></span>
-          <span className="w-[30px] h-[3px] bg-white"></span>
-          <span className="w-[30px] h-[3px] bg-white"></span>
+          <span className="w-8 h-[3px] bg-white transition-all duration-300"></span>
+          <span className="w-8 h-[3px] bg-white transition-all duration-300"></span>
+          <span className="w-8 h-[3px] bg-white transition-all duration-300"></span>
         </div>
       </button>
 
