@@ -157,6 +157,7 @@ const TimelineSection = forwardRef<HTMLElement, TimelineSectionProps>(
                 id={id}
                 ref={ref}
                 className="min-h-screen w-full relative flex flex-col overflow-hidden"
+                style={{ fontFamily: 'var(--hackquest-font-primary)' }}
             >
                 {/* Dark overlay for better text readability */}
                 <div className="absolute inset-0 z-1 bg-transparent"></div>
@@ -165,22 +166,23 @@ const TimelineSection = forwardRef<HTMLElement, TimelineSectionProps>(
                 <div className="relative z-30 container mx-auto px-6 py-16">
                     {/* Header */}
                     <div className="text-center mb-16">
-                        <h1
+                                                <h1 
                             className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold uppercase tracking-wider mb-8"
                             style={{
-                                fontFamily: 'Pricedown, sans-serif',
+                                fontFamily: 'var(--hackquest-font-primary)',
                                 background: 'linear-gradient(45deg, #ff6b9d, #4ecdc4, #45b7d1)',
                                 WebkitBackgroundClip: 'text',
                                 WebkitTextFillColor: 'transparent',
                                 backgroundClip: 'text',
-                                filter: 'drop-shadow(0 0 20px rgba(255, 107, 157, 0.3))',
+                                textShadow: '0 0 30px rgba(255, 107, 157, 0.3)',
+                                filter: 'drop-shadow(0 0 20px rgba(78, 205, 196, 0.2))'
                             }}
                         >
-                            TIMELINE
+                            MISSION TIMELINE
                         </h1>
                         <div className="w-32 sm:w-40 lg:w-48 h-1 bg-gradient-to-r from-[#ff6b9d] to-[#4ecdc4] mx-auto mb-8"></div>
                         <p className="text-xl sm:text-2xl md:text-3xl text-white/80 max-w-4xl mx-auto leading-relaxed">
-                            Your complete guide to the <span className="text-[#4ecdc4] font-bold">24-hour adventure</span> through Vice City&apos;s digital underworld
+                            Your complete guide to the <span className="text-[#4ecdc4] font-bold">24-hour adventure</span> through BIT MESRA&apos;s digital underworld
                         </p>
                     </div>
 
@@ -230,7 +232,7 @@ const TimelineSection = forwardRef<HTMLElement, TimelineSectionProps>(
                                                     className="text-2xl font-bold mb-2"
                                                     style={{
                                                         color: getEventColor(event.type),
-                                                        fontFamily: 'Pricedown, sans-serif'
+                                                        fontFamily: 'var(--hackquest-font-primary)'
                                                     }}
                                                 >
                                                     {event.time}
@@ -275,15 +277,15 @@ const TimelineSection = forwardRef<HTMLElement, TimelineSectionProps>(
                     {/* Call to Action */}
                     <div className="text-center mt-20">
                         <div className="bg-transparent backdrop-blur-md border-2 border-[#4ecdc4] rounded-2xl p-8 max-w-2xl mx-auto shadow-2xl" style={{ boxShadow: '0 0 50px rgba(78, 205, 196, 0.3), 0 10px 40px rgba(0,0,0,0.3)' }}>
-                            <h3 className="text-3xl font-bold text-white mb-4" style={{ fontFamily: 'Pricedown, sans-serif' }}>
+                            <h3 className="text-3xl font-bold text-white mb-4" style={{ fontFamily: 'var(--hackquest-font-primary)' }}>
                                 READY TO JOIN THE HEIST?
                             </h3>
                             <p className="text-gray-300 mb-6">
-                                Register now and be part of the most epic hackathon in Vice City!
+                                Register now and be part of the most epic hackathon in BIT MESRA!
                             </p>
                             <button
                                 className="px-8 py-4 bg-gradient-to-r from-[#ff6b9d] to-[#4ecdc4] text-black font-bold text-lg rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-lg"
-                                style={{ fontFamily: 'Pricedown, sans-serif' }}
+                                style={{ fontFamily: 'var(--hackquest-font-primary)' }}
                             >
                                 REGISTERATION STARTING SOON
                             </button>

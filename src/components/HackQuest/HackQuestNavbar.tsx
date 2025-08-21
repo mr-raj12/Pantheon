@@ -65,22 +65,22 @@ const HackQuestNavbar = () => {
           ? 'bg-black/20 backdrop-blur-md border-b border-gray-800/30' 
           : 'bg-transparent'
       }`}
-      style={{ fontFamily: '"Martian Mono", monospace' }}
+      style={{ fontFamily: 'var(--hackquest-font-primary)' }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between py-6">
+        <div className="flex items-center justify-between py-4 sm:py-6">
           
           {/* Logo/Brand */}
-          <Link href="/" className="flex items-center space-x-3 group">
+          <Link href="/" className="flex items-center space-x-2 sm:space-x-3 group">
             <div 
-              className="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110"
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110"
               style={{
                 background: 'linear-gradient(135deg, #00f8f1 0%, #ffbd1e 50%, #fe848f 100%)',
                 boxShadow: '0 0 20px rgba(0, 248, 241, 0.3)'
               }}
             >
               <svg 
-                className="w-6 h-6 text-black font-bold" 
+                className="w-4 h-4 sm:w-6 sm:h-6 text-black font-bold" 
                 fill="currentColor" 
                 viewBox="0 0 24 24"
               >
@@ -91,7 +91,7 @@ const HackQuestNavbar = () => {
             </div>
             <div>
               <div 
-                className="text-lg font-bold"
+                className="text-base sm:text-lg font-bold"
                 style={{
                   background: 'linear-gradient(135deg, #fff9cb 0%, #00f8f1 100%)',
                   backgroundClip: 'text',
@@ -101,14 +101,14 @@ const HackQuestNavbar = () => {
               >
                 HACKQUEST
               </div>
-              <div className="text-xs text-gray-400 -mt-1">
+              <div className="text-xs text-gray-400 -mt-1 hidden sm:block">
                 PANTHEON 2025
               </div>
             </div>
           </Link>
 
           {/* Desktop Navigation (centered) */}
-          <div className="hidden md:flex flex-1 items-center justify-center space-x-8">
+          <div className="hidden lg:flex flex-1 items-center justify-center space-x-6 xl:space-x-8">
             {navItems.map((item) => (
               <Link
                 key={item.label}
@@ -124,29 +124,29 @@ const HackQuestNavbar = () => {
             ))}
           </div>
 
-          {/* CTA Button */}
-          <div className="hidden md:flex">
+          {/* CTA Button - Hidden on mobile, visible on larger screens */}
+          <div className="hidden lg:flex">
             <button
-              className="px-6 py-2 text-sm font-bold text-black rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg"
+              className="px-4 xl:px-6 py-2 text-xs xl:text-sm font-bold text-black rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg whitespace-nowrap"
               style={{
                 background: 'linear-gradient(135deg, #fff9cb 0%, #ffbd1e 100%)',
                 boxShadow: '0 0 15px rgba(255, 249, 203, 0.3)'
               }}
             >
-              REGISTERATION STARTING SOON
+              REGISTER SOON
             </button>
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <button
               onClick={toggleNavigation}
-              className="text-gray-300 hover:text-white transition-colors duration-300 p-2 flex flex-col gap-1"
-              aria-label="Open Navigation Menu"
+              className="text-gray-300 hover:text-white transition-colors duration-300 p-2 flex flex-col gap-1 relative"
+              aria-label={isNavOpen ? "Close Navigation Menu" : "Open Navigation Menu"}
             >
-              <span className="w-5 h-0.5 bg-current transition-all duration-300"></span>
-              <span className="w-5 h-0.5 bg-current transition-all duration-300"></span>
-              <span className="w-5 h-0.5 bg-current transition-all duration-300"></span>
+              <span className={`w-5 h-0.5 bg-current transition-all duration-300 ${isNavOpen ? 'rotate-45 translate-y-1.5' : ''}`}></span>
+              <span className={`w-5 h-0.5 bg-current transition-all duration-300 ${isNavOpen ? 'opacity-0' : ''}`}></span>
+              <span className={`w-5 h-0.5 bg-current transition-all duration-300 ${isNavOpen ? '-rotate-45 -translate-y-1.5' : ''}`}></span>
             </button>
           </div>
         </div>
@@ -162,11 +162,11 @@ const HackQuestNavbar = () => {
         }}
       />
       
-      {/* Mobile Navigation Menu - Custom for HackQuest */}
+      {/* Mobile Navigation Menu - Enhanced for HackQuest */}
       {isNavOpen && (
-        <div className="md:hidden fixed inset-0 bg-black/90 backdrop-blur-md z-40 pt-20">
-          <div className="flex flex-col items-center justify-center h-full space-y-8">
-            {navItems.map((item) => (
+        <div className="lg:hidden fixed inset-0 bg-black/95 backdrop-blur-md z-40 pt-20">
+          <div className="flex flex-col items-center justify-center h-full space-y-8 px-6">
+            {navItems.map((item, index) => (
               <Link
                 key={item.label}
                 href={item.href}
@@ -174,12 +174,40 @@ const HackQuestNavbar = () => {
                   handleNavClick(e, item.href);
                   setIsNavOpen(false);
                 }}
-                className="text-2xl font-medium text-gray-300 hover:text-white transition-colors duration-300"
+                className="text-xl sm:text-2xl font-medium text-gray-300 hover:text-white transition-colors duration-300 relative group"
+                style={{
+                  fontFamily: 'var(--hackquest-font-primary)',
+                  animationDelay: `${index * 100}ms`,
+                }}
               >
                 {item.label}
+                <span 
+                  className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-[#00f8f1] to-[#ffbd1e] transition-all duration-300 group-hover:w-full"
+                />
               </Link>
             ))}
+            
+            {/* Mobile CTA Button */}
+            <button
+              className="mt-8 px-6 py-3 text-sm font-bold text-black rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg"
+              style={{
+                background: 'linear-gradient(135deg, #fff9cb 0%, #ffbd1e 100%)',
+                boxShadow: '0 0 15px rgba(255, 249, 203, 0.3)',
+                fontFamily: 'var(--hackquest-font-primary)'
+              }}
+            >
+              REGISTER SOON
+            </button>
           </div>
+          
+          {/* Close button overlay */}
+          <button
+            onClick={() => setIsNavOpen(false)}
+            className="absolute top-6 right-6 text-white/60 hover:text-white text-3xl"
+            aria-label="Close Menu"
+          >
+            ×
+          </button>
         </div>
       )}
     </nav>
