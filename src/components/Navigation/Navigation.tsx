@@ -13,6 +13,27 @@ interface NavigationProps {
   onToggle: () => void;
 }
 
+function useDropdownPosition(ref: React.RefObject<HTMLDivElement>) {
+  const [position, setPosition] = useState<"right" | "left">("right");
+
+  useEffect(() => {
+    if (!ref.current) return;
+
+    const dropdownRect = ref.current.getBoundingClientRect();
+    const viewportWidth = window.innerWidth;
+
+    const overflowRight = dropdownRect.right > viewportWidth;
+    if (overflowRight) {
+      setPosition("left");
+    } else {
+      setPosition("right");
+    }
+  }, [ref]);
+
+  return position;
+}
+
+
 export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationProps) {
   const { data: session } = useSession();
   const navOverlayRef = useRef<HTMLDivElement>(null);
@@ -28,6 +49,9 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
   const defaultImage = "/pantheon_logo_purple.png";
   const [imageSrc, setImageSrc] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  const dropdownPosition = useDropdownPosition(userDropdownRef);
+
 
   const menuItems = [
     { name: 'HACKQUEST', href: '/hackquest', img: "/hackathon.jpeg" },
@@ -50,14 +74,14 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
 
     gsap.set(navOverlayRef.current, { x: '100%' });
     gsap.set(previewRef.current, { x: -100, opacity: 0 });
-    gsap.set(menuItemsRef.current?.children || [], { x: 100, opacity: 0 });
+    gsap.set(menuItemsRef.current?.children || [], { y: 50, opacity: 0 });
     gsap.set(mobileLogoRef.current, { opacity: 0, scale: 0.8 });
 
     tl.current
       .to(navOverlayRef.current, { x: '0%', duration: 0.6, ease: 'power3.inOut' })
       .to(previewRef.current, { x: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, '-=0.3')
       .to(mobileLogoRef.current, { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' }, '-=0.3')
-      .to(menuItemsRef.current?.children || [], { x: 0, opacity: 1, duration: 0.4, stagger: 0.1, ease: 'power3.out' }, '-=0.2');
+      .to(menuItemsRef.current?.children || [], { y: 0, opacity: 1, duration: 0.4, stagger: 0.1, ease: 'power3.out' }, '-=0.2');
 
     return () => {
       tl.current?.kill();
@@ -112,6 +136,34 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
     });
   };
 
+//   useGSAP(() => {
+//   if (!userDropdownRef.current) return;
+
+//   if (isOpen) {
+//     gsap.fromTo(
+//       userDropdownRef.current,
+//       { opacity: 0, scale: 0.9 },
+//       { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" }
+//     );
+//   } else {
+//     gsap.to(userDropdownRef.current, {
+//       opacity: 0,
+//       scale: 0.9,
+//       duration: 0.3,
+//       ease: "power3.in",
+//     });
+//   }
+// }, [isOpen]);
+
+// useGSAP(() => {
+//   if (isOpen) {
+//     tl.current?.play();
+//   } else {
+//     tl.current?.reverse();
+//   }
+// }, [isOpen]);
+
+
   // Hamburger animation
   useGSAP(() => {
     const lines = hamburgerRef.current?.querySelectorAll('span');
@@ -142,7 +194,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
     <>
       {/* Hamburger Button */}
       {/* Top Left (Mobile Only) */}
-      <div className="fixed top-[30px] left-[20px] z-[1001] md:hidden">
+      <div className="fixed top-[30px] left-[20px] z-[1001] ">
         {!isOpen ? (
           // Show Logo when nav is closed
           <Link href="/">
@@ -154,7 +206,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
             />
           </Link>
         ) : (
-          <div className="flex items-center gap-2 relative ml-4 " ref={userDropdownRef}>
+          <div className="flex items-center gap-2 relative ml-8 mt-10 lg:hidden " ref={userDropdownRef}>
             {session ? (
               <div className="relative">
                 {/* User Button */}
@@ -185,7 +237,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
 
                 {/* Dropdown Menu */}
                 {dropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-40 bg-slate-800 border border-slate-700 rounded-lg shadow-lg z-50">
+                  <div className="absolute left-0 mt-2 w-40 bg-slate-800 border border-slate-700 rounded-lg shadow-lg z-50">
                     <button
                       onClick={() => signOut({ callbackUrl: "/" })}
                       className="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-slate-700 rounded-t-lg"
@@ -237,7 +289,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
         className="flex w-full justify-around"
       >
         <div
-          className="fixed top-[40px] right-[30px] z-[1001] bg-transparent border-none cursor-pointer p-2.5 flex flex-col gap-1.5 md:top-5 md:right-5"
+          className="fixed top-[30px] right-[30px] z-[1001] bg-transparent border-none cursor-pointer p-2.5 flex flex-col gap-1.5 md:top-5 md:right-5"
         >
           <span className="w-8 h-[3px] bg-white transition-all duration-300"></span>
           <span className="w-8 h-[3px] bg-white transition-all duration-300"></span>
@@ -328,28 +380,26 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
             {/* Top nav bar */}
             <div
               className="
-    flex flex-col sm:flex-row 
-    justify-between
-    items-start sm:items-center
+    flex flex-col md:flex-row
+    justify-center md:justify-between
+    items-center
     px-4 sm:px-10
     py-4 sm:py-6
-    mt-20 sm:mt-12
-    `border-b border-slate-700/70`
+    mt-32 md:mt-20
     relative z-10
-    gap-4
+    gap-6 md:gap-4
+    `border-b border-slate-700/70`
   "
             >
 
-
-
               {/* Links */}
-              <div className="flex flex-row gap-6 sm:gap-10 items-center">
+              <div className="flex flex-row flex-wrap gap-6 sm:gap-10 justify-center md:justify-start items-center w-full md:w-auto">
                 {navItems.filter(item => item.type === 'link').map((item, index) => (
                   <a
                     key={index}
                     href={item.href}
                     onClick={() => setIsOpen(!isOpen)}
-                    className="group relative text-slate-300 text-sm font-light tracking-[1.5px] uppercase hover:text-white transition-all duration-300 ease-out"
+                    className="group relative text-slate-300 text-sm md:text-base lg:text-lg font-light tracking-[1.5px] uppercase hover:text-white transition-all duration-300 ease-out px-2"
                   >
                     {item.name}
                     <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-gradient-to-r from-amber-400 to-amber-200 group-hover:w-full transition-all duration-300 ease-out"></span>
@@ -358,7 +408,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
               </div>
 
               {/* CTA / User Button */}
-              <div className=" hidden md:flex items-center gap-2 relative" ref={userDropdownRef}>
+              <div className=" hidden lg:flex items-center gap-2 relative" ref={userDropdownRef}>
                 {session ? (
                   <div className="relative">
                     {/* User Button */}
@@ -434,15 +484,15 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
             </div>
 
             {/* Menu items */}
-            <div className="flex-1 flex flex-col items-center justify-center relative z-10">
-              <ul ref={menuItemsRef} className="flex flex-col w-full max-w-sm pl-2 sm:pl-5 md:pl-[60px]">
+            <div className="flex-1 flex flex-col items-center justify-start pt-16 relative z-10">
+              <ul ref={menuItemsRef} className="flex flex-col w-full items-center max-w-sm pl-2 sm:pl-5 md:pl-[60px]">
                 {menuItems.map((item, index) => (
                   <li key={index}>
                     <a
                       onMouseEnter={() => handleMouseEnter(item.img)}
                       onMouseLeave={handleMouseLeave}
                       href={item.href}
-                      className="relative text-white text-[1.5rem] sm:text-[1.8rem] md:text-[2.5rem] font-light tracking-[2px] sm:tracking-[2px] md:tracking-[4px] uppercase block py-[10px] sm:py-[15px] hover:text-amber-200 transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:bg-amber-200 after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
+                      className="relative text-white text-[2.5rem] sm:text-[1.8rem] md:text-[2.5rem] font-light tracking-[2px] sm:tracking-[2px] md:tracking-[4px] uppercase block py-[10px] sm:py-[15px] hover:text-amber-200 transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:bg-amber-200 after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
                       style={{ fontFamily: '"pricedown", sans-serif' }}
                     >
                       {item.name}
