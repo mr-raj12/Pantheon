@@ -138,3 +138,12 @@ body {
   animation: scroll-left 40s linear infinite;
   animation-delay: -20s; /* start halfway so no initial gap */
 }
+
+/* Hide scrollbar on all browsers */
+.marquee-wrapper:hover {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE 10+ */
+}
+.marquee-wrapper:hover::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
