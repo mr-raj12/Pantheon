@@ -72,28 +72,28 @@ const AboutSection = forwardRef<HTMLDivElement, AboutSectionProps>(
           }
           sectionRef.current = node;
         }}
-        id="about-section"
+              id="about-section"
+              className="
+                absolute inset-0
+                w-screen h-screen
+                flex justify-center items-center
+                overflow-hidden
+                -z-[1] opacity-0
+              "
+            >
+              <section
         className="
-          absolute inset-0
-          w-screen h-screen
-          flex justify-center items-center
-          overflow-hidden
-          -z-[1] opacity-0
+          text-[#F6F1E2]
+          w-full h-full
+          max-w-7xl
+          px-6 sm:px-10 md:px-14 lg:px-16 xl:px-20
+          py-16 sm:py-24 md:py-32 lg:py-40 xl:py-48
+          grid grid-cols-1 md:grid-cols-2
+          gap-6 sm:gap-10 lg:gap-14
+          items-center
+          box-border
         "
       >
-        <section
-  className="
-    text-[#F6F1E2]
-    w-full h-full
-    max-w-7xl
-    px-6 sm:px-10 md:px-14 lg:px-16 xl:px-20
-    py-16 sm:py-24 md:py-32 lg:py-40 xl:py-48
-    grid grid-cols-1 md:grid-cols-2
-    gap-6 sm:gap-10 lg:gap-14
-    items-center
-    box-border
-  "
->
 
 
           {/* Left Text Section */}
@@ -121,23 +121,7 @@ const AboutSection = forwardRef<HTMLDivElement, AboutSectionProps>(
               – where innovation meets celebration.
             </p>
 
-            <div className="mt-6">
-              <a
-                href="/gta6"
-                className="
-                  inline-block
-                  bg-gradient-to-r from-[#ff6b9d] to-[#9d2f6a]
-                  text-white
-                  px-5 sm:px-7 md:px-8 lg:px-10
-                  py-2.5 sm:py-3.5 md:py-4
-                  rounded-full
-                  text-sm sm:text-lg md:text-xl font-semibold
-                  hover:scale-105 transition-transform duration-300 shadow-lg
-                "
-              >
-                Experience Pantheon 2025 ✨
-              </a>
-            </div>
+            
           </div>
 
           {/* Right Stats Section */}
@@ -173,7 +157,7 @@ function Counter({ target }: { target: number }) {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    let interval = setInterval(() => {
+    const interval = setInterval(() => {
       setCount((prev) => {
         if (prev >= target) {
           clearInterval(interval);
