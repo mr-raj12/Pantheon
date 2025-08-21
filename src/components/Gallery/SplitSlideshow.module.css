@@ -1,12 +1,9 @@
-/* SplitSlideshow.module.css */
-
 /* Main container */
 .splitSlideshow {
   position: relative;
   height: 100vh;
   width: 100vw;
   background: #110101;
-  margin-right: 10px;
   overflow: hidden;
   font-family: 'Roboto', sans-serif;
 }
@@ -39,7 +36,7 @@
 /* Each slide item */
 .item {
   height: 100vh;
-  width: 100%; /* Fill container width */
+  width: 100%;
   position: relative;
   overflow: hidden;
 }
@@ -68,15 +65,51 @@
   display: block;
 }
 
-/* Optional: add a subtle fade effect on slides */
+/* Optional fade effect */
 .slick-slide {
   transition: opacity 0.8s ease-in-out;
 }
 
-/* Responsive font size for mobile */
-@media (max-width: 767px) {
+/* ---------------- Responsive ---------------- */
+@media (max-width: 1200px) {
   .slideshowText {
-    font-size: 40px;
+    font-size: 50px;
     letter-spacing: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .splitSlideshow {
+    display: flex;
+    flex-direction: column;   /* stack vertically */
+    height: 100vh;
+  }
+
+  .slideshow {
+    position: relative;       /* override absolute */
+    width: 100%;
+    height: 50vh;             /* half height each */
+  }
+
+  .slideshowLeft,
+  .slideshowRight {
+    width: 100%;
+    left: auto;
+    right: auto;
+  }
+
+  .item {
+    height: 50vh;             /* match container height */
+  }
+
+  .slideshowText {
+    font-size: 28px;          /* smaller font for mobile */
+    letter-spacing: 6px;
+    line-height: 1.1;
+    top: 50%;                 /* stay centered vertically */
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    position: fixed;          /* ensure it stays on top */
+    z-index: 200;            /* higher z-index for mobile */
   }
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import Slider from 'react-slick';
 import Image from 'next/image';
 import "slick-carousel/slick/slick.css";
@@ -11,6 +11,7 @@ export default function SplitSlideshow() {
   const sliderLeftRef = useRef<Slider | null>(null);
   const sliderRightRef = useRef<Slider | null>(null);
   const sliderTextRef = useRef<Slider | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
 
   const leftSlides = [
     { src: "/Glimp1.jpg", text: "Innovation" },
@@ -23,7 +24,6 @@ export default function SplitSlideshow() {
     { src: "/gallery/Glimp3-1.jpg", text: "Culture" },
     { src: "/gallery/Glimp3-2.jpg", text: "Engineering" },
     { src: "/gallery/Glimp3-3.jpg", text: "Future" },
-
   ];
 
   const rightSlides = [
@@ -48,11 +48,8 @@ export default function SplitSlideshow() {
     beforeChange: (current: number, next: number) => {
       if (!sliderRightRef.current || !sliderTextRef.current) return;
 
-      // Sync right slider in opposite direction
       const oppositeIndex = rightSlides.length - 1 - next;
       sliderRightRef.current.slickGoTo(oppositeIndex);
-
-      // Sync text with left slider
       sliderTextRef.current.slickGoTo(next);
     }
   };
@@ -76,8 +73,15 @@ export default function SplitSlideshow() {
     cssEase: 'cubic-bezier(0.7, 0, 0.3, 1)',
   };
 
-  // Mouse wheel scroll
   useEffect(() => {
+    // Check if mobile on mount and resize
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+
     const handleWheel = (e: WheelEvent) => {
       if (!sliderLeftRef.current) return;
       e.preventDefault();
@@ -87,8 +91,36 @@ export default function SplitSlideshow() {
         sliderLeftRef.current.slickPrev();
       }
     };
+
+    let touchStartY = 0;
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0].clientY;
+    };
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      if (!sliderLeftRef.current) return;
+      const touchEndY = e.changedTouches[0].clientY;
+      const deltaY = touchStartY - touchEndY;
+
+      if (Math.abs(deltaY) > 50) { // threshold to avoid small accidental swipes
+        if (deltaY > 0) {
+          sliderLeftRef.current.slickNext(); // swipe up → next
+        } else {
+          sliderLeftRef.current.slickPrev(); // swipe down → prev
+        }
+      }
+    };
+
     window.addEventListener("wheel", handleWheel, { passive: false });
-    return () => window.removeEventListener("wheel", handleWheel);
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchend", handleTouchEnd, { passive: true });
+
+    return () => {
+      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchend", handleTouchEnd);
+      window.removeEventListener('resize', checkMobile);
+    };
   }, []);
 
   return (
@@ -98,7 +130,15 @@ export default function SplitSlideshow() {
         <Slider ref={sliderLeftRef} {...settingsLeft}>
           {leftSlides.map((slide, i) => (
             <div key={i} className={styles.item}>
-              <Image src={slide.src} alt={slide.text} fill style={{ objectFit: 'cover' }} />
+              <Image 
+                src={slide.src} 
+                alt={slide.text} 
+                fill 
+                style={{ 
+                  objectFit: 'cover',
+                  objectPosition: 'center'
+                }} 
+              />
             </div>
           ))}
         </Slider>
@@ -109,7 +149,15 @@ export default function SplitSlideshow() {
         <Slider ref={sliderRightRef} {...settingsRight}>
           {rightSlides.map((slide, i) => (
             <div key={i} className={styles.item}>
-              <Image src={slide.src} alt={slide.text} fill style={{ objectFit: 'cover' }} />
+              <Image 
+                src={slide.src} 
+                alt={slide.text} 
+                fill 
+                style={{ 
+                  objectFit: 'cover',
+                  objectPosition: 'center'
+                }} 
+              />
             </div>
           ))}
         </Slider>
