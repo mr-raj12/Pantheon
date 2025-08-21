@@ -117,6 +117,43 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
         ease: 'power1.inOut',
       });
 
+      // Function to check if page scrolled to bottom
+    function checkScrollBottom() {
+  const scrollTop = window.scrollY || window.pageYOffset;
+  const windowHeight = window.innerHeight;
+  const docHeight = document.documentElement.scrollHeight;
+
+  if (scrollTop + windowHeight >= docHeight - 600) {
+    // Fade out scrollIndicator, then hide it and pause the timeline
+    gsap.to(scrollIndicatorRef.current, {
+      opacity: 0,
+      duration: 0.5,
+      ease: 'power1.out',
+      onComplete: () => {
+        gsap.set(scrollIndicatorRef.current, { display: 'none' });
+      },
+    });
+    bounceTimeline.pause();
+  } else {
+    // Show element first then fade in
+    gsap.set(scrollIndicatorRef.current, { display: 'block' });
+    gsap.to(scrollIndicatorRef.current, {
+      opacity: 0.6,
+      duration: 0.5,
+      ease: 'power1.in',
+    });
+    if (bounceTimeline.paused()) bounceTimeline.resume();
+  }
+}
+
+
+    // Attach scroll listener
+    window.addEventListener('scroll', checkScrollBottom);
+
+    // Initial check on mount
+    checkScrollBottom();
+
+    
       // Scroll animations
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -269,10 +306,13 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
         // }
       }
 
-      return () => {
-        ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-        bounceTimeline?.kill();
-      };
+      // Return cleanup function to remove listener and kill timelines
+    return () => {
+      window.removeEventListener('scroll', checkScrollBottom);
+      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+      bounceTimeline.kill();
+    };
+
     } catch (error) {
       console.error('GSAP Animation Error:', error);
       setError('Animation failed to load');
@@ -336,6 +376,7 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
 
           <AboutSection hero2ContainerRef={hero2ContainerRef} />
 
+          <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
           {/* Sponsors section with ref and initially hidden */}
           <div
             ref={sponsorsContainerRef}
@@ -347,7 +388,6 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
 
           {/* <div className='py-20' ></div> */}
 
-          <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
         </div>
           <Footer />
 
