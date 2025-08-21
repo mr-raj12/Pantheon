@@ -39,7 +39,7 @@ const Footer = () => {
         <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
           
           {/* Pantheon Logo Section → FIRST on mobile */}
-          <div className="flex flex-col items-center gap-6 justify-self-center w-full max-w-xs order-1 md:order-2">
+          <div className="flex flex-col items-center gap-4 justify-self-center w-full max-w-xs order-1 md:order-2">
             <div className="w-16 h-16 relative">
               <Image 
                 src="/pantheon_logo_purple.png" 
@@ -84,6 +84,7 @@ const Footer = () => {
               <a href="/gallery" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300">Gallery</a>
               <a href="/sponsors" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300">Sponsors</a>
               <a href="/experience" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300">Experience</a>
+              
             </div>
           </div>
 
@@ -111,6 +112,7 @@ const Footer = () => {
               >
                 +91 9471828932
               </a>
+              
             </div>
           </div>
         </div>
@@ -150,6 +152,24 @@ const Footer = () => {
               viewBox="0 0 24 24"
             >
               <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <a 
+            href="https://pantheon25.com/privacy" 
+            className="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 group"
+            style={{
+              background: 'rgba(255, 249, 203, 0.1)',
+              border: '1px solid rgba(255, 176, 196, 0.25)'
+            }}
+            aria-label="Privacy Policy"
+          >
+            {/* Privacy Icon (Lock) */}
+            <svg 
+              className="w-5 h-5 text-gray-400 group-hover:text-[#fff9cb] transition-colors duration-300" 
+              fill="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path d="M17 8V7a5 5 0 0 0-10 0v1a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-7a3 3 0 0 0-3-3zm-8-1a3 3 0 0 1 6 0v1H9V7zm10 11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7zm-5-3a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
             </svg>
           </a>
         </div>
