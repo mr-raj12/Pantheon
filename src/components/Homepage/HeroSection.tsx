@@ -33,7 +33,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
         {/* Main Container */}
         <div
           ref={heroMainContainerRef}
-          className="w-full h-screen relative transform scale-100 bg-no-repeat bg-center pb-[200px]"
+          className="w-full h-screen relative transform scale-100 bg-no-repeat bg-center pb-[200px] "
           style={{
             backgroundImage: "url('/pantheon_without_date.svg')",
             backgroundSize: "1000vh", // 🔹 responsive fix
@@ -91,21 +91,21 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
           {/* Logo in Center */}
           <div
             ref={heroMainLogoRef}
-            className="absolute inset-0 z-[1] flex items-center justify-center gap-4 md:gap-6 pointer-events-none"
+            className="absolute inset-0 z-[1] flex items-center justify-center gap-4 md:gap-6 pointer-events-none px-8"
           >
             <Image
               src="/pantheon_without_date.svg"
               alt="Pantheon Logo"
-              width={200}
-              height={200}
-              className="max-h-[15vh] md:max-h-[20vh] w-auto object-contain"
+              width={180}
+              height={180}
+              className="max-h-[15vh] md:max-h-[20vh] w-auto object-contain  "
               draggable={false}
             />
           </div>
         </div>
 
         {/* Section 2 */}
-        <div className="w-full h-screen absolute inset-0 -z-[1] bg-transparent flex flex-col justify-between items-center gap-10 md:gap-16">
+        <div className="w-full h-screen absolute inset-0 -z-[1] bg-transparent flex flex-col justify-evenly items-center gap-10 md:gap-16">
           {/* Purple Logo BG */}
           <div
             ref={heroTextLogoRef}
@@ -124,7 +124,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
           <div className="px-4">
             <h3
               ref={heroTextRef}
-              className="text-[#ffb0c4] text-center capitalize text-4xl sm:text-5xl md:text-6xl lg:text-8xl leading-tight w-full"
+              className="text-[#ffb0c4] text-center capitalize text-6xl sm:text-7xl md:text-8xl lg:text-10xl leading-tight w-full"
               style={{
                 backgroundImage:
                   "radial-gradient(circle at 50% 200vh, rgba(255,214,135,0) 0, rgba(157,47,106,0.5) 90vh, rgba(157,47,106,0.8) 120vh, rgba(32,31,66,0) 150vh)",

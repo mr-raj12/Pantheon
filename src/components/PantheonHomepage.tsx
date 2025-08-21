@@ -128,8 +128,8 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
         },
       });
 
-      tl.set(heroMainContainerRef.current, { scale: 1.25 });
-      tl.to(heroMainContainerRef.current, { scale: 1, duration: 1 });
+      tl.set(heroMainContainerRef.current, { scale: 1 });
+      tl.to(heroMainContainerRef.current, { scale: 1.2, duration: 1 });
 
       tl.to(heroMainLogoRef.current, { opacity: 0, duration: 0.5 }, '<');
       tl.to(heroMainImageRef.current, { opacity: 0, duration: 0.9, ease: 'power2.out' }, '<+=0.5');
@@ -247,26 +247,26 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
         );
 
         // Animate sponsors cards with stagger effect
-        const sponsorCards = sponsorsContainerRef.current.querySelectorAll('.sponsor-card');
-        if (sponsorCards.length > 0) {
-          tl.fromTo(
-            sponsorCards,
-            {
-              y: 0,
-              opacity: 0,
-              scale: 0.8,
-            },
-            {
-              y: 0,
-              opacity: 1,
-              scale: 1,
-              duration: 1.5,
-              stagger: 0.2,
-              ease: 'back.out(1.7)',
-            },
-            '<+=1'
-          );
-        }
+        // const sponsorCards = sponsorsContainerRef.current.querySelectorAll('.sponsor-card');
+        // if (sponsorCards.length > 0) {
+        //   tl.fromTo(
+        //     sponsorCards,
+        //     {
+        //       y: 0,
+        //       opacity: 0,
+        //       scale: 0.8,
+        //     },
+        //     {
+        //       y: 0,
+        //       opacity: 1,
+        //       scale: 1,
+        //       duration: 1.5,
+        //       stagger: 0.2,
+        //       ease: 'back.out(1.7)',
+        //     },
+        //     '<+=1'
+        //   );
+        // }
       }
 
       return () => {
@@ -339,16 +339,17 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
           {/* Sponsors section with ref and initially hidden */}
           <div
             ref={sponsorsContainerRef}
-            className="absolute inset-0 w-full min-h-screen flex items-center justify-center"
+            className="absolute top-4 w-full min-h-screen flex items-center justify-center"
             style={{ visibility: 'hidden', opacity: 0 }}
           >
             <Sponsors />
           </div>
 
-          <div className='py-20' ></div>
+          {/* <div className='py-20' ></div> */}
 
           <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
         </div>
+          <Footer />
 
         {/* GTA sections with Jason and Lucia videos */}
         {/* <div className="gta-sections-wrapper relative z-0">
@@ -362,7 +363,6 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
           <Outro />
         </div> */}
 
-        <Footer />
       </div>
     </ErrorBoundary>
   );
