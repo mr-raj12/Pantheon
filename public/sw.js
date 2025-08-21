@@ -1,1 +1,100 @@
-if(!self.define){let e,a={};const s=(s,i)=>(s=new URL(s+".js",i).href,a[s]||new Promise(a=>{if("document"in self){const e=document.createElement("script");e.src=s,e.onload=a,document.head.appendChild(e)}else e=s,importScripts(s),a()}).then(()=>{let e=a[s];if(!e)throw new Error(`Module ${s} didn’t register its module`);return e}));self.define=(i,c)=>{const n=e||("document"in self?document.currentScript.src:"")||location.href;if(a[n])return;let r={};const t=e=>s(e,n),f={module:{uri:n},exports:r,require:t};a[n]=Promise.all(i.map(e=>f[e]||t(e))).then(e=>(c(...e),r))}}define(["./workbox-4754cb34"],function(e){"use strict";importScripts(),self.skipWaiting(),e.clientsClaim(),e.precacheAndRoute([{url:"/404/index.html",revision:"be703b04b018cd72711959f6da12fff8"},{url:"/404/script.js",revision:"ccfcda9fb072d6770329a46f59bf1c11"},{url:"/404/style.css",revision:"0d2079cff4617c57ed80ee2bbb9ce7bd"},{url:"/Copy of DSC_1826.jpg",revision:"9c8e764d72305f7a85b5418679c8d8c3"},{url:"/Glimp1.jpg",revision:"bfe22f6509b9e3434fd28881e4016e29"},{url:"/Glimp2.jpg",revision:"d4bb4bf608d8f63cd4a1cc3d2def198d"},{url:"/Glimp3.jpg",revision:"61b7231b59489ece5c5924b5cbb7f4b6"},{url:"/Glimp4.jpg",revision:"baa3929915cfaff3eff1a74c7c7c039b"},{url:"/Pantheon_Emblem_Black.png",revision:"ba9668654fa70158ae667dfcd3231938"},{url:"/_DSC0044.jpg",revision:"b377922369121062e9d99371da022ab9"},{url:"/_MG_0017.jpg",revision:"3891a46d6ec6621e98d572a4aa90f8c4"},{url:"/_MG_2177.jpg",revision:"b8e2ba1e9826e68dedfba7df4d74dcb8"},{url:"/_next/app-build-manifest.json",revision:"76d33ebd30783f4f1321878723a29fed"},{url:"/_next/static/chunks/107-bd2934f671804597.js",revision:"bd2934f671804597"},{url:"/_next/static/chunks/108-3af23e4925e4ed56.js",revision:"3af23e4925e4ed56"},{url:"/_next/static/chunks/188-a7a7b7468539e1a0.js",revision:"a7a7b7468539e1a0"},{url:"/_next/static/chunks/341.716d46e6e5cb6bdc.js",revision:"716d46e6e5cb6bdc"},{url:"/_next/static/chunks/412.8a9fe53795cdbfcb.js",revision:"8a9fe53795cdbfcb"},{url:"/_next/static/chunks/462-287dcf738097a938.js",revision:"287dcf738097a938"},{url:"/_next/static/chunks/472.a3826d29d6854395.js",revision:"a3826d29d6854395"},{url:"/_next/static/chunks/4bd1b696-cf72ae8a39fa05aa.js",revision:"cf72ae8a39fa05aa"},{url:"/_next/static/chunks/58-8a34b281aa302d77.js",revision:"8a34b281aa302d77"},{url:"/_next/static/chunks/615-1a293e4b6ff8dcbc.js",revision:"1a293e4b6ff8dcbc"},{url:"/_next/static/chunks/676-02510d846d8e5dc3.js",revision:"02510d846d8e5dc3"},{url:"/_next/static/chunks/766-41587ae232ab9347.js",revision:"41587ae232ab9347"},{url:"/_next/static/chunks/874-437a265a67d6cfee.js",revision:"437a265a67d6cfee"},{url:"/_next/static/chunks/88-d62c382a2e605036.js",revision:"d62c382a2e605036"},{url:"/_next/static/chunks/964-7a34cadcb7695cec.js",revision:"7a34cadcb7695cec"},{url:"/_next/static/chunks/app/(hackquest)/hackquest/layout-5f21aee3571e5000.js",revision:"5f21aee3571e5000"},{url:"/_next/static/chunks/app/(hackquest)/hackquest/page-445371801bc1c2c7.js",revision:"445371801bc1c2c7"},{url:"/_next/static/chunks/app/_not-found/page-5f21aee3571e5000.js",revision:"5f21aee3571e5000"},{url:"/_next/static/chunks/app/api/auth/%5B...nextauth%5D/route-5f21aee3571e5000.js",revision:"5f21aee3571e5000"},{url:"/_next/static/chunks/app/auth/layout-5f21aee3571e5000.js",revision:"5f21aee3571e5000"},{url:"/_next/static/chunks/app/auth/signin/page-d5b9e9769fdaeafb.js",revision:"d5b9e9769fdaeafb"},{url:"/_next/static/chunks/app/devs/page-d779d20e7dd06794.js",revision:"d779d20e7dd06794"},{url:"/_next/static/chunks/app/events/page-b15ccf872e14106c.js",revision:"b15ccf872e14106c"},{url:"/_next/static/chunks/app/gallery/layout-5f21aee3571e5000.js",revision:"5f21aee3571e5000"},{url:"/_next/static/chunks/app/gallery/page-1708049a1cf29114.js",revision:"1708049a1cf29114"},{url:"/_next/static/chunks/app/gta6/page-61c2c62a54e16489.js",revision:"61c2c62a54e16489"},{url:"/_next/static/chunks/app/layout-9fb6c38ed2ec3f18.js",revision:"9fb6c38ed2ec3f18"},{url:"/_next/static/chunks/app/not-found-d795be73c2f3da78.js",revision:"d795be73c2f3da78"},{url:"/_next/static/chunks/app/page-39ad85b04cb59335.js",revision:"39ad85b04cb59335"},{url:"/_next/static/chunks/app/robots.txt/route-5f21aee3571e5000.js",revision:"5f21aee3571e5000"},{url:"/_next/static/chunks/app/sponsors/page-56dbd7bd8506e841.js",revision:"56dbd7bd8506e841"},{url:"/_next/static/chunks/app/team/page-99cfa8c09eecfad8.js",revision:"99cfa8c09eecfad8"},{url:"/_next/static/chunks/app/text-animations/page-b0af3c257f8d962d.js",revision:"b0af3c257f8d962d"},{url:"/_next/static/chunks/app/timeline/page-7958f5c3f36a944a.js",revision:"7958f5c3f36a944a"},{url:"/_next/static/chunks/c15bf2b0-51c91f303884de57.js",revision:"51c91f303884de57"},{url:"/_next/static/chunks/framework-5757d75364ce2279.js",revision:"5757d75364ce2279"},{url:"/_next/static/chunks/main-947965ecb4ad3ee4.js",revision:"947965ecb4ad3ee4"},{url:"/_next/static/chunks/main-app-fe6d4cc043378ac9.js",revision:"fe6d4cc043378ac9"},{url:"/_next/static/chunks/pages/_app-663ec5428c344dae.js",revision:"663ec5428c344dae"},{url:"/_next/static/chunks/pages/_error-544778206352ce59.js",revision:"544778206352ce59"},{url:"/_next/static/chunks/polyfills-42372ed130431b0a.js",revision:"846118c33b2c0e922d7b3a7676f81f6f"},{url:"/_next/static/chunks/webpack-c17388ed20fa9943.js",revision:"c17388ed20fa9943"},{url:"/_next/static/css/19038dc8713368d6.css",revision:"19038dc8713368d6"},{url:"/_next/static/css/223fe7ca0096c545.css",revision:"223fe7ca0096c545"},{url:"/_next/static/css/4f037b46167a2024.css",revision:"4f037b46167a2024"},{url:"/_next/static/css/65aa3619a1925c9d.css",revision:"65aa3619a1925c9d"},{url:"/_next/static/css/915a1884120a01d5.css",revision:"915a1884120a01d5"},{url:"/_next/static/css/ee7c6641961a3fd9.css",revision:"ee7c6641961a3fd9"},{url:"/_next/static/css/f30152c0704fba31.css",revision:"f30152c0704fba31"},{url:"/_next/static/css/fbd31c8dde8a7426.css",revision:"fbd31c8dde8a7426"},{url:"/_next/static/kQAXtw7g_cIJODYmRSFdo/_buildManifest.js",revision:"70bade227794cc637a989e0f58ae1a1e"},{url:"/_next/static/kQAXtw7g_cIJODYmRSFdo/_ssgManifest.js",revision:"b6652df95db52feb4daf4eca35380933"},{url:"/_next/static/media/569ce4b8f30dc480-s.p.woff2",revision:"ef6cefb32024deac234e82f932a95cbd"},{url:"/_next/static/media/747892c23ea88013-s.woff2",revision:"a0761690ccf4441ace5cec893b82d4ab"},{url:"/_next/static/media/8d697b304b401681-s.woff2",revision:"cc728f6c0adb04da0dfcb0fc436a8ae5"},{url:"/_next/static/media/93f479601ee12b01-s.p.woff2",revision:"da83d5f06d825c5ae65b7cca706cb312"},{url:"/_next/static/media/9610d9e46709d722-s.woff2",revision:"7b7c0ef93df188a852344fc272fc096b"},{url:"/_next/static/media/ajax-loader.0b80f665.gif",revision:"0b80f665"},{url:"/_next/static/media/ba015fad6dcf6784-s.woff2",revision:"8ea4f719af3312a055caf09f34c89a77"},{url:"/_next/static/media/slick.25572f22.eot",revision:"25572f22"},{url:"/_next/static/media/slick.653a4cbb.woff",revision:"653a4cbb"},{url:"/_next/static/media/slick.6aa1ee46.ttf",revision:"6aa1ee46"},{url:"/_next/static/media/slick.f895cfdf.svg",revision:"f895cfdf"},{url:"/dev.webp",revision:"69ce9e78ca7587fe97498c54c3228523"},{url:"/events.jpg",revision:"f56eecb2287dcea5ff07ef467bb6a53a"},{url:"/favicon.ico",revision:"6bb469ee229e46b221fb05339c76f83e"},{url:"/fonts/long.woff",revision:"d1b0a645b15b795f27b984d2fc092994"},{url:"/fonts/round-bold.woff",revision:"01468c4f08b5ef13d8e074249b94323f"},{url:"/fonts/round.woff",revision:"94bef706e2f05fb5a09a7a5d179c085b"},{url:"/gallery-items/index.html",revision:"ab4449d27e68e6ce18e266a5d77ccbe4"},{url:"/gallery-items/script.js",revision:"5f4b5f0a0d6b7cfaefd3402b6081488d"},{url:"/gallery-items/style.css",revision:"8bda8b0d60c5e7097facb2e6e940d708"},{url:"/gallery.webp",revision:"f4e4db753c6ec7ded3d04dd9fbb4d73d"},{url:"/gallery/Glimp1-1.jpg",revision:"538442cc76fbf65df4efe23a90c11166"},{url:"/gallery/Glimp1-2.jpg",revision:"035f63156f365100af1c7c4b56e6637d"},{url:"/gallery/Glimp1-3.jpg",revision:"8463c77694a23e994b69dde0ce17b82d"},{url:"/gallery/Glimp1-4.jpg",revision:"1e1ca7fea27b4132b6665179884d8e1f"},{url:"/gallery/Glimp1.jpg",revision:"bfe22f6509b9e3434fd28881e4016e29"},{url:"/gallery/Glimp2-1.jpg",revision:"ac205e74c3784105f473eac44f466567"},{url:"/gallery/Glimp2-2.jpg",revision:"9d6da4d2978b5991cd3ea96310185043"},{url:"/gallery/Glimp2-3.jpg",revision:"5a4f57c3d2a4a268cbda4009a03b1197"},{url:"/gallery/Glimp2-4.jpg",revision:"9ecef2b8eade95e3fb9572625d7e3393"},{url:"/gallery/Glimp2.jpg",revision:"d4bb4bf608d8f63cd4a1cc3d2def198d"},{url:"/gallery/Glimp3-1.jpg",revision:"7211942566ada0ada13849c81cc75afc"},{url:"/gallery/Glimp3-2.jpg",revision:"9ac728d2abda88c5e85e564626f5c96e"},{url:"/gallery/Glimp3-3.jpg",revision:"a0c7647c82b6441d076244b641d55e02"},{url:"/gallery/Glimp3.jpg",revision:"61b7231b59489ece5c5924b5cbb7f4b6"},{url:"/gallery/Glimp4-1.jpg",revision:"ee1c3384853e7d393f1e657ed7145dc0"},{url:"/gallery/Glimp4-2.jpg",revision:"acd1704a8a69caf0c09b2c4819d71131"},{url:"/gallery/Glimp4-3.jpg",revision:"885ed0de41c13806135f1183f13249e7"},{url:"/gallery/Glimp4.jpg",revision:"baa3929915cfaff3eff1a74c7c7c039b"},{url:"/google55a284b942c2e95f.html",revision:"4954e5260a0d1bee08ec8cc2b8ebb433"},{url:"/hackathon.jpeg",revision:"82036b3b60c056f1ace62a79184af174"},{url:"/hq.jpeg",revision:"05e69ad3b99ddc3b6038354eb700ca8e"},{url:"/images/ChatGPT Image Aug 17, 2025, 09_07_06 AM.png",revision:"897f13fc8e98dc8f94c909252b4b0e6e"},{url:"/images/a2.jpg",revision:"b2a0f4b551fa7fbda488f6928930d3e0"},{url:"/images/a3.jpg",revision:"1bf2a1ec372b08997a39846dbd511d16"},{url:"/images/big-hero-text.svg",revision:"a807964133247c18c4fb624ff4ecd738"},{url:"/images/fav.png",revision:"9ed5a13ff25182307d2ef5088d92be5d"},{url:"/images/hero-bg.webp",revision:"e755460390a717ea106395e4ec683f7e"},{url:"/images/hero-text.svg",revision:"a807964133247c18c4fb624ff4ecd738"},{url:"/images/hero-text.webp",revision:"012877d2c990672af590243e9c63527e"},{url:"/images/jason-1.webp",revision:"796c6be4581cb4a4c9d6649ee161dc54"},{url:"/images/jason-2.webp",revision:"395d01e3e034dd72bdf00389b39de137"},{url:"/images/jason-3.webp",revision:"8f75af6268cb2682f28d77ec48951ddd"},{url:"/images/logo.webp",revision:"044d0329a21765a16e6e01b0fe72d137"},{url:"/images/lucia-1.webp",revision:"897e51aa9736fa4dbcd702a6b33ab932"},{url:"/images/lucia-2.webp",revision:"7a904e2645c1c4b6c2fd797f9d8263c1"},{url:"/images/lucia-3.webp",revision:"a299bc217024bbef9a421dea9e8a62bf"},{url:"/images/mask.svg",revision:"a807964133247c18c4fb624ff4ecd738"},{url:"/images/menu.svg",revision:"84e4857a0acd6d685d5746c182eb4a7f"},{url:"/images/nav-logo.svg",revision:"c6407ce64b0e7f6f36ac13728fef7753"},{url:"/images/overlay.webp",revision:"f84c1a1d77251f376a706e03a7f4ed4c"},{url:"/images/photo1.webp",revision:"2bc78bbc1a6c73a16be8384ee634baea"},{url:"/images/play.png",revision:"cac71d499725a29c8a89ce5f90a46b7f"},{url:"/images/play.svg",revision:"d7afd6d9b1818230c6a27d482df87006"},{url:"/images/ps-logo.svg",revision:"d11396b6eaf13fee225709b8cd153fb9"},{url:"/images/watch-trailer.png",revision:"33264fc61036ac3a851456b98d7d7c4b"},{url:"/images/x-logo.svg",revision:"2aa11356aaf5990bd6aadb199822d0f5"},{url:"/logo_white.svg",revision:"27a20b6b40a31565a3f10ed42afa273d"},{url:"/manifest.json",revision:"266569405d32ee95c1af74548f6ea6f3"},{url:"/pantheon_hero.webp",revision:"6b96dcfebf9a6ec8bcbc4333569d7350"},{url:"/pantheon_logo_purple-Photoroom.png",revision:"044d0329a21765a16e6e01b0fe72d137"},{url:"/pantheon_logo_purple.png",revision:"340f60862b28a0f09a0ebaaf998ebb79"},{url:"/pantheon_without_date.svg",revision:"5ab9c1677f3d4ff89b9ffc2169a53ede"},{url:"/pricedown.otf",revision:"a12b1cc7bd403bad23283aeedf1b35fc"},{url:"/readme/hero.png",revision:"5d5f10ec72b1c06586935be363cca7e7"},{url:"/readme/jsmpro.png",revision:"b8d39f9cfa1ec039138363446d522f76"},{url:"/readme/videokit.png",revision:"07fa7907c9ba3a6eea041174d13213ff"},{url:"/saved/logo1.png",revision:"d961a820903c5ca10b758fb5f80edc53"},{url:"/saved/poster1.png",revision:"83a59ba6080c2cc80e5ca8fac5d312b5"},{url:"/saved/poster2.png",revision:"9367f6456509da0d7f511375bc72e520"},{url:"/shaswat.png",revision:"e909ce994debb231272be9f92d1cfacc"},{url:"/sitemap.xml",revision:"c293aa8666e9d205405bf90fbf835556"},{url:"/space-anamoly/index.html",revision:"f7d5486aa9702e3637042d3368ffc432"},{url:"/space-anamoly/script.js",revision:"e27f9752b14a0437d39cf4a8e0e65ade"},{url:"/space-anamoly/style.css",revision:"57a5c7621a53016713163ff383b32e18"},{url:"/space/index.html",revision:"4a1afea022fa8132b8a77b7df1d1f16c"},{url:"/space/script.js",revision:"d5ec73f3e21fe86ab4ec92e2354e6665"},{url:"/space/style.css",revision:"3ef37e8580d7cc121148805a79de6b0f"},{url:"/sponsor.jpg",revision:"414d2f8faa8042c709bb2f98a0bdb41a"},{url:"/sponsors/Cmpdi.png",revision:"b32f8ca7d17fd02c41560263901079f5"},{url:"/sponsors/Frostive.png",revision:"b3e942e1e6b6d0d01e8272f105a90a0c"},{url:"/sponsors/JharkhandTourism.png",revision:"b4affe67f5a575fd6547f08e2d15b7d6"},{url:"/sponsors/Nestle.png",revision:"47040baf79ba8f5a3a731964706e9fcf"},{url:"/sponsors/Red-Bull.png",revision:"56e8513fbef4f1dc116c7cb1f062ae6e"},{url:"/sponsors/SBI.png",revision:"eb87930446633c636ac3bacae1b1431e"},{url:"/team.webp",revision:"34bd3a32ca85276814d1118d384af8cd"},{url:"/vercel.svg",revision:"c0af2f507b369b085b35ef4bbe3bcf1e"},{url:"/videos/output1.mp4",revision:"b59031b9b1c9fa36b845ece8ba32f779"},{url:"/videos/output2.mp4",revision:"06be52787a9654231125938b71d69a7e"},{url:"/videos/output3.mp4",revision:"c2c446e0bacb6d760749c16cded93712"},{url:"/videos/postcard-vd.mp4",revision:"dafdadbf0b2bbdd33708c5a9d8bab67f"},{url:"/vite.svg",revision:"05f762c05397f88b166807f5adb4ae24"}],{ignoreURLParametersMatching:[]}),e.cleanupOutdatedCaches(),e.registerRoute("/",new e.NetworkFirst({cacheName:"start-url",plugins:[{cacheWillUpdate:async({request:e,response:a,event:s,state:i})=>a&&"opaqueredirect"===a.type?new Response(a.body,{status:200,statusText:"OK",headers:a.headers}):a}]}),"GET"),e.registerRoute(/^https:\/\/fonts\.(?:gstatic)\.com\/.*/i,new e.CacheFirst({cacheName:"google-fonts-webfonts",plugins:[new e.ExpirationPlugin({maxEntries:4,maxAgeSeconds:31536e3})]}),"GET"),e.registerRoute(/^https:\/\/fonts\.(?:googleapis)\.com\/.*/i,new e.StaleWhileRevalidate({cacheName:"google-fonts-stylesheets",plugins:[new e.ExpirationPlugin({maxEntries:4,maxAgeSeconds:604800})]}),"GET"),e.registerRoute(/\.(?:eot|otf|ttc|ttf|woff|woff2|font.css)$/i,new e.StaleWhileRevalidate({cacheName:"static-font-assets",plugins:[new e.ExpirationPlugin({maxEntries:4,maxAgeSeconds:604800})]}),"GET"),e.registerRoute(/\.(?:jpg|jpeg|gif|png|svg|ico|webp)$/i,new e.StaleWhileRevalidate({cacheName:"static-image-assets",plugins:[new e.ExpirationPlugin({maxEntries:64,maxAgeSeconds:86400})]}),"GET"),e.registerRoute(/\/_next\/image\?url=.+$/i,new e.StaleWhileRevalidate({cacheName:"next-image",plugins:[new e.ExpirationPlugin({maxEntries:64,maxAgeSeconds:86400})]}),"GET"),e.registerRoute(/\.(?:mp3|wav|ogg)$/i,new e.CacheFirst({cacheName:"static-audio-assets",plugins:[new e.RangeRequestsPlugin,new e.ExpirationPlugin({maxEntries:32,maxAgeSeconds:86400})]}),"GET"),e.registerRoute(/\.(?:mp4)$/i,new e.CacheFirst({cacheName:"static-video-assets",plugins:[new e.RangeRequestsPlugin,new e.ExpirationPlugin({maxEntries:32,maxAgeSeconds:86400})]}),"GET"),e.registerRoute(/\.(?:js)$/i,new e.StaleWhileRevalidate({cacheName:"static-js-assets",plugins:[new e.ExpirationPlugin({maxEntries:32,maxAgeSeconds:86400})]}),"GET"),e.registerRoute(/\.(?:css|less)$/i,new e.StaleWhileRevalidate({cacheName:"static-style-assets",plugins:[new e.ExpirationPlugin({maxEntries:32,maxAgeSeconds:86400})]}),"GET"),e.registerRoute(/\/_next\/data\/.+\/.+\.json$/i,new e.StaleWhileRevalidate({cacheName:"next-data",plugins:[new e.ExpirationPlugin({maxEntries:32,maxAgeSeconds:86400})]}),"GET"),e.registerRoute(/\.(?:json|xml|csv)$/i,new e.NetworkFirst({cacheName:"static-data-assets",plugins:[new e.ExpirationPlugin({maxEntries:32,maxAgeSeconds:86400})]}),"GET"),e.registerRoute(({url:e})=>{if(!(self.origin===e.origin))return!1;const a=e.pathname;return!a.startsWith("/api/auth/")&&!!a.startsWith("/api/")},new e.NetworkFirst({cacheName:"apis",networkTimeoutSeconds:10,plugins:[new e.ExpirationPlugin({maxEntries:16,maxAgeSeconds:86400})]}),"GET"),e.registerRoute(({url:e})=>{if(!(self.origin===e.origin))return!1;return!e.pathname.startsWith("/api/")},new e.NetworkFirst({cacheName:"others",networkTimeoutSeconds:10,plugins:[new e.ExpirationPlugin({maxEntries:32,maxAgeSeconds:86400})]}),"GET"),e.registerRoute(({url:e})=>!(self.origin===e.origin),new e.NetworkFirst({cacheName:"cross-origin",networkTimeoutSeconds:10,plugins:[new e.ExpirationPlugin({maxEntries:32,maxAgeSeconds:3600})]}),"GET")});
+/**
+ * Copyright 2018 Google Inc. All Rights Reserved.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+// If the loader is already loaded, just stop.
+if (!self.define) {
+  let registry = {};
+
+  // Used for `eval` and `importScripts` where we can't get script URL by other means.
+  // In both cases, it's safe to use a global var because those functions are synchronous.
+  let nextDefineUri;
+
+  const singleRequire = (uri, parentUri) => {
+    uri = new URL(uri + ".js", parentUri).href;
+    return registry[uri] || (
+      
+        new Promise(resolve => {
+          if ("document" in self) {
+            const script = document.createElement("script");
+            script.src = uri;
+            script.onload = resolve;
+            document.head.appendChild(script);
+          } else {
+            nextDefineUri = uri;
+            importScripts(uri);
+            resolve();
+          }
+        })
+      
+      .then(() => {
+        let promise = registry[uri];
+        if (!promise) {
+          throw new Error(`Module ${uri} didn’t register its module`);
+        }
+        return promise;
+      })
+    );
+  };
+
+  self.define = (depsNames, factory) => {
+    const uri = nextDefineUri || ("document" in self ? document.currentScript.src : "") || location.href;
+    if (registry[uri]) {
+      // Module is already loading or loaded.
+      return;
+    }
+    let exports = {};
+    const require = depUri => singleRequire(depUri, uri);
+    const specialDeps = {
+      module: { uri },
+      exports,
+      require
+    };
+    registry[uri] = Promise.all(depsNames.map(
+      depName => specialDeps[depName] || require(depName)
+    )).then(deps => {
+      factory(...deps);
+      return exports;
+    });
+  };
+}
+define(['./workbox-e43f5367'], (function (workbox) { 'use strict';
+
+  importScripts();
+  self.skipWaiting();
+  workbox.clientsClaim();
+  workbox.registerRoute("/", new workbox.NetworkFirst({
+    "cacheName": "start-url",
+    plugins: [{
+      cacheWillUpdate: async ({
+        request,
+        response,
+        event,
+        state
+      }) => {
+        if (response && response.type === 'opaqueredirect') {
+          return new Response(response.body, {
+            status: 200,
+            statusText: 'OK',
+            headers: response.headers
+          });
+        }
+        return response;
+      }
+    }]
+  }), 'GET');
+  workbox.registerRoute(/.*/i, new workbox.NetworkOnly({
+    "cacheName": "dev",
+    plugins: []
+  }), 'GET');
+
+}));
