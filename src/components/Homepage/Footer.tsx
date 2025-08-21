@@ -1,12 +1,13 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 
 const Footer = () => {
   return (
     <footer 
       id='contact' 
-      className="min-h-60 text-gray-300 py-8 px-6 flex justify-center relative overflow-hidden"
+      className="min-h-48 text-gray-300 py-12 px-6 flex justify-center relative overflow-hidden"
       style={{
         background: `linear-gradient(
           223.17deg,
@@ -32,31 +33,45 @@ const Footer = () => {
         />
       </div>
 
-      <div className="w-full max-w-5xl mx-auto flex flex-col justify-center relative z-10 text-center">
+      <div className="w-full max-w-6xl mx-auto flex flex-col justify-center items-center relative z-10 text-center space-y-10">
         
-        {/* Main Content */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        {/* Explore - Logo - Contact Row */}
+        <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
           
-          {/* Left - Branding */}
-          <div className="flex flex-col items-center gap-4">
-            <h3 
-              className="font-bold text-2xl"
-              style={{ 
-                color: '#fff9cb',
-                fontFamily: '"Round Bold", sans-serif'
-              }}
+          {/* Pantheon Logo Section → FIRST on mobile */}
+          <div className="flex flex-col items-center gap-6 justify-self-center w-full max-w-xs order-1 md:order-2">
+            <div className="w-16 h-16 relative">
+              <Image 
+                src="/pantheon_logo_purple.png" 
+                alt="Pantheon Emblem" 
+                fill
+                className="object-contain opacity-90"
+                sizes="64px"
+                priority
+              />
+            </div>
+            <div className="h-8 relative w-40">
+              <Image 
+                src="/pantheon_without_date.svg" 
+                alt="Pantheon" 
+                fill
+                className="object-contain opacity-90"
+                style={{ filter: 'brightness(1.1)' }}
+                sizes="160px"
+              />
+            </div>
+            <p 
+              className="text-sm tracking-wide"
+              style={{ color: '#ffb0c4', fontFamily: '"Round", sans-serif' }}
             >
-              PANTHEON 2025
-            </h3>
-            <p className="text-sm" style={{ color: '#ffb0c4' }}>
-              September 5-7, 2025
+              TO BE ANNOUNCED
             </p>
           </div>
 
-          {/* Center - Quick Links */}
-          <div className="flex flex-col items-center gap-3">
+          {/* Explore Section → SECOND on mobile */}
+          <div className="flex flex-col gap-4 justify-self-center text-center md:text-left w-full max-w-xs order-2 md:order-1">
             <h4 
-              className="font-semibold text-lg mb-2"
+              className="font-bold text-xl"
               style={{ 
                 color: '#fff9cb',
                 fontFamily: '"Round Bold", sans-serif'
@@ -64,82 +79,88 @@ const Footer = () => {
             >
               EXPLORE
             </h4>
-            <div className="flex flex-col gap-2 text-sm">
-              <a href="/events" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300">
-                Events
-              </a>
-              <a href="/gallery" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300">
-                Gallery
-              </a>
-              <a href="/sponsors" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300">
-                Sponsors
-              </a>
-              <a href="/gta6" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300">
-                Experience
-              </a>
+            <div className="flex flex-col gap-2 text-lg">
+              <a href="/events" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300">Events</a>
+              <a href="/gallery" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300">Gallery</a>
+              <a href="/sponsors" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300">Sponsors</a>
+              <a href="/experience" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300">Experience</a>
             </div>
           </div>
 
-          {/* Right - Contact */}
-          <div className="flex flex-col items-center gap-4">
-            <h4 
-              className="font-semibold text-lg"
+          {/* Contact Section → THIRD on mobile */}
+          <div className="flex flex-col gap-4 justify-self-center text-center md:text-right w-full max-w-xs order-3 md:order-3">
+            <div 
+              className="font-bold text-xl"
               style={{ 
                 color: '#fff9cb',
                 fontFamily: '"Round Bold", sans-serif'
               }}
             >
-              CONNECT
-            </h4>
-            
-            {/* Social Links */}
-            <div className="flex gap-3">
-              <a 
-                href="#" 
-                className="w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110"
-                style={{
-                  background: 'rgba(255, 249, 203, 0.15)',
-                  border: '1px solid rgba(255, 176, 196, 0.3)'
-                }}
+              CONTACT US
+            </div>
+            <div className="flex flex-col gap-2 text-lg">
+              <p 
+                className="text-gray-300 font-medium"
+                style={{ color: '#ffb0c4' }}
               >
-                <svg className="w-4 h-4 text-gray-400 hover:text-[#fff9cb] transition-colors" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                </svg>
-              </a>
-              
+                Mrityunjay Raj
+              </p>
               <a 
-                href="#" 
-                className="w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110"
-                style={{
-                  background: 'rgba(255, 249, 203, 0.15)',
-                  border: '1px solid rgba(255, 176, 196, 0.3)'
-                }}
+                href="tel:+919876543210" 
+                className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300"
               >
-                <svg className="w-4 h-4 text-gray-400 hover:text-[#fff9cb] transition-colors" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 3.95-.36.1-.74.15-1.13.15-.27 0-.54-.03-.8-.08.54 1.69 2.11 2.95 4 2.98-1.46 1.16-3.31 1.84-5.33 1.84-.35 0-.69-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
-                </svg>
-              </a>
-
-              <a 
-                href="#" 
-                className="w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-110"
-                style={{
-                  background: 'rgba(255, 249, 203, 0.15)',
-                  border: '1px solid rgba(255, 176, 196, 0.3)'
-                }}
-              >
-                <svg className="w-4 h-4 text-gray-400 hover:text-[#fff9cb] transition-colors" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                </svg>
+                +91 9471828932
               </a>
             </div>
           </div>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="border-t pt-6 text-center" style={{ borderColor: 'rgba(255, 176, 196, 0.2)' }}>
-          <p className="text-gray-500 text-sm">
-            © {new Date().getFullYear()} PANTHEON 2025 • BIT MESRA
+        {/* Social Links */}
+        <div className="flex gap-4">
+          {/* Instagram */}
+          <a 
+            href="https://www.instagram.com/pantheon_techfest/" 
+            className="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 group"
+            style={{
+              background: 'rgba(255, 249, 203, 0.1)',
+              border: '1px solid rgba(255, 176, 196, 0.25)'
+            }}
+          >
+            <svg 
+              className="w-5 h-5 text-gray-400 group-hover:text-[#fff9cb] transition-colors duration-300" 
+              fill="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          
+          {/* Facebook */}
+          <a 
+            href="https://www.facebook.com/bitmesra.pantheon/" 
+            className="w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 group"
+            style={{
+              background: 'rgba(255, 249, 203, 0.1)',
+              border: '1px solid rgba(255, 176, 196, 0.25)'
+            }}
+          >
+            <svg 
+              className="w-5 h-5 text-gray-400 group-hover:text-[#fff9cb] transition-colors duration-300" 
+              fill="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+        </div>
+
+        {/* Copyright */}
+        <div className="pt-4">
+          <p 
+            className="text-xs text-gray-500"
+            style={{ fontFamily: '"Round", sans-serif' }}
+          >
+            © {new Date().getFullYear()} PANTHEON • BIT MESRA
           </p>
         </div>
       </div>
