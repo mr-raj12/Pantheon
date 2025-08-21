@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Sponsors - Pantheon 2025",
     description: "Our valued sponsors and partners for Pantheon 2025. Discover the organizations supporting innovation and technology at BIT Mesra's annual science festival.",
-    images: ["/sponsor.jpg"],
+    images: ["/pantheon_without_date.svg"],
   },
 };
 

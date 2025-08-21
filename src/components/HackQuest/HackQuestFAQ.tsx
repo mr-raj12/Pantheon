@@ -108,7 +108,7 @@ const HackQuestFAQ = () => {
             <span className="sm:hidden">FAQ</span>
           </h2>
           <p className="text-gray-400 text-sm sm:text-base md:text-lg max-w-2xl mx-auto">
-            Got questions? We've got answers. Find everything you need to know about HackQuest.
+            Got questions? We&apos;ve got answers. Find everything you need to know about HackQuest.
           </p>
         </div>
 
@@ -195,7 +195,7 @@ const HackQuestFAQ = () => {
               color: '#000',
               fontFamily: 'var(--hackquest-font-primary)'
             }}
-            onClick={() => window.open('mailto:hackquest@bitmesra.ac.in', '_blank')}
+            onClick={() => window.open('mailto:team@pantheon25.com', '_blank')}
           >
             Contact Us
           </button>
