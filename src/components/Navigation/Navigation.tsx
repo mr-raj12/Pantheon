@@ -5,7 +5,7 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useSession, signIn,signOut } from 'next-auth/react';
+import { useSession, signIn, signOut } from 'next-auth/react';
 
 interface NavigationProps {
   isOpen: boolean;
@@ -22,6 +22,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
   const hamburgerRef = useRef<HTMLButtonElement>(null);
   const imageWrapperRef = useRef<HTMLDivElement>(null);
   const userDropdownRef = useRef<HTMLDivElement>(null);
+  const mobileLogoRef = useRef<HTMLDivElement>(null);
 
   const tl = useRef<gsap.core.Timeline | null>(null);
   const defaultImage = "/pantheon_logo_purple.png";
@@ -50,10 +51,12 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
     gsap.set(navOverlayRef.current, { x: '100%' });
     gsap.set(previewRef.current, { x: -100, opacity: 0 });
     gsap.set(menuItemsRef.current?.children || [], { x: 100, opacity: 0 });
+    gsap.set(mobileLogoRef.current, { opacity: 0, scale: 0.8 });
 
     tl.current
       .to(navOverlayRef.current, { x: '0%', duration: 0.6, ease: 'power3.inOut' })
       .to(previewRef.current, { x: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, '-=0.3')
+      .to(mobileLogoRef.current, { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' }, '-=0.3')
       .to(menuItemsRef.current?.children || [], { x: 0, opacity: 1, duration: 0.4, stagger: 0.1, ease: 'power3.out' }, '-=0.2');
 
     return () => {
@@ -138,19 +141,96 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
   return (
     <>
       {/* Hamburger Button */}
-      <div
-        className="fixed top-[30px] left-[30px] z-[1001] bg-transparent border-none cursor-pointer p-2.5 gap-1.5 md:top-5 md:right-5"
-        onClick={() => setIsOpen(false)}
-      >
-        <Link href="/">
-          <Image
-            src="/pantheon_logo_purple.png"
-            alt='Pantheon logo'
-            width={40}
-            height={40}
-          />
-        </Link>
+      {/* Top Left (Mobile Only) */}
+      <div className="fixed top-[30px] left-[20px] z-[1001] md:hidden">
+        {!isOpen ? (
+          // Show Logo when nav is closed
+          <Link href="/">
+            <Image
+              src="/pantheon_logo_purple.png"
+              alt="Pantheon logo"
+              width={40}
+              height={40}
+            />
+          </Link>
+        ) : (
+          <div className="flex items-center gap-2 relative ml-4 " ref={userDropdownRef}>
+            {session ? (
+              <div className="relative">
+                {/* User Button */}
+                <button
+                  onClick={() => setDropdownOpen(!dropdownOpen)}
+                  className="flex items-center gap-2 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 px-2 py-1 rounded-full shadow hover:scale-105 transition-transform"
+                >
+                  <Image
+                    src={session.user?.image || "/default-user.png"}
+                    alt={session.user?.name || "User"}
+                    width={32}
+                    height={32}
+                    className="rounded-full border-2 border-green-400"
+                  />
+                  {/* <span className="text-sm font-semibold">
+                        {session.user?.name?.split(" ")[0] || session.user?.email}
+                      </span> */}
+                  <svg
+                    className={`w-4 h-4 transform transition-transform duration-300 ${dropdownOpen ? "rotate-180" : ""
+                      }`}
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+
+                {/* Dropdown Menu */}
+                {dropdownOpen && (
+                  <div className="absolute right-0 mt-2 w-40 bg-slate-800 border border-slate-700 rounded-lg shadow-lg z-50">
+                    <button
+                      onClick={() => signOut({ callbackUrl: "/" })}
+                      className="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-slate-700 rounded-t-lg"
+                    >
+                      Logout
+                    </button>
+                    <a
+                      href="/profile"
+                      className="block px-4 py-2 text-sm text-slate-200 hover:bg-slate-700"
+                    >
+                      Profile
+                    </a>
+                    <a
+                      href="/settings"
+                      className="block px-4 py-2 text-sm text-slate-200 hover:bg-slate-700 rounded-b-lg"
+                    >
+                      Settings
+                    </a>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <button
+                onClick={() => signIn("google", { callbackUrl: "/" })}
+                className="group relative rounded-full font-semibold text-sm tracking-wide shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out before:absolute before:inset-0 before:rounded-full before:bg-black/20 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 overflow-hidden flex items-center gap-1 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-1 py-1"
+              >
+                <div className="w-8 h-8 bg-gradient-to-br from-slate-400 to-slate-600 rounded-full flex items-center justify-center">
+                  <svg className="w-4 h-4 text-slate-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-xs font-medium text-slate-600">Guest</span>
+                  <span className="text-xs text-slate-900 font-semibold">SIGN IN</span>
+                </div>
+                <svg className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7-7" />
+                </svg>
+              </button>
+            )}
+          </div>
+        )}
       </div>
+
+
       <button
         ref={hamburgerRef}
         onClick={onToggle}
@@ -174,7 +254,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
         <div ref={navContentRef} className="flex w-full h-full relative flex-col md:flex-row">
 
           {/* Left side - Image with radial gradient */}
-          <div className="flex-none md:flex-[0_0_50%] flex items-center justify-center relative overflow-hidden h-[35%] md:h-full">
+          <div className="hidden flex-none md:flex-[0_0_50%] lg:flex items-center justify-center relative overflow-hidden h-[35%] md:h-full">
             <div
               className="absolute inset-0"
               style={{
@@ -216,19 +296,60 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
           </div>
 
           {/* Right side - Menu Items */}
-          <div className="flex-1 flex flex-col px-10 md:px-20 bg-slate-800">
+          <div className="flex-1 flex flex-col px-10 md:px-20 lg:bg-slate-800">
+
+            {/* Mobile Background Logo (only visible on mobile) */}
+            <div
+              ref={mobileLogoRef}
+              className="absolute inset-0 flex items-center justify-center md:hidden pointer-events-none"
+            >
+              <div className="relative w-72 h-72 opacity-10">
+                <Image
+                  src={defaultImage}
+                  alt="Background logo"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+              {/* Additional gradient overlay for mobile */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background: `radial-gradient(
+                    circle at center,
+                    rgba(200, 160, 90, 0.1) 0%,
+                    rgba(180, 50, 60, 0.1) 40%,
+                    rgba(30, 25, 60, 0) 70%
+                  )`
+                }}
+              ></div>
+            </div>
 
             {/* Top nav bar */}
-            <div className="flex justify-between px-10 h-40 items-center py-8 border-b border-slate-700/50">
+            <div
+              className="
+    flex flex-col sm:flex-row 
+    justify-between
+    items-start sm:items-center
+    px-4 sm:px-10
+    py-4 sm:py-6
+    mt-20 sm:mt-12
+    `border-b border-slate-700/70`
+    relative z-10
+    gap-4
+  "
+            >
+
+
 
               {/* Links */}
-              <div className="flex gap-8 items-center">
+              <div className="flex flex-row gap-6 sm:gap-10 items-center">
                 {navItems.filter(item => item.type === 'link').map((item, index) => (
                   <a
                     key={index}
                     href={item.href}
                     onClick={() => setIsOpen(!isOpen)}
-                    className="group relative text-slate-300 text-sm md:text-base font-light tracking-[1.5px] uppercase hover:text-white transition-all duration-300 ease-out"
+                    className="group relative text-slate-300 text-sm font-light tracking-[1.5px] uppercase hover:text-white transition-all duration-300 ease-out"
                   >
                     {item.name}
                     <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-gradient-to-r from-amber-400 to-amber-200 group-hover:w-full transition-all duration-300 ease-out"></span>
@@ -237,7 +358,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
               </div>
 
               {/* CTA / User Button */}
-              <div className="flex items-center gap-2 relative" ref={userDropdownRef}>
+              <div className=" hidden md:flex items-center gap-2 relative" ref={userDropdownRef}>
                 {session ? (
                   <div className="relative">
                     {/* User Button */}
@@ -305,7 +426,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
                       <span className="text-xs text-slate-900 font-semibold">SIGN IN</span>
                     </div>
                     <svg className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7-7" />
                     </svg>
                   </button>
                 )}
@@ -313,15 +434,15 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
             </div>
 
             {/* Menu items */}
-            <div className="flex-1 flex flex-col items-center justify-center">
-              <ul ref={menuItemsRef} className="flex flex-col w-full max-w-sm pl-5 md:pl-[60px]">
+            <div className="flex-1 flex flex-col items-center justify-center relative z-10">
+              <ul ref={menuItemsRef} className="flex flex-col w-full max-w-sm pl-2 sm:pl-5 md:pl-[60px]">
                 {menuItems.map((item, index) => (
                   <li key={index}>
                     <a
                       onMouseEnter={() => handleMouseEnter(item.img)}
                       onMouseLeave={handleMouseLeave}
                       href={item.href}
-                      className="relative text-white text-[1.8rem] md:text-[2.5rem] font-light tracking-[2px] md:tracking-[4px] uppercase block py-[15px] hover:text-amber-200 transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:bg-amber-200 after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
+                      className="relative text-white text-[1.5rem] sm:text-[1.8rem] md:text-[2.5rem] font-light tracking-[2px] sm:tracking-[2px] md:tracking-[4px] uppercase block py-[10px] sm:py-[15px] hover:text-amber-200 transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:bg-amber-200 after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
                       style={{ fontFamily: '"pricedown", sans-serif' }}
                     >
                       {item.name}
