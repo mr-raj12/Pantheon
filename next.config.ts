@@ -1,21 +1,29 @@
 import type { NextConfig } from "next";
+import withPWA from "next-pwa";
+
 const nextConfig: NextConfig = {
-  typescript:{
+  typescript: {
     ignoreBuildErrors: true,
   },
   eslint: {
     ignoreDuringBuilds: true,
   },
   images: {
-    domains: ['lh3.googleusercontent.com'],
+    domains: ["lh3.googleusercontent.com"],
   },
-  serverExternalPackages: ['@prisma/client'],
+  serverExternalPackages: ["@prisma/client"],
   webpack: (config, { isServer }) => {
     if (isServer) {
-      config.externals.push('@prisma/client');
+      config.externals.push("@prisma/client");
     }
     return config;
   },
 };
 
-export default nextConfig;
+// 👇 Wrap withPWA around your config
+export default withPWA({
+  dest: "public",
+  register: true,
+  skipWaiting: true,
+  disable: process.env.NODE_ENV === "development", // disable PWA during dev
+})(nextConfig as any);
