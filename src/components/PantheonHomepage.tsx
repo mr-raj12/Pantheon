@@ -23,6 +23,7 @@ import PostCard from './sections/PostCard';
 import Final from './sections/Final';
 import Outro from './sections/Outro';
 import Sponsors from './PastSponors';
+import CircularSlider from './CircularSlider';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -57,6 +58,8 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
   const hero2ContainerRef = useRef<HTMLDivElement>(null);
   // Add sponsors ref
   const sponsorsContainerRef = useRef<HTMLDivElement>(null);
+  // Add circular slider ref
+  const circularSliderRef = useRef<HTMLDivElement>(null);
 
   const toggleNavigation = () => {
     setIsNavOpen(prev => !prev);
@@ -161,7 +164,7 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
           scrub: 2,
           pin: true,
           start: 'top top',
-          end: '+=4000', // Extended for sponsors section
+          end: '+=6000', // Extended for sponsors section and circular slider
         },
       });
 
@@ -304,6 +307,40 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
         //     '<+=1'
         //   );
         // }
+
+        // Transition from Sponsors to Circular Slider
+        tl.to(
+          sponsorsContainerRef.current,
+          {
+            scale: 0.8,
+            opacity: 0,
+            y: -100,
+            duration: 2,
+          },
+          '+=2'
+        );
+      }
+
+      // Show circular slider section
+      if (circularSliderRef.current) {
+        tl.set(circularSliderRef.current, { visibility: 'visible', opacity: 0 });
+
+        tl.fromTo(
+          circularSliderRef.current,
+          {
+            opacity: 0,
+            scale: 0.9,
+            y: 100,
+          },
+          {
+            opacity: 1,
+            scale: 1,
+            y: 0,
+            duration: 3,
+            ease: 'power2.out',
+          },
+          '<+=0.5'
+        );
       }
 
       // Return cleanup function to remove listener and kill timelines
@@ -384,6 +421,15 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
             style={{ visibility: 'hidden', opacity: 0 }}
           >
             <Sponsors />
+          </div>
+
+          {/* Circular Slider section */}
+          <div
+            ref={circularSliderRef}
+            className="absolute top-4 w-full min-h-screen"
+            style={{ visibility: 'hidden', opacity: 0 }}
+          >
+            <CircularSlider />
           </div>
 
           {/* <div className='py-20' ></div> */}

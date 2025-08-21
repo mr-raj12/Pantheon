@@ -19,88 +19,88 @@ const HackQuestFAQ = lazy(() => import('@/components/HackQuest').then(module => 
 const TimelineSection = lazy(() => import('@/components/Routes section/TimelineSection'));
 
 if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger);
 }
 
 export default function HackQuestPage() {
-  const [isLoading, setIsLoading] = useState(false); // Default to false
-  const [showSections, setShowSections] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+const [isLoading, setIsLoading] = useState(false); // Default to false
+const [showSections, setShowSections] = useState(false);
+const containerRef = useRef<HTMLDivElement>(null);
 
-  const handleLoadingComplete = () => {
-    setIsLoading(false);
-    document.body.style.overflow = 'visible';
-    // Delay showing sections to reduce initial load
-    setTimeout(() => setShowSections(true), 300);
-  };
+const handleLoadingComplete = () => {
+setIsLoading(false);
+document.body.style.overflow = 'visible';
+// Delay showing sections to reduce initial load
+setTimeout(() => setShowSections(true), 300);
+};
 
-  useEffect(() => {
-    // Check if user has visited HackQuest page in this session
-    const hasVisitedInSession = sessionStorage.getItem('hackquest-visited');
-    
-    if (!hasVisitedInSession) {
-      // First time in this session - show loader
-      setIsLoading(true);
-      document.body.style.overflow = 'hidden';
-      // Mark as visited in this session
-      sessionStorage.setItem('hackquest-visited', 'true');
-    } else {
-      // Already visited in this session - skip loader
-      setIsLoading(false);
-      setShowSections(true);
-    }
+useEffect(() => {
+// Check if user has visited HackQuest page in this session
+const hasVisitedInSession = sessionStorage.getItem('hackquest-visited');
 
-    // Add keyboard shortcut to reset loader (for testing)
-    // Press Ctrl + Shift + R to reset loader
-    const handleKeyPress = (e: KeyboardEvent) => {
-      if (e.ctrlKey && e.shiftKey && e.key === 'R') {
-        sessionStorage.removeItem('hackquest-visited');
-        window.location.reload();
-      }
-    };
+if (!hasVisitedInSession) {
+// First time in this session - show loader
+setIsLoading(true);
+document.body.style.overflow = 'hidden';
+// Mark as visited in this session
+sessionStorage.setItem('hackquest-visited', 'true');
+} else {
+// Already visited in this session - skip loader
+setIsLoading(false);
+setShowSections(true);
+}
 
-    window.addEventListener('keydown', handleKeyPress);
-    return () => window.removeEventListener('keydown', handleKeyPress);
-  }, []);
+// Add keyboard shortcut to reset loader (for testing)
+// Press Ctrl + Shift + R to reset loader
+const handleKeyPress = (e: KeyboardEvent) => {
+if (e.ctrlKey && e.shiftKey && e.key === 'R') {
+sessionStorage.removeItem('hackquest-visited');
+window.location.reload();
+}
+};
 
-  useEffect(() => {
-    if (isLoading) {
-      document.body.style.overflow = 'hidden';
-    }
-    
-    return () => {
-      document.body.style.overflow = 'visible';
-      // Cleanup ScrollTrigger instances
-      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-    };
-  }, [isLoading]);
+window.addEventListener('keydown', handleKeyPress);
+return () => window.removeEventListener('keydown', handleKeyPress);
+}, []);
 
-  // Minimal and optimized GSAP animations
-  useGSAP(() => {
-    if (isLoading || !showSections) return;
+useEffect(() => {
+if (isLoading) {
+document.body.style.overflow = 'hidden';
+}
 
-    // Simple fade-in for sections
-    const sections = document.querySelectorAll('.hackquest-section');
-    
-    sections.forEach((section) => {
-      gsap.fromTo(section, 
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 90%',
-            toggleActions: 'play none none none',
-            once: true // Only animate once
-          }
-        }
-      );
-    });
+return () => {
+document.body.style.overflow = 'visible';
+// Cleanup ScrollTrigger instances
+ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+};
+}, [isLoading]);
 
-  }, [isLoading, showSections]);
+// Minimal and optimized GSAP animations
+useGSAP(() => {
+if (isLoading || !showSections) return;
+
+// Simple fade-in for sections
+const sections = document.querySelectorAll('.hackquest-section');
+
+sections.forEach((section) => {
+gsap.fromTo(section,
+{ opacity: 0, y: 20 },
+{
+opacity: 1,
+y: 0,
+duration: 0.6,
+ease: 'power2.out',
+scrollTrigger: {
+trigger: section,
+start: 'top 90%',
+toggleActions: 'play none none none',
+once: true // Only animate once
+}
+}
+);
+});
+
+}, [isLoading, showSections]);
 
   // Show loader if still loading
   if (isLoading) {
@@ -136,26 +136,26 @@ export default function HackQuestPage() {
         />
       </div>
 
-      {/* All content with relative z-index to appear above background */}
-      <div className="relative z-10">
-        {/* HackQuest Navbar */}
-        <div className="hackquest-navbar">
-          <HackQuestNavbar />
-        </div>
-        
-        {/* Hero Section - Loads immediately */}
-        <div className="hackquest-section">
-          <HackQuestHero />
-        </div>
+{/* All content with relative z-index to appear above background */}
+<div className="relative z-10">
+{/* HackQuest Navbar */}
+<div className="hackquest-navbar">
+<HackQuestNavbar />
+</div>
 
-        {/* Other sections - Lazy loaded after initial phase */}
-        {showSections && (
-          <>
-            <div className="hackquest-section">
-              <Suspense fallback={<div className="h-20 bg-transparent" />}>
-                <HackQuestAbout />
-              </Suspense>
-            </div>
+{/* Hero Section - Loads immediately */}
+<div className="hackquest-section">
+<HackQuestHero />
+</div>
+
+{/* Other sections - Lazy loaded after initial phase */}
+{showSections && (
+<>
+<div className="hackquest-section">
+<Suspense fallback={<div className="h-20 bg-transparent" />}>
+<HackQuestAbout />
+</Suspense>
+</div>
 
             <div className="hackquest-section ">
               <Suspense fallback={<div className="h-20 bg-transparent" />}>
@@ -163,23 +163,23 @@ export default function HackQuestPage() {
               </Suspense>
             </div>
 
-            <div className="hackquest-section">
-              <Suspense fallback={<div className="h-20 bg-transparent" />}>
-                <TimelineSection />
-              </Suspense>
-            </div>
+<div className="hackquest-section">
+<Suspense fallback={<div className="h-20 bg-transparent" />}>
+<TimelineSection />
+</Suspense>
+</div>
 
-            <div className="hackquest-section">
-              <Suspense fallback={<div className="h-20 bg-transparent" />}>
-                <HackQuestPS />
-              </Suspense>
-            </div>
+<div className="hackquest-section">
+<Suspense fallback={<div className="h-20 bg-transparent" />}>
+<HackQuestPS />
+</Suspense>
+</div>
 
-            <div className="hackquest-section">
-              <Suspense fallback={<div className="h-20 bg-transparent" />}>
-                <HackQuestTracks />
-              </Suspense>
-            </div>
+<div className="hackquest-section">
+<Suspense fallback={<div className="h-20 bg-transparent" />}>
+<HackQuestTracks />
+</Suspense>
+</div>
 
             <div className="hackquest-section">
               <Suspense fallback={<div className="h-20 bg-transparent" />}>

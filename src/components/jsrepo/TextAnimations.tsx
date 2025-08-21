@@ -60,3 +60,6 @@ export const WaveText = DummyAnimation;
 export const MatrixText = DummyAnimation;
 export const GradientText = DummyAnimation;
 export const ScrambleText = DummyAnimation;
+
+// Add default export for backward compatibility
+export default GlitchText;

@@ -100,23 +100,22 @@ const HackQuestFAQ = () => {
   }, []);
 
   return (
-    <section id="faq" className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 relative z-10">
+    <section id="faq" className="py-20 px-6 relative z-10">
       <div className="max-w-4xl mx-auto faq-container">
-        <div className="text-center mb-12 sm:mb-16">
-          <h2 className="faq-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 text-white">
-            <span className="hidden sm:inline">FREQUENTLY ASKED QUESTIONS</span>
-            <span className="sm:hidden">FAQ</span>
+        <div className="text-center mb-16">
+          <h2 className="faq-title text-4xl md:text-6xl font-bold mb-6 text-white">
+            FREQUENTLY ASKED QUESTIONS
           </h2>
-          <p className="text-gray-400 text-sm sm:text-base md:text-lg max-w-2xl mx-auto">
-            Got questions? We&apos;ve got answers. Find everything you need to know about HackQuest.
+          <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+            Got questions? We've got answers. Find everything you need to know about HackQuest.
           </p>
         </div>
 
-        <div className="space-y-3 sm:space-y-4">
+        <div className="space-y-4">
           {faqData.map((faq, index) => (
             <div 
               key={index}
-              className="faq-item p-4 sm:p-5 md:p-6 rounded-lg cursor-pointer transition-all duration-300 hover:scale-[1.02]"
+              className="faq-item p-6 rounded-lg cursor-pointer transition-all duration-300 hover:scale-[1.02]"
               style={{
                 background: openIndex === index 
                   ? 'rgba(255, 189, 30, 0.1)' 
@@ -130,13 +129,13 @@ const HackQuestFAQ = () => {
             >
               <div className="flex justify-between items-center">
                 <h3 
-                  className="faq-question text-base sm:text-lg md:text-xl font-semibold text-white pr-4 sm:pr-8"
-                  style={{ fontFamily: 'var(--hackquest-font-primary)' }}
+                  className="text-lg md:text-xl font-semibold text-white pr-8"
+                  style={{ fontFamily: '"Martian Mono", monospace' }}
                 >
                   {faq.question}
                 </h3>
                 <div 
-                  className={`w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-300 flex-shrink-0 ${
+                  className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
                     openIndex === index ? 'rotate-45' : 'rotate-0'
                   }`}
                   style={{
@@ -145,18 +144,18 @@ const HackQuestFAQ = () => {
                       : 'rgba(255, 255, 255, 0.1)'
                   }}
                 >
-                  <span className="text-white font-bold text-lg sm:text-xl">+</span>
+                  <span className="text-white font-bold text-xl">+</span>
                 </div>
               </div>
               
               <div 
                 className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                  openIndex === index ? 'max-h-96 mt-3 sm:mt-4' : 'max-h-0'
+                  openIndex === index ? 'max-h-96 mt-4' : 'max-h-0'
                 }`}
               >
                 <div 
-                  className="text-gray-300 leading-relaxed text-sm sm:text-base"
-                  style={{ fontFamily: 'var(--hackquest-font-primary)' }}
+                  className="text-gray-300 leading-relaxed"
+                  style={{ fontFamily: '"Martian Mono", monospace' }}
                 >
                   {faq.answer}
                 </div>
@@ -167,35 +166,35 @@ const HackQuestFAQ = () => {
 
         {/* Contact Section */}
         <div 
-          className="mt-8 sm:mt-10 md:mt-12 p-4 sm:p-5 md:p-6 rounded-lg text-center"
+          className="mt-12 p-6 rounded-lg text-center"
           style={{
             background: 'rgba(30, 255, 189, 0.05)',
             border: '1px solid rgba(30, 255, 189, 0.2)'
           }}
         >
           <h4 
-            className="text-lg sm:text-xl font-bold mb-2"
+            className="text-xl font-bold mb-2"
             style={{ 
               color: '#1effbd',
-              fontFamily: 'var(--hackquest-font-primary)'
+              fontFamily: '"Martian Mono", monospace'
             }}
           >
             Still have questions?
           </h4>
           <p 
-            className="text-gray-400 mb-3 sm:mb-4 text-sm sm:text-base"
-            style={{ fontFamily: 'var(--hackquest-font-primary)' }}
+            className="text-gray-400 mb-4"
+            style={{ fontFamily: '"Martian Mono", monospace' }}
           >
             Feel free to reach out to us for any additional queries.
           </p>
           <button 
-            className="px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-105 text-sm sm:text-base"
+            className="px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-105"
             style={{
               background: 'linear-gradient(135deg, #1effbd 0%, #00d4ff 100%)',
               color: '#000',
-              fontFamily: 'var(--hackquest-font-primary)'
+              fontFamily: '"Martian Mono", monospace'
             }}
-            onClick={() => window.open('mailto:team@pantheon25.com', '_blank')}
+            onClick={() => window.open('mailto:hackquest@bitmesra.ac.in', '_blank')}
           >
             Contact Us
           </button>

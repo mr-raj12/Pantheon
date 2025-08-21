@@ -5,12 +5,11 @@ import ScrambledText from "../jsrepo/ScrambledText/ScrambledText";
 
 const HackQuestAbout = () => {
   return (
-    <section id="about" className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 relative z-10">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6"
+    <section id="about" className="py-20 px-6 relative z-10 hackquest-section">
+      <div className="max-w-6xl mx-auto hackquest-container">
+        <div className="text-center mb-16">
+          <h2 className="hackquest-about-title text-4xl md:text-6xl font-bold mb-6"
             style={{
-              fontFamily: 'var(--hackquest-font-primary)',
               background: 'linear-gradient(135deg, #00f8f1 0%, #ffbd1e 100%)',
               backgroundClip: 'text',
               WebkitBackgroundClip: 'text',
@@ -23,15 +22,15 @@ const HackQuestAbout = () => {
 
         {/* Single Unified Card */}
         <div 
-          className="about-card p-4 sm:p-6 md:p-8 rounded-lg"
+          className="hackquest-card p-6 rounded-lg"
           style={{
             background: 'rgba(255, 189, 30, 0.05)',
             border: '1px solid rgba(255, 189, 30, 0.2)'
           }}
         >
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-4 sm:mb-6">
+          <div className="flex items-center gap-3 mb-6">
             <div 
-              className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex items-center justify-center text-base sm:text-lg shrink-0"
+              className="w-12 h-12 rounded-lg flex items-center justify-center text-lg"
               style={{
                 background: 'linear-gradient(135deg, #ffbd1e 0%, #fe848f 100%)'
               }}
@@ -40,17 +39,15 @@ const HackQuestAbout = () => {
             </div>
             <div>
               <h4 
-                className="text-base sm:text-lg font-bold"
+                className="hackquest-text-lg font-bold"
                 style={{ 
-                  color: '#ffbd1e',
-                  fontFamily: 'var(--hackquest-font-primary)'
+                  color: '#ffbd1e'
                 }}
               >
                 FLAGSHIP HACKATHON
               </h4>
               <p 
-                className="text-xs sm:text-sm text-gray-400"
-                style={{ fontFamily: 'var(--hackquest-font-primary)' }}
+                className="text-sm text-gray-400"
               >
                 Organized under Pantheon, BIT Mesra
               </p>
