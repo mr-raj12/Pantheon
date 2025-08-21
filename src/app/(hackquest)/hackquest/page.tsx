@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { HackQuestNavbar, HackQuestHero } from '@/components/HackQuest';
 import HackQuestLoader from '@/components/HackQuest/HackQuestLoader';
+import '@/styles/hackquest.css';
 
 // Lazy load heavy components
 const HackQuestAbout = lazy(() => import('@/components/HackQuest').then(module => ({ default: module.HackQuestAbout })));
