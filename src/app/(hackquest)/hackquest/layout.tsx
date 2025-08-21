@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "HackQuest - Pantheon 2025",
     description: "Join HackQuest 2025, the premier hackathon at Pantheon. Compete with the best minds, build innovative solutions, and win exciting prizes at BIT Mesra's tech fest.",
-    images: ["/hackathon.jpeg"],
+    images: ["/hq.jpeg"],
   },
 };
 

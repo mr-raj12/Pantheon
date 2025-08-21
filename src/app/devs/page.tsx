@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Developers - Pantheon 2025",
     description: "Meet the talented developers who built the Pantheon 2025 website. Discover the technical expertise behind BIT Mesra's science and technology festival.",
-    images: ["/dev.webp"],
+    images: ["/pantheon_without_date.svg"],
   },
 };
 

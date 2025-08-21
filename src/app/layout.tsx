@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://pantheon.bitmesra.ac.in'),
+  metadataBase: new URL('https://pantheon25.com'),
   title: "Pantheon 2025 - Tradition to Technology | BIT Mesra",
   description: "Join Pantheon 2025, the annual science and technology festival of Birla Institute of Technology, Mesra. Experience innovation, creativity, and technical excellence from September 5-7, 2025.",
   keywords: [
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     siteName: "Pantheon 2025",
     images: [
       {
-        url: "/pantheon_hero.webp",
+        url: "/pantheon_without_date.svg",
         width: 1200,
         height: 630,
         alt: "Pantheon 2025 - Science and Technology Festival",
@@ -67,7 +67,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/pantheon_logo_purple.png",
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/favicon.ico",
   }
 };
 

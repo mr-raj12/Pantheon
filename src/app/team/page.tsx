@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Team - Pantheon 2025",
     description: "Meet the amazing team behind Pantheon 2025. Discover the passionate students and organizers who make this science and technology festival possible.",
-    images: ["/team.webp"],
+    images: ["/pantheon_without_date.svg"],
   },
 };
 
