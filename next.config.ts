@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import withPWA from "next-pwa";
 
-const nextConfig: NextConfig = {
+const config: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -9,7 +9,12 @@ const nextConfig: NextConfig = {
     ignoreDuringBuilds: true,
   },
   images: {
-    domains: ["lh3.googleusercontent.com"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "lh3.googleusercontent.com",
+      },
+    ],
   },
   serverExternalPackages: ["@prisma/client"],
   webpack: (config, { isServer }) => {
@@ -20,10 +25,9 @@ const nextConfig: NextConfig = {
   },
 };
 
-// 👇 Wrap withPWA around your config
 export default withPWA({
   dest: "public",
   register: true,
   skipWaiting: true,
-  disable: process.env.NODE_ENV === "development", // disable PWA during dev
-})(nextConfig as any);
+  disable: process.env.NODE_ENV === "development",
+})(config);
