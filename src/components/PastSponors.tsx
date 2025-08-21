@@ -3,8 +3,8 @@ import { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import React from "react";
-import { motion } from "framer-motion";
-import { LampContainer } from "./lamp";
+import Image from "next/image";
+// import { LampContainer } from "./lamp";
 
 const sponsors = [
   { text: "Jharkhand Tourism - Title Sponsor", image: "/sponsors/JharkhandTourism.png" },
@@ -15,8 +15,8 @@ const sponsors = [
   { text: "Frostive", image: "/sponsors/Frostive.png" },
 ];
 
+// Duplicate list for marquee
 const infiniteSponsors = [...sponsors, ...sponsors];
-
 
 const Sponsors = () => {
   useEffect(() => {
@@ -24,59 +24,95 @@ const Sponsors = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#1c1829] via-[#1b1828] via-[#19172c] via-[#161520] via-[#14131c] via-[#121218] to-[#111117] text-white overflow-hidden">
-      <div className="relative py-20 px-4 md:px-6 lg:px-8 max-w-7xl mx-auto">
-        <h2
-          // initial={{ opacity: 0, y: 0 }}
-          // whileInView={{ opacity: 1, y: 0 }}
-          // transition={{ duration: 0.8 }}
-          className="text-5xl md:text-7xl font-bold text-center mb-20"
-        >
+    <div className="min-h-screen text-white overflow-hidden">
+      <div className="relative py-12 sm:py-16 lg:py-20 px-4 md:px-6 lg:px-8 max-w-7xl mx-auto">
+        
+        {/* Heading */}
+        <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-center mb-12 sm:mb-16 lg:mb-20">
           <span
-          style={{ fontFamily: "pricedown"}} 
-          className="bg-clip-text text-transparent bg-gradient-to-r from-[#FFD685] via-[#F74D52] to-[#912A69]">
+            style={{ fontFamily: "pricedown" }}
+            className="bg-clip-text text-transparent bg-gradient-to-r from-[#FFD685] via-[#F74D52] to-[#912A69]"
+          >
             Past Sponsors
           </span>
         </h2>
 
-        <div className="relative w-full min-h-[80vh] overflow-hidden">
-          <LampContainer className={"cool"}>
-            <div
-              // initial={{ opacity: 0.5, y: 100 }}
-              // whileInView={{ opacity: 1, y: 0 }}
-              // transition={{ delay: 0.3, duration: 0.8, ease: "easeInOut" }}
-              className="relative w-full h-full"
-            >
-              <div className="relative overflow-hidden w-full">
-                <div className="flex space-x-8 overflow-hidden w-full h-[350px] items-center">
-                  {[...Array(3)].map((_, i) => (
-                    <motion.div key={i} className="flex space-x-8 animate-scroll">
-                      {infiniteSponsors.map((sponsor, index) => (
-                        <div
-                          key={index}
-                          className="sponsor-card flex-none w-72 h-72 relative group transition-all duration-300 hover:scale-105"
-                        >
-                          <div className="absolute inset-0 bg-gradient-to-r from-[#FFD685]/20 via-[#F74D52]/20 to-[#912A69]/20 opacity-0 group-hover:opacity-100 rounded-xl transition-opacity duration-300"></div>
-                          <div className="w-full h-full flex flex-col items-center justify-center backdrop-blur-xl rounded-xl p-6 border border-[#FFD685]/10 group-hover:border-[#FFD685]/50 shadow-lg group-hover:shadow-[0_0_30px_#FFD685] transition-all duration-300">
-                            <motion.img
-                              initial={{ scale: 0.8, opacity: 0 }}
-                              whileInView={{ scale: 1, opacity: 1 }}
-                              transition={{ delay: index * 0.1, duration: 0.5 }}
-                              src={sponsor.image}
-                              alt={sponsor.text}
-                              className="w-52 h-52 object-contain mb-4 drop-shadow-2xl"
-                            />
-                            <p className="text-center text-[#F6F1E2] font-semibold text-lg">{sponsor.text}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </motion.div>
+        {/* Sponsors - Two Rows */}
+        <div className="w-full flex flex-col gap-12">
+          
+          {/* First Row: left → right */}
+          <div className="overflow-hidden w-full">
+            <div className="flex space-x-6 sm:space-x-8 w-max items-center animate-scroll-right">
+              {[...Array(2)].map((_, i) => (
+                <React.Fragment key={i}>
+                  {infiniteSponsors.map((sponsor, index) => (
+                    <div
+                      key={`${sponsor.text}-${index}-row1-${i}`}
+                      className="sponsor-card flex-none w-36 h-36 sm:w-44 sm:h-44 lg:w-56 lg:h-56 relative group transition-all duration-300 hover:scale-105"
+                    >
+                      {/* Hover Overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-[#FFD685]/20 via-[#F74D52]/20 to-[#912A69]/20 opacity-0 group-hover:opacity-100 rounded-xl transition-opacity duration-300"></div>
+                      
+                      {/* Card */}
+                      <div className="w-full h-full flex flex-col items-center justify-center 
+                                      backdrop-blur-xl rounded-xl p-4 sm:p-6 
+                                      border border-[#FFD685]/10 group-hover:border-[#FFD685]/50 
+                                      shadow-lg group-hover:shadow-[0_0_20px_#FFD685]
+                                      transition-all duration-300">
+                        <Image 
+                          src={sponsor.image} 
+                          alt={sponsor.text} 
+                          width={160} height={160} 
+                          className="w-[70%] h-[70%] object-contain mb-3 drop-shadow-xl" 
+                        />
+                        <p className="text-center text-[#F6F1E2] font-semibold text-xs sm:text-sm md:text-base line-clamp-2">
+                          {sponsor.text}
+                        </p>
+                      </div>
+                    </div>
                   ))}
-                </div>
-              </div>
+                </React.Fragment>
+              ))}
             </div>
-          </LampContainer>
+          </div>
+
+          {/* Second Row: right → left */}
+          <div className="overflow-hidden w-full">
+            <div className="flex space-x-6 sm:space-x-8 w-max items-center animate-scroll-left">
+              {[...Array(2)].map((_, i) => (
+                <React.Fragment key={i}>
+                  {infiniteSponsors.map((sponsor, index) => (
+                    <div
+                      key={`${sponsor.text}-${index}-row2-${i}`}
+                      className="sponsor-card flex-none w-36 h-36 sm:w-44 sm:h-44 lg:w-56 lg:h-56 relative group transition-all duration-300 hover:scale-105"
+                    >
+                      {/* Hover Overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-[#FFD685]/20 via-[#F74D52]/20 to-[#912A69]/20 opacity-0 group-hover:opacity-100 rounded-xl transition-opacity duration-300"></div>
+                      
+                      {/* Card */}
+                      <div className="w-full h-full flex flex-col items-center justify-center 
+                                      backdrop-blur-xl rounded-xl p-4 sm:p-6 
+                                      border border-[#FFD685]/10 group-hover:border-[#FFD685]/50 
+                                      shadow-lg group-hover:shadow-[0_0_20px_#FFD685]
+                                      transition-all duration-300">
+                        <Image 
+                          src={sponsor.image} 
+                          alt={sponsor.text} 
+                          width={160} height={160} 
+                          className="w-[70%] h-[70%] object-contain mb-3 drop-shadow-xl" 
+                        />
+                        <p className="text-center text-[#F6F1E2] font-semibold text-xs sm:text-sm md:text-base line-clamp-2">
+                          {sponsor.text}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
         </div>
+
       </div>
     </div>
   );

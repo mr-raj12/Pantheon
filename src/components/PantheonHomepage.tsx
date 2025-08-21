@@ -199,7 +199,7 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
             rgba(32,31,66,0) 150vh)`,
         },
         {
-          scale: 1.2,
+          scale: 1,
           maskImage: `linear-gradient(to top, rgb(0,0,0) 85%, rgba(0,0,0,0) 100%)`,
           backgroundImage: `radial-gradient(circle at 50% 3.95vh,
             rgba(255,213,133,0.25) 0vh,
