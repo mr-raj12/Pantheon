@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Pantheon 2025 - Tradition to Technology",
     description: "The annual science and technology festival of BIT Mesra. September 5-7, 2025.",
-    url: "https://pantheon.bitmesra.ac.in",
+    url: "https://pantheon25.com",
     siteName: "Pantheon 2025",
     images: [
       {
@@ -66,6 +66,9 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  icons: {
+    icon: "/pantheon_logo_purple.png",
+  }
 };
 
 export default function RootLayout({
