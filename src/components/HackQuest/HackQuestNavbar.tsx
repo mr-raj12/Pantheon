@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const HackQuestNavbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -75,11 +76,17 @@ const HackQuestNavbar = () => {
             <div 
               className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110"
               style={{
-                background: 'linear-gradient(135deg, #00f8f1 0%, #ffbd1e 50%, #fe848f 100%)',
-                boxShadow: '0 0 20px rgba(0, 248, 241, 0.3)'
+                // background: 'linear-gradient(135deg, #00f8f1 0%, #ffbd1e 50%, #fe848f 100%)',
+                // boxShadow: '0 0 20px rgba(0, 248, 241, 0.3)'
               }}
             >
-              <svg 
+              <Image
+              src="/pantheon_logo_purple.png"
+              alt="Pantheon logo"
+              width={40}
+              height={40}
+            />
+              {/* <svg 
                 className="w-4 h-4 sm:w-6 sm:h-6 text-black font-bold" 
                 fill="currentColor" 
                 viewBox="0 0 24 24"
@@ -87,7 +94,7 @@ const HackQuestNavbar = () => {
                 <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
                 <path d="M2 17L12 22L22 17"/>
                 <path d="M2 12L12 17L22 12"/>
-              </svg>
+              </svg> */}
             </div>
             <div>
               <div 
