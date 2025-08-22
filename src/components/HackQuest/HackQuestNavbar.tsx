@@ -138,7 +138,8 @@ const HackQuestNavbar = () => {
           </div>
 
           {/* Mobile menu button */}
-          <div className="lg:hidden">
+          {/* abhi k liye comoment kiye h  */}
+          {/* <div className="lg:hidden">
             <button
               onClick={toggleNavigation}
               className="text-gray-300 hover:text-white transition-colors duration-300 p-2 flex flex-col gap-1 relative"
@@ -148,7 +149,7 @@ const HackQuestNavbar = () => {
               <span className={`w-5 h-0.5 bg-current transition-all duration-300 ${isNavOpen ? 'opacity-0' : ''}`}></span>
               <span className={`w-5 h-0.5 bg-current transition-all duration-300 ${isNavOpen ? '-rotate-45 -translate-y-1.5' : ''}`}></span>
             </button>
-          </div>
+          </div> */}
         </div>
       </div>
 

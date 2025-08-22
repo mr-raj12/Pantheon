@@ -313,7 +313,7 @@ const TimelineSection = forwardRef<HTMLElement, TimelineSectionProps>(
                                 className="px-8 py-4 bg-gradient-to-r from-[#ff6b9d] to-[#4ecdc4] text-black font-bold text-lg rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-lg"
                                 style={{ fontFamily: 'var(--hackquest-font-primary)' }}
                             >
-                                REGISTERATION STARTING SOON
+                                REGISTRATION STARTING SOON
                             </button>
                         </div>
                     </div>
