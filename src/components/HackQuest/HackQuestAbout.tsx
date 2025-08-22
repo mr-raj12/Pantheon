@@ -59,7 +59,7 @@ const HackQuestAbout = () => {
 
           {/* Updated About Text */}
           <ScrambledText
-            className="text-gray-300 leading-relaxed text-sm sm:text-base md:text-lg"
+            className="text-gray-300 leading-relaxed text-sm sm:text-base md:text-lg "
             radius={40}
             duration={1.5}
             speed={0.4}
@@ -67,7 +67,7 @@ const HackQuestAbout = () => {
             style={{ 
               fontFamily: 'var(--hackquest-font-primary)',
               fontSize: 'inherit',
-              lineHeight: '1.6'
+              lineHeight: '1.6',
             }}
           >
             HackQuest'25 is a 24-hour hackathon conducted as part of Pantheon, the
