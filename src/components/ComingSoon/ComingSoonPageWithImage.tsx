@@ -251,7 +251,7 @@ export default function ComingSoonPage(): JSX.Element {
                     </div>
 
                     {/* Modern countdown timer */}
-                    <div className="flex justify-center gap-4 my-12">
+                    {/* <div className="flex justify-center gap-4 my-12">
                         {Object.entries(timeLeft).map(([unit, value], index) => (
                             <div
                                 key={unit}
@@ -278,12 +278,11 @@ export default function ComingSoonPage(): JSX.Element {
                                     <div className="text-xs text-pink-200/80 uppercase tracking-widest font-bold font-mono relative z-10">
                                         {unit}
                                     </div>
-                                    {/* Animated background glow */}
                                     <div className="absolute inset-0 bg-gradient-to-br from-pink-500/10 via-purple-500/5 to-cyan-500/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                                 </div>
                             </div>
                         ))}
-                    </div>
+                    </div> */}
 
                     {/* Enhanced logo section */}
                     <div className="relative flex justify-center items-center">
