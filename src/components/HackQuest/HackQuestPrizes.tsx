@@ -58,7 +58,7 @@ const HackQuestPrizes = () => {
 
         {/* Prize Cards */}
         <div className="hackquest-grid grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 lg:gap-12">
-          {prizes.map((prize, index) => (
+          {[prizes[1], prizes[0], prizes[2]].map((prize, index) => (
             <motion.div
               key={index}
               className={`hackquest-prize-card relative group cursor-pointer transition-all duration-500 hover:scale-105 ${
@@ -90,7 +90,6 @@ const HackQuestPrizes = () => {
                   backdropFilter: 'blur(5px)',
                 }}
               >
-                {/* Rank Badge */}
                 {prize.rank === 1 && (
                   <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
                     <div 
@@ -119,23 +118,16 @@ const HackQuestPrizes = () => {
                 </motion.div>
 
                 {/* Position */}
-                <h3 
-                  className="hackquest-text-lg sm:hackquest-text-xl md:hackquest-text-2xl font-bold text-white/90 mb-2 sm:mb-4"
-                >
+                <h3 className="hackquest-text-lg sm:hackquest-text-xl md:hackquest-text-2xl font-bold text-white/90 mb-2 sm:mb-4">
                   {prize.position}
                 </h3>
 
                 {/* Amount */}
-                <div 
-                  className="hackquest-text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent mb-4 sm:mb-6"
-                >
+                <div className="hackquest-text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent mb-4 sm:mb-6">
                   {prize.amount}
                 </div>
 
-                {/* Details */}
-                <div 
-                  className="text-xs sm:text-sm text-white/60 uppercase tracking-wider"
-                >
+                <div className="text-xs sm:text-sm text-white/60 uppercase tracking-wider">
                   Cash Prize
                 </div>
               </div>

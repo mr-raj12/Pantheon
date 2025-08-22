@@ -42,7 +42,7 @@ const Footer = () => {
           <div className="flex flex-col items-center gap-4 justify-self-center w-full max-w-xs order-1 md:order-2">
             <div className="w-16 h-16 relative">
               <Image 
-                src="/pantheon_logo_purple.png" 
+                src="/pantheon/pantheon_Emblem_White.png" 
                 alt="Pantheon Emblem" 
                 fill
                 className="object-contain opacity-90"
@@ -52,7 +52,7 @@ const Footer = () => {
             </div>
             <div className="h-8 relative w-40">
               <Image 
-                src="/pantheon_without_date.svg" 
+                src="/pantheon/pantheon_without_date.svg" 
                 alt="Pantheon" 
                 fill
                 className="object-contain opacity-90"

@@ -35,8 +35,9 @@ export default function SplitSlideshow() {
     { src: "/gallery/creativity3.jpg", text: "Creativity" },
     { src: "/gallery/Glimp2-2.jpg", text: "Valley" },
     { src: "/gallery/Glimp2-3.jpg", text: "Valley" },
-    { src: "/gallery/challenge2.jpg", text: "Challenge" },
-    { src: "/_DSC0044.jpg", text: "Valley" },
+    { src: "/gallery/Glimp2-4.jpg", text: "Valley" },
+    { src: "/hero-sec-img/_MG_2177.jpg", text: "Valley" },
+    { src: "/gallery/_DSC0044.jpg", text: "Valley" },
   ];
 
   const settingsLeft = {

@@ -14,14 +14,6 @@ import Footer from './Homepage/Footer';
 
 // GTA sections with videos
 import './sections/gta6.css';
-import GTAHero from './sections/Hero';
-import FirstVideo from './sections/FirstVideo';
-import Jason from './sections/Jason';
-import SecondVideo from './sections/SecondVideo';
-import Lucia from './sections/Lucia';
-import PostCard from './sections/PostCard';
-import Final from './sections/Final';
-import Outro from './sections/Outro';
 import Sponsors from './PastSponors';
 import CircularSlider from './CircularSlider';
 
@@ -251,7 +243,7 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
         '<1.2'
       );
 
-      // Transition from About to Sponsors
+      // Transition from About to Circular Slider (Glimpses of Past)
       tl.to(
         hero2ContainerRef.current,
         {
@@ -263,7 +255,41 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
         '+=1'
       );
 
-      // Show sponsors section
+      // Show circular slider section first
+      if (circularSliderRef.current) {
+        tl.set(circularSliderRef.current, { visibility: 'visible', opacity: 0 });
+
+        tl.fromTo(
+          circularSliderRef.current,
+          {
+            opacity: 0,
+            scale: 0.9,
+            y: 100,
+          },
+          {
+            opacity: 1,
+            scale: 1,
+            y: 0,
+            duration: 3,
+            ease: 'power2.out',
+          },
+          '<+=0.5'
+        );
+
+        // Transition from Circular Slider to Sponsors
+        tl.to(
+          circularSliderRef.current,
+          {
+            scale: 0.8,
+            opacity: 0,
+            y: -100,
+            duration: 2,
+          },
+          '+=2'
+        );
+      }
+
+      // Show sponsors section after circular slider
       if (sponsorsContainerRef.current) {
         tl.set(sponsorsContainerRef.current, { visibility: 'visible', opacity: 0 });
 
@@ -280,62 +306,6 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
             scale: 1,
             y: 0,
             filter: 'brightness(1) saturate(1)',
-            duration: 3,
-            ease: 'power2.out',
-          },
-          '<+=0.5'
-        );
-
-        // Animate sponsors cards with stagger effect
-        // const sponsorCards = sponsorsContainerRef.current.querySelectorAll('.sponsor-card');
-        // if (sponsorCards.length > 0) {
-        //   tl.fromTo(
-        //     sponsorCards,
-        //     {
-        //       y: 0,
-        //       opacity: 0,
-        //       scale: 0.8,
-        //     },
-        //     {
-        //       y: 0,
-        //       opacity: 1,
-        //       scale: 1,
-        //       duration: 1.5,
-        //       stagger: 0.2,
-        //       ease: 'back.out(1.7)',
-        //     },
-        //     '<+=1'
-        //   );
-        // }
-
-        // Transition from Sponsors to Circular Slider
-        tl.to(
-          sponsorsContainerRef.current,
-          {
-            scale: 0.8,
-            opacity: 0,
-            y: -100,
-            duration: 2,
-          },
-          '+=2'
-        );
-      }
-
-      // Show circular slider section
-      if (circularSliderRef.current) {
-        tl.set(circularSliderRef.current, { visibility: 'visible', opacity: 0 });
-
-        tl.fromTo(
-          circularSliderRef.current,
-          {
-            opacity: 0,
-            scale: 0.9,
-            y: 100,
-          },
-          {
-            opacity: 1,
-            scale: 1,
-            y: 0,
             duration: 3,
             ease: 'power2.out',
           },
@@ -385,7 +355,7 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
           width: '100vw',
         }}
       >
-        <ShinyLoader src="/pantheon_logo_purple.png" size={150} />
+        <ShinyLoader src="/pantheon/pantheon_Emblem_White.png" size={150} />
       </main>
     );
   }
@@ -414,6 +384,31 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
           <AboutSection hero2ContainerRef={hero2ContainerRef} />
 
           <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
+          
+          {/* Glimpses of Past section - Title and Circular Slider */}
+          <div
+            ref={circularSliderRef}
+            className="absolute top-0 w-full min-h-screen"
+            style={{ visibility: 'hidden', opacity: 0 }}
+          >
+            {/* Section Title */}
+            <div className="relative py-12 sm:py-16 lg:py-20 px-4 md:px-6 lg:px-8 max-w-7xl mx-auto">
+              <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-center mb-12 sm:mb-16 lg:mb-20">
+                <span
+                  style={{ fontFamily: "pricedown" }}
+                  className="bg-clip-text text-transparent bg-gradient-to-r from-[#FFD685] via-[#F74D52] to-[#912A69]"
+                >
+                  Glimpses of Past
+                </span>
+              </h2>
+            </div>
+            
+            {/* Circular Slider */}
+            <div className="relative -mt-16">
+              <CircularSlider />
+            </div>
+          </div>
+
           {/* Sponsors section with ref and initially hidden */}
           <div
             ref={sponsorsContainerRef}
@@ -421,15 +416,6 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
             style={{ visibility: 'hidden', opacity: 0 }}
           >
             <Sponsors />
-          </div>
-
-          {/* Circular Slider section */}
-          <div
-            ref={circularSliderRef}
-            className="absolute top-4 w-full min-h-screen"
-            style={{ visibility: 'hidden', opacity: 0 }}
-          >
-            <CircularSlider />
           </div>
 
           {/* <div className='py-20' ></div> */}

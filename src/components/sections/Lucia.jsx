@@ -28,7 +28,7 @@ const Lucia = () => {
     <section className="lucia-life">
       <div className="flex flex-col gap-5 items-end img-box lg:1/2 ps-10 mt-96">
         <div className="lucia-1">
-          <img src="/Copy of DSC_1826.jpg" />
+          <img src="/hero-sec-img/Copy of DSC_1826.jpg" />
         </div>
         <div className="lucia-3">
           <img src="/images/a3.jpg" />

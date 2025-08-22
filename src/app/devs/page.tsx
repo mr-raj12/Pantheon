@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     url: "https://pantheon25.com",
     images: [
       {
-        url: "/dev.webp",
+        url: "/nav-hover-images/dev.webp",
         width: 1200,
         height: 630,
         alt: "Pantheon 2025 Developers",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Developers - Pantheon 2025",
     description: "Meet the talented developers who built the Pantheon 2025 website. Discover the technical expertise behind BIT Mesra's science and technology festival.",
-    images: ["/pantheon_without_date.svg"],
+    images: ["/pantheon/pantheon_without_date.svg"],
   },
 };
 

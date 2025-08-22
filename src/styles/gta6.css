@@ -616,8 +616,8 @@
 }
 
 .mask-wrapper {
-    -webkit-mask-image: url("/pantheon_logo_purple.png");
-    mask-image: url("/pantheon_logo_purple.png");
+    -webkit-mask-image: url("/pantheon/pantheon_Emblem_White.png");
+    mask-image: url("/pantheon/pantheon_Emblem_White.png");
     mask-repeat: no-repeat;
 }
 
