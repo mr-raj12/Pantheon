@@ -43,12 +43,14 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
   const hamburgerRef = useRef<HTMLButtonElement>(null);
   const imageWrapperRef = useRef<HTMLDivElement>(null);
   const userDropdownRef = useRef<HTMLDivElement>(null);
+  const mobileUserDropdownRef = useRef<HTMLDivElement>(null);
   const mobileLogoRef = useRef<HTMLDivElement>(null);
 
   const tl = useRef<gsap.core.Timeline | null>(null);
   const defaultImage = "/pantheon_logo_purple.png";
   const [imageSrc, setImageSrc] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [mobileDropdownOpen, setMobileDropdownOpen] = useState(false);
 
   const dropdownPosition = useDropdownPosition(userDropdownRef);
 
@@ -185,6 +187,9 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
       if (userDropdownRef.current && !userDropdownRef.current.contains(e.target as Node)) {
         setDropdownOpen(false);
       }
+      if (mobileUserDropdownRef.current && !mobileUserDropdownRef.current.contains(e.target as Node)) {
+        setMobileDropdownOpen(false);
+      }
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
@@ -206,12 +211,12 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
             />
           </Link>
         ) : (
-          <div className="flex items-center gap-2 relative ml-8 mt-10 lg:hidden " ref={userDropdownRef}>
+          <div className="flex items-center gap-2 relative ml-8 mt-10 lg:hidden " ref={mobileUserDropdownRef}>
             {session ? (
               <div className="relative">
                 {/* User Button */}
                 <button
-                  onClick={() => setDropdownOpen(!dropdownOpen)}
+                  onClick={() => setMobileDropdownOpen(!mobileDropdownOpen)}
                   className="flex items-center gap-2 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 px-2 py-1 rounded-full shadow hover:scale-105 transition-transform"
                 >
                   <Image
@@ -225,7 +230,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
                         {session.user?.name?.split(" ")[0] || session.user?.email}
                       </span> */}
                   <svg
-                    className={`w-4 h-4 transform transition-transform duration-300 ${dropdownOpen ? "rotate-180" : ""
+                    className={`w-4 h-4 transform transition-transform duration-300 ${mobileDropdownOpen ? "rotate-180" : ""
                       }`}
                     fill="none"
                     viewBox="0 0 24 24"
@@ -236,7 +241,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
                 </button>
 
                 {/* Dropdown Menu */}
-                {dropdownOpen && (
+                {mobileDropdownOpen && (
                   <div className="absolute left-0 mt-2 w-40 bg-slate-800 border border-slate-700 rounded-lg shadow-lg z-50">
                     <button
                       onClick={() => signOut({ callbackUrl: "/" })}
@@ -383,8 +388,9 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
     flex flex-col md:flex-row
     justify-center md:justify-between
     items-center
-    px-4 sm:px-10
+    px-4 sm:px-10 lg:px-6 
     py-4 sm:py-6
+    sm:pb-24
     mt-32 md:mt-20
     relative z-10
     gap-6 md:gap-4
@@ -393,7 +399,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
             >
 
               {/* Links */}
-              <div className="flex flex-row flex-wrap gap-6 sm:gap-10 justify-center md:justify-start items-center w-full md:w-auto">
+              <div className="flex flex-row flex-nowrap gap-6 sm:gap-10 lg:gap-4 justify-center lg:justify-start items-center w-full lg:w-auto">
                 {navItems.filter(item => item.type === 'link').map((item, index) => (
                   <a
                     key={index}
@@ -408,7 +414,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
               </div>
 
               {/* CTA / User Button */}
-              <div className=" hidden lg:flex items-center gap-2 relative" ref={userDropdownRef}>
+              <div className=" hidden lg:flex items-center gap-2 relative " ref={userDropdownRef}>
                 {session ? (
                   <div className="relative">
                     {/* User Button */}
@@ -460,6 +466,8 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
                         </a>
                       </div>
                     )}
+
+
                   </div>
                 ) : (
                   <button
@@ -484,7 +492,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
             </div>
 
             {/* Menu items */}
-            <div className="flex-1 flex flex-col items-center justify-start pt-16 relative z-10">
+            <div className="flex-1 flex flex-col items-center justify-start relative z-10">
               <ul ref={menuItemsRef} className="flex flex-col w-full items-center max-w-sm pl-2 sm:pl-5 md:pl-[60px]">
                 {menuItems.map((item, index) => (
                   <li key={index}>
@@ -492,7 +500,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
                       onMouseEnter={() => handleMouseEnter(item.img)}
                       onMouseLeave={handleMouseLeave}
                       href={item.href}
-                      className="relative text-white text-[2.5rem] sm:text-[1.8rem] md:text-[2.5rem] font-light tracking-[2px] sm:tracking-[2px] md:tracking-[4px] uppercase block py-[10px] sm:py-[15px] hover:text-amber-200 transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:bg-amber-200 after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
+                      className="relative e text-[2.5rem] sm:text-[1.8rem] md:text-[2.5rem] font-light tracking-[2px] sm:tracking-[2px] md:tracking-[4px] uppercase block py-[10px] sm:py-[15px] hover:text-amber-200 transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:bg-amber-200 after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
                       style={{ fontFamily: '"pricedown", sans-serif' }}
                     >
                       {item.name}
