@@ -108,91 +108,91 @@ export default function HackQuestPage() {
   }
   
   return (
-    // <div 
-    //   ref={containerRef}
-    //   className="hackquest-container  relative" 
-    //   style={{ overflowY: 'auto', minHeight: '100vh' }} 
-    //   data-page="hackquest"
-    // >
-    //   {/* Background Space Animation - Optimized */}
-    //   <div className="fixed inset-0 w-screen h-screen overflow-hidden pointer-events-none z-0">
-    //     <iframe
-    //       src="/space/index.html"
-    //       title="HackQuest Space Background"
-    //       className="w-full h-full border-none"
-    //       style={{
-    //         pointerEvents: 'none',
-    //         width: '200vw',
-    //         height: '120vh',
-    //         objectFit: 'cover',
-    //         transform: 'scale(1.8)',
-    //         transformOrigin: 'center center',
-    //         position: 'absolute',
-    //         top: '-10%',
-    //         left: '-50%',
-    //         filter: 'brightness(0.4) contrast(1.2)'
-    //       }}
-    //       loading="lazy"
-    //     />
-    //   </div>
+    <div 
+      ref={containerRef}
+      className="hackquest-container  relative" 
+      style={{ overflowY: 'auto', minHeight: '100vh' }} 
+      data-page="hackquest"
+    >
+      {/* Background Space Animation - Optimized */}
+      <div className="fixed inset-0 w-screen h-screen overflow-hidden pointer-events-none z-0 ">
+        <iframe
+          src="/space/index.html"
+          title="HackQuest Space Background"
+          className="w-full h-full border-none"
+          style={{
+            pointerEvents: 'none',
+            width: '200vw',
+            height: '120vh',
+            objectFit: 'cover',
+            transform: 'scale(1.8)',
+            transformOrigin: 'center center',
+            position: 'absolute',
+            top: '-10%',
+            left: '-50%',
+            filter: 'brightness(0.4) contrast(1.2)'
+          }}
+          loading="lazy"
+        />
+      </div>
 
-    //   {/* All content with relative z-index to appear above background */}
-    //   <div className="relative z-10">
-    //     {/* HackQuest Navbar */}
-    //     <div className="hackquest-navbar">
-    //       <HackQuestNavbar />
-    //     </div>
+      {/* All content with relative z-index to appear above background */}
+      <div className="relative z-10">
+        {/* HackQuest Navbar */}
+        <div className="hackquest-navbar">
+          <HackQuestNavbar />
+        </div>
         
-    //     {/* Hero Section - Loads immediately */}
-    //     <div className="hackquest-section">
-    //       <HackQuestHero />
-    //     </div>
+        {/* Hero Section - Loads immediately */}
+        <div className="hackquest-section">
+          <HackQuestHero />
+        </div>
 
-    //     {/* Other sections - Lazy loaded after initial phase */}
-    //     {showSections && (
-    //       <>
-    //         <div className="hackquest-section">
-    //           <Suspense fallback={<div className="h-20 bg-transparent" />}>
-    //             <HackQuestAbout />
-    //           </Suspense>
-    //         </div>
+        {/* Other sections - Lazy loaded after initial phase */}
+        {showSections && (
+          <>
+            <div className="hackquest-section">
+              <Suspense fallback={<div className="h-20 bg-transparent" />}>
+                <HackQuestAbout />
+              </Suspense>
+            </div>
 
-    //         <div className="hackquest-section">
-    //           <Suspense fallback={<div className="h-20 bg-transparent" />}>
-    //             <HackQuestPrizes />
-    //           </Suspense>
-    //         </div>
+            <div className="hackquest-section ">
+              <Suspense fallback={<div className="h-20 bg-transparent" />}>
+                <HackQuestPrizes />
+              </Suspense>
+            </div>
 
-    //         <div className="hackquest-section">
-    //           <Suspense fallback={<div className="h-20 bg-transparent" />}>
-    //             <TimelineSection />
-    //           </Suspense>
-    //         </div>
+            <div className="hackquest-section">
+              <Suspense fallback={<div className="h-20 bg-transparent" />}>
+                <TimelineSection />
+              </Suspense>
+            </div>
 
-    //         <div className="hackquest-section">
-    //           <Suspense fallback={<div className="h-20 bg-transparent" />}>
-    //             <HackQuestPS />
-    //           </Suspense>
-    //         </div>
+            <div className="hackquest-section">
+              <Suspense fallback={<div className="h-20 bg-transparent" />}>
+                <HackQuestPS />
+              </Suspense>
+            </div>
 
-    //         <div className="hackquest-section">
-    //           <Suspense fallback={<div className="h-20 bg-transparent" />}>
-    //             <HackQuestTracks />
-    //           </Suspense>
-    //         </div>
+            <div className="hackquest-section">
+              <Suspense fallback={<div className="h-20 bg-transparent" />}>
+                <HackQuestTracks />
+              </Suspense>
+            </div>
 
-    //         <div className="hackquest-section">
-    //           <Suspense fallback={<div className="h-20 bg-transparent" />}>
-    //             <HackQuestFAQ />
-    //           </Suspense>
-    //         </div>
-    //       </>
-    //     )}
-    //   </div>
-    // </div>
+            <div className="hackquest-section">
+              <Suspense fallback={<div className="h-20 bg-transparent" />}>
+                <HackQuestFAQ />
+              </Suspense>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
 
-    <RouteLayout>
-      <ComingSoonPageWithImage />
-    </RouteLayout>
+    // <RouteLayout>
+    //   <ComingSoonPageWithImage />
+    // </RouteLayout>
   );
 }

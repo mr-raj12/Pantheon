@@ -68,7 +68,7 @@ body {
 
 /* Force dark theme for HackQuest pages */
 [data-page="hackquest"] {
-  background: transparent !important;
+  background: black !important;
   color: #ffffff !important;
 }
 
