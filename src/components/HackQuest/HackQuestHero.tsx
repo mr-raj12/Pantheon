@@ -33,7 +33,7 @@ const HackQuestHero = () => {
                 fontFamily: '"Fira Code", "JetBrains Mono", "Source Code Pro", monospace'
               }}
             >
-              PANTHEON 2025 • SEP 5-7
+              PANTHEON 2025 • SEP 6-7
             </div>
           </div>
 

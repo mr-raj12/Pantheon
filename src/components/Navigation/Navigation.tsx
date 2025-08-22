@@ -390,7 +390,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
     items-center
     px-4 sm:px-10 lg:px-6 
     py-4 sm:py-6
-    sm:pb-24
+    pb-24 sm:pb-24
     mt-32 md:mt-20
     relative z-10
     gap-6 md:gap-4
