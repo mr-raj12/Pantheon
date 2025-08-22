@@ -124,7 +124,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
           <div className="px-4">
             <h3
               ref={heroTextRef}
-              className="text-[#ffb0c4] text-center capitalize text-6xl sm:text-7xl md:text-8xl lg:text-10xl leading-tight w-full"
+              className="text-[#ffb0c4] text-center capitalize text-6xl sm:text-7xl md:text-8xl lg:text-6xl leading-tight w-full"
               style={{
                 backgroundImage:
                   "radial-gradient(circle at 50% 200vh, rgba(255,214,135,0) 0, rgba(157,47,106,0.5) 90vh, rgba(157,47,106,0.8) 120vh, rgba(32,31,66,0) 150vh)",
@@ -133,7 +133,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontFamily: "pricedown",
+                fontFamily: "Blinker",
               }}
             >
               TRADITION TO

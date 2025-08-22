@@ -12,6 +12,24 @@
   font-family: "pricedown";
   src: url("/pricedown.otf");
 }
+@font-face {
+  font-family: "Blinker";
+  src: url("/fonts/Blinker-SemiBold.ttf") format("truetype");
+  font-weight: bolder;
+  font-style: normal;
+}
+@font-face {
+  font-family: "BlinkerB";
+  src: url("/fonts/Blinker-ExtraBold.ttf") format("truetype");
+  font-weight: bolder;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Agu";
+  src: url("/fonts/AguDisplay-Regular-VariableFont_MORF.ttf") format("truetype");
+  font-weight: bolder;
+  font-style: normal;
+}
 html {
   scroll-behavior: smooth;
 }
