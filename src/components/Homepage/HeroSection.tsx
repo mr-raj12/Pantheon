@@ -46,9 +46,9 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
             className="w-full h-full absolute inset-0 flex flex-col md:flex-row"
           >
             {[
-              "/_MG_0017.jpg",
+              "/gallery/creativity3.jpg",
               "/Copy of DSC_1826.jpg",
-              "/_DSC0044.jpg",
+              "/gallery/Glimp2-2.jpg",
               "/_MG_2177.jpg",
             ].map((src, i) => (
               <div
