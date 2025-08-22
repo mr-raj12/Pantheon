@@ -139,7 +139,7 @@ const AboutSection = forwardRef<HTMLDivElement, AboutSectionProps>(
                 "
               >
                 <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-black">
-                  {isVisible ? <Counter target={stat.value} /> : '0'}+
+                  {isVisible ? <Counter target={stat.value} /> : stat.value }+
                 </h3>
                 <p className="text-xs sm:text-sm md:text-base lg:text-lg font-medium mt-2 text-black">
                   {stat.label}
