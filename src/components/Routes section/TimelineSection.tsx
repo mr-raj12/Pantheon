@@ -190,7 +190,7 @@ const TimelineSection = forwardRef<HTMLElement, TimelineSectionProps>(
                     <div ref={containerRef} className="max-w-6xl mx-auto">
                         <div className="relative">
                             {/* Central Timeline Line */}
-                            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-[#ff6b9d] via-[#4ecdc4] to-[#45b7d1] rounded-full"></div>
+                            <div className="hidden lg:flex absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-[#ff6b9d] via-[#4ecdc4] to-[#45b7d1] rounded-full"></div>
 
                             {/* Timeline Events */}
                             <div className="space-y-12">
@@ -250,7 +250,7 @@ const TimelineSection = forwardRef<HTMLElement, TimelineSectionProps>(
 
                                                 {/* Arrow pointing to timeline */}
                                                 <div
-                                                    className="absolute top-1/2 transform -translate-y-1/2 w-0 h-0"
+                                                    className=" absolute top-1/2 transform -translate-y-1/2 w-0 h-0"
                                                     style={{
                                                         left: index % 2 === 0 ? '100%' : 'auto',
                                                         right: index % 2 === 0 ? 'auto' : '100%',
@@ -265,7 +265,7 @@ const TimelineSection = forwardRef<HTMLElement, TimelineSectionProps>(
 
                                         {/* Timeline Node */}
                                         <div
-                                            className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 rounded-full border-4 border-white z-10"
+                                            className="hidden lg:flex absolute left-1/2 transform -translate-x-1/2 w-6 h-6 rounded-full border-4 border-white z-10"
                                             style={{ backgroundColor: getEventColor(event.type) }}
                                         ></div>
                                     </div>
