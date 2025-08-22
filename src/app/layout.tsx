@@ -82,6 +82,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+         <div id="__next"></div>
+  <div id="modal-root"></div> 
+  {/* <!-- 🔑 Portal root --> */}
         <Providers>
           <ErrorBoundary>{children}</ErrorBoundary>
         </Providers>

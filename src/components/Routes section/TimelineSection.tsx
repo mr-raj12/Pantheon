@@ -17,95 +17,121 @@ const TimelineSection = forwardRef<HTMLElement, TimelineSectionProps>(
     ({ id = 'timeline' }, ref) => {
         const containerRef = useRef<HTMLDivElement>(null);
         const timelineEvents = [
-            {
-                time: "09:00 AM",
-                title: "REGISTRATION & CHECK-IN",
-                description: "Welcome to Pantheon. Get your credentials and Kits.",
-                date: "Day 1 - September 6",
-                type: "registration",
-                icon: "🎯"
-            },
-            {
-                time: "10:30 AM",
-                title: "OPENING CEREMONY",
-                description: "Grand kickoff with keynote speakers and mission briefing.",
-                date: "Day 1 - September 6",
-                type: "ceremony",
-                icon: "🚀"
-            },
-            {
-                time: "12:00 PM",
-                title: "TEAM FORMATION",
-                description: "Assemble your crew and choose your mission track.",
-                date: "Day 1 - September 6",
-                type: "networking",
-                icon: "👥"
-            },
-            {
-                time: "01:00 PM",
-                title: "HACKING BEGINS",
-                description: "Start your engines! 24 hours of non-stop coding begins.",
-                date: "Day 1 - September 6",
-                type: "coding",
-                icon: "💻"
-            },
-            {
-                time: "06:00 PM",
-                title: "DINNER BREAK",
-                description: "Fuel up for the long night ahead",
-                date: "Day 1 - September 6",
-                type: "break",
-                icon: "🍕"
-            },
-            {
-                time: "12:00 AM",
-                title: "MIDNIGHT ENERGY",
-                description: "Late night snacks and energy drinks for night owls.",
-                date: "Day 2 - September 6",
-                type: "break",
-                icon: "☕"
-            },
-            {
-                time: "01:00 AM",
-                title: "FINAL SPRINT",
-                description: "Last chance to polish your submission.",
-                date: "Day 2 - September 7",
-                type: "coding",
-                icon: "⚡"
-            },
-            {
-                time: "08:00 AM",
-                title: "BREAKFAST",
-                description: "Morning fuel for fresh minds.",
-                date: "Day 2 - September 7",
-                type: "break",
-                icon: "🥐"
-            },
-            {
-                time: "1:00 PM",
-                title: "SUBMISSION DEADLINE",
-                description: "Time's up! Submit your projects.",
-                date: "Day 2 - September 7",
-                type: "deadline",
-                icon: "📤"
-            },
-            {
-                time: "02:00 PM",
-                title: "PROJECT SHOWCASE",
-                description: "Teams present their solutions to judges.",
-                date: "Day 2 - September 7",
-                type: "presentation",
-                icon: "🎤"
-            },
-            {
-                time: "08:00 PM",
-                title: "AWARDS & CLOSING",
-                description: "Winners announced and celebration begins!",
-                date: "Day 2 - September 7",
-                type: "ceremony",
-                icon: "🏆"
-            }
-        ];
+  {
+    time: "9:30 AM",
+    title: "REGISTRATION & CHECK-IN",
+    description: "Welcome to Pantheon. Get your credentials and Kits.",
+    date: "Day 1 - September 6",
+    type: "registration",
+    icon: "🎯"
+  },
+  {
+    time: "10:00 AM",
+    title: "OPENING CEREMONY & ORIENTATION",
+    description: "Grand kickoff with keynote speakers and mission briefing.",
+    date: "Day 1 - September 6",
+    type: "ceremony",
+    icon: "🚀"
+  },
+  {
+    time: "11:00 AM",
+    title: "HACKING BEGINS",
+    description: "Start your engines! 24 hours of non-stop coding begins.",
+    date: "Day 1 - September 6",
+    type: "coding",
+    icon: "💻"
+  },
+  {
+    time: "02:00 PM",
+    title: "LUNCH BREAK",
+    description: "Refuel and recharge for the afternoon.",
+    date: "Day 1 - September 6",
+    type: "break",
+    icon: "🍔"
+  },
+  {
+    time: "03:00 PM",
+    title: "AFTERNOON SESSION",
+    description: "Continue hacking with your team.",
+    date: "Day 1 - September 6",
+    type: "coding",
+    icon: "💻"
+  },
+  {
+    time: "10:00 PM",
+    title: "DINNER BREAK",
+    description: "Fuel up for the long night ahead.",
+    date: "Day 1 - September 6",
+    type: "break",
+    icon: "🍕"
+  },
+  {
+    time: "11:00 PM",
+    title: "FINAL SPRINT",
+    description: "Teams focus on refining their projects before submission.",
+    date: "Day 1 - September 6",
+    type: "coding",
+    icon: "⚡"
+  },
+  {
+    time: "03:00 AM",
+    title: "MENTOR CHECK-INS",
+    description: "Mentors interact with teams, provide last-minute guidance, and review progress.",
+    date: "Day 2 - September 7",
+    type: "mentoring",
+    icon: "🧑‍🏫"
+  },
+//   {
+//     time: "05:00 AM",
+//     title: "EVALUATION PREP",
+//     description: "Pre-screening of submissions and ensuring project repositories are ready.",
+//     date: "Day 2 - September 7",
+//     type: "evaluation",
+//     icon: "📝"
+//   },
+  {
+    time: "07:00 AM",
+    title: "BREAKFAST & FINAL TOUCHES",
+    description: "Morning fuel and last chance to polish submissions.",
+    date: "Day 2 - September 7",
+    type: "break",
+    icon: "🥐"
+  },
+  {
+    time: "12:00 PM",
+    title: "SUBMISSION DEADLINE & HACKATHON ENDS",
+    description: "Time's up! Submit your projects before noon.",
+    date: "Day 2 - September 7",
+    type: "deadline",
+    icon: "📤"
+  },
+  {
+    time: "01:00 PM - 05:00 PM",
+    title: "PROJECT SHOWCASE",
+    description: "Teams present their solutions to judges.",
+    date: "Day 2 - September 7",
+    type: "presentation",
+    icon: "🎤"
+  },
+  {
+    time: "05:00 PM - 07:00 PM",
+    title: "JUDGING & DELIBERATION",
+    description: "Judges evaluate projects and finalize winners.",
+    date: "Day 2 - September 7",
+    type: "evaluation",
+    icon: "⚖️"
+  },
+  {
+    time: "08:00 PM",
+    title: "AWARDS & CLOSING CEREMONY",
+    description: "Winners announced and celebration begins!",
+    date: "Day 2 - September 7",
+    type: "ceremony",
+    icon: "🏆"
+  }
+];
+
+
 
         useGSAP(() => {
             const timelineCards = containerRef.current?.querySelectorAll('.timeline-event-card');
