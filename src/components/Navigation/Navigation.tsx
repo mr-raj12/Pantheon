@@ -500,7 +500,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
                       onMouseEnter={() => handleMouseEnter(item.img)}
                       onMouseLeave={handleMouseLeave}
                       href={item.href}
-                      className="relative e text-[2.5rem] sm:text-[1.8rem] md:text-[2.5rem] font-light tracking-[2px] sm:tracking-[2px] md:tracking-[4px] uppercase block py-[10px] sm:py-[15px] hover:text-amber-200 transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:bg-amber-200 after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
+                      className="relative text-white text-[2.5rem] sm:text-[1.8rem] md:text-[2.5rem] font-light tracking-[2px] sm:tracking-[2px] md:tracking-[4px] uppercase block py-[10px] sm:py-[15px] hover:text-amber-200 transition-colors duration-300 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:bg-amber-200 after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300"
                       style={{ fontFamily: '"pricedown", sans-serif' }}
                     >
                       {item.name}
