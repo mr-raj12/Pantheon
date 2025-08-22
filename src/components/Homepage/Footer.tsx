@@ -80,10 +80,10 @@ const Footer = () => {
               EXPLORE
             </h4>
             <div className="flex flex-col gap-2 text-lg">
+              <a href="/hackquest" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300">HackQuest</a>
               <a href="/events" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300">Events</a>
               <a href="/gallery" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300">Gallery</a>
               <a href="/sponsors" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300">Sponsors</a>
-              <a href="/experience" className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300">Experience</a>
               
             </div>
           </div>
@@ -104,13 +104,13 @@ const Footer = () => {
                 className="text-gray-300 font-medium"
                 style={{ color: '#ffb0c4' }}
               >
-                Mrityunjay Raj
+                Akshat Suman
               </p>
               <a 
-                href="tel:+919876543210" 
+                href="tel:+917970797810" 
                 className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300"
               >
-                +91 9471828932
+                +91 7970797810
               </a>
               
             </div>
