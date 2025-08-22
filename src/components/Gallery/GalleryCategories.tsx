@@ -15,27 +15,27 @@ export default function SplitSlideshow() {
 
   const leftSlides = [
     { src: "/Glimp1.jpg", text: "Innovation" },
-    { src: "/Glimp2.jpg", text: "Challenge" },
+    { src: "/gallery/challenge1.jpg", text: "Challenge" },
     { src: "/Glimp3.jpg", text: "Inspire" },
     { src: "/Glimp4.jpg", text: "Design" },
-    { src: "/gallery/Glimp4-1.jpg", text: "Creativity" },
+    { src: "/gallery/creativity1.jpg", text: "Creativity" },
     { src: "/gallery/Glimp4-2.jpg", text: "Vision" },
     { src: "/gallery/Glimp4-3.jpg", text: "Techie" },
-    { src: "/gallery/Glimp3-1.jpg", text: "Culture" },
-    { src: "/gallery/Glimp3-2.jpg", text: "Engineering" },
-    { src: "/gallery/Glimp3-3.jpg", text: "Future" },
+    { src: "/gallery/culutre1.jpg", text: "Culture" },
+    { src: "/gallery/engineering1.jpg", text: "Engineering" },
+    { src: "/gallery/Glimp2-1.jpg", text: "Future" },
   ];
 
   const rightSlides = [
-    { src: "/gallery/Glimp1-1.jpg", text: "Sky" },
+    { src: "/gallery/Glimp3.jpg", text: "Sky" },
     { src: "/gallery/Glimp1-2.jpg", text: "Ocean" },
-    { src: "/gallery/Glimp1-3.jpg", text: "Forest" },
-    { src: "/gallery/Glimp1-4.jpg", text: "Valley" },
-    { src: "/gallery/Glimp2-1.jpg", text: "Valley" },
+    { src: "/gallery/culture2.jpg", text: "Culture" },
+    { src: "/gallery/techie2.jpg", text: "Techie" },
+    { src: "/gallery/vision2.jpg", text: "Vision" },
+    { src: "/gallery/creativity3.jpg", text: "Creativity" },
     { src: "/gallery/Glimp2-2.jpg", text: "Valley" },
     { src: "/gallery/Glimp2-3.jpg", text: "Valley" },
-    { src: "/gallery/Glimp2-4.jpg", text: "Valley" },
-    { src: "/_MG_2177.jpg", text: "Valley" },
+    { src: "/gallery/challenge2.jpg", text: "Challenge" },
     { src: "/_DSC0044.jpg", text: "Valley" },
   ];
 
