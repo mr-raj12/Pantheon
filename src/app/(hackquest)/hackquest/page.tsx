@@ -108,7 +108,7 @@ export default function HackQuestPage() {
   return (
     <div 
       ref={containerRef}
-      className="hackquest-container relative" 
+      className="hackquest-container  relative" 
       style={{ overflowY: 'auto', minHeight: '100vh' }} 
       data-page="hackquest"
     >
