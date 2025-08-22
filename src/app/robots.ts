@@ -5,19 +5,19 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
-        disallow: [
-          '/api/',
-          '/auth/',
-          '/admin/',
-          '/private/',
-        ],
-      },
-      {
-        userAgent: '*',
         allow: [
-          '/_next/static/',
-          '/_next/image/',
+          '/',                
+          '/_next/static/',   
+          '/_next/image/',   
+          '/hackquest',       
+          '/gallery',         
+          '/events',          
+        ],
+        disallow: [
+          '/api/',            
+          '/auth/',           
+          '/admin/',          
+          '/private/',        
         ],
       },
     ],
