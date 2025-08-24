@@ -39,6 +39,13 @@ const HackQuestHero = () => {
             >
               Innovation meets infinity
             </p>
+            
+            <p 
+              className="hackquest-text-lg md:hackquest-text-xl text-white/50 leading-loose max-w-2xl mx-auto font-light"
+            >
+              6-7th September 2025 | BIT Mesra, Ranchi
+            </p>
+            
           </div>
 
           {/* Single CTA */}
