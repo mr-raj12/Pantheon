@@ -58,8 +58,8 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
   const menuItems = [
     { name: 'HACKQUEST', href: '/hackquest', img: "/nav-hover-images/hack.png" },
     { name: 'EVENTS', href: '/events', img: "/nav-hover-images/event.png" },
-    { name: 'GALLERY', href: '/gallery', img: "/gallery/closing.jpg" },
-    { name: 'SPONSORS', href: '/sponsors', img: "/sponsorImg.png" },
+    { name: 'GALLERY', href: '/gallery', img: "/nav-hover-images/galleryImg.jpg" },
+    { name: 'SPONSORS', href: '/sponsors', img: "/sponsors/sponsorImg.png" },
     { name: 'LEADERBOARD', href: '/leaderboard', img: "/nav-hover-images/Leaderboard.png" },
   ];
 

@@ -14,11 +14,11 @@ export default function SplitSlideshow() {
   const [isMobile, setIsMobile] = useState(false);
 
   const leftSlides = [
-    { src: "/Glimp1.jpg", text: "Innovation" },
+    { src: "/gallery/Glimp1.jpg", text: "Innovation" },
     { src: "/gallery/challenge1.jpg", text: "Challenge" },
-    { src: "/Glimp3.jpg", text: "Inspire" },
-    { src: "/Glimp4.jpg", text: "Design" },
-    { src: "/gallery/creativity1.jpg", text: "Creativity" },
+    { src: "/gallery/Glimp3.jpg", text: "Inspire" },
+    { src: "/gallery/Glimp4.jpg", text: "Design" },
+    { src: "/gallery/creativity2.jpg", text: "Creativity" },
     { src: "/gallery/Glimp4-2.jpg", text: "Vision" },
     { src: "/gallery/Glimp4-3.jpg", text: "Techie" },
     { src: "/gallery/culutre1.jpg", text: "Culture" },
@@ -35,8 +35,7 @@ export default function SplitSlideshow() {
     { src: "/gallery/creativity3.jpg", text: "Creativity" },
     { src: "/gallery/Glimp2-2.jpg", text: "Valley" },
     { src: "/gallery/Glimp2-3.jpg", text: "Valley" },
-    { src: "/gallery/Glimp2-4.jpg", text: "Valley" },
-    { src: "/hero-sec-img/_MG_2177.jpg", text: "Valley" },
+    { src: "/gallery/challenge2.jpg", text: "Challenge" },
     { src: "/gallery/_DSC0044.jpg", text: "Valley" },
   ];
 

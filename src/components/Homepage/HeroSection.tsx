@@ -79,7 +79,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
           object-cover
           transition-all duration-700
           group-hover:scale-105
-          brightness-50
+          brightness-30
           group-hover:brightness-100
         "
                   draggable={false}
