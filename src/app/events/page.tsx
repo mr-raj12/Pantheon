@@ -1,6 +1,7 @@
 import RouteLayout from "@/components/Layout/RouteLayout";
 import type { Metadata } from "next";
 import Main from "@/components/Events/Main";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Events - Pantheon 2025 | BIT Mesra",
@@ -41,7 +42,10 @@ export const metadata: Metadata = {
   },
 };
 
+
 export default function EventsPage() {
+  redirect("/hackquest");
+
   return (
     <RouteLayout>
       <Main />

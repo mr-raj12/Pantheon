@@ -386,12 +386,11 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
           <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
           
           {/* Glimpses of Past section - Title and Circular Slider */}
-          <div
+          {/* <div
             ref={circularSliderRef}
             className="absolute top-0 w-full min-h-screen"
             style={{ visibility: 'hidden', opacity: 0 }}
           >
-            {/* Section Title */}
             <div className="relative py-12 sm:py-16 lg:py-20 px-4 md:px-6 lg:px-8 max-w-7xl mx-auto">
               <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-center mb-12 sm:mb-16 lg:mb-20">
                 <span
@@ -403,11 +402,10 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
               </h2>
             </div>
             
-            {/* Circular Slider */}
             <div className="relative -mt-16">
               <CircularSlider />
             </div>
-          </div>
+          </div> */}
 
           {/* Sponsors section with ref and initially hidden */}
           <div
