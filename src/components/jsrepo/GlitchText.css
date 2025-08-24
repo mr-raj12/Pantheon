@@ -7,6 +7,9 @@
   margin: 0 auto;
   user-select: none;
   cursor: pointer;
+  text-align: center;
+  display: block;
+  width: 100%;
 }
 
 .glitch::after,
@@ -18,15 +21,21 @@
   background-color: #060010;
   overflow: hidden;
   clip-path: inset(0 0 0 0);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  text-align: center;
 }
 
 .glitch:not(.enable-on-hover)::after {
-  left: 10px;
+  left: calc(50% + 10px);
+  transform: translateX(-50%);
   text-shadow: var(--after-shadow, -10px 0 red);
   animation: animate-glitch var(--after-duration, 3s) infinite linear alternate-reverse;
 }
 .glitch:not(.enable-on-hover)::before {
-  left: -10px;
+  left: calc(50% - 10px);
+  transform: translateX(-50%);
   text-shadow: var(--before-shadow, 10px 0 cyan);
   animation: animate-glitch var(--before-duration, 2s) infinite linear alternate-reverse;
 }
@@ -75,4 +84,36 @@
   90%  { clip-path: inset(15% 0 55% 0); }
   95%  { clip-path: inset(25% 0 35% 0); }
   100% { clip-path: inset(30% 0 40% 0); }
+}
+
+/* Mobile-specific glitch text improvements */
+@media (max-width: 768px) {
+  .glitch {
+    font-size: clamp(2rem, 12vw, 4rem) !important;
+    text-align: center;
+    display: block;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+  }
+  
+  .glitch::after,
+  .glitch::before {
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+  
+  .glitch:not(.enable-on-hover)::after {
+    left: calc(50% + 5px) !important;
+    transform: translateX(-50%) !important;
+    text-shadow: var(--after-shadow, -5px 0 red) !important;
+  }
+  
+  .glitch:not(.enable-on-hover)::before {
+    left: calc(50% - 5px) !important;
+    transform: translateX(-50%) !important;
+    text-shadow: var(--before-shadow, 5px 0 cyan) !important;
+  }
 }

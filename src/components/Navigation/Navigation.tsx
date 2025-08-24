@@ -47,7 +47,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
   const mobileLogoRef = useRef<HTMLDivElement>(null);
 
   const tl = useRef<gsap.core.Timeline | null>(null);
-  const defaultImage = "/pantheon_logo_purple.png";
+  const defaultImage = "/pantheon/pantheon_Emblem_White.png";
   const [imageSrc, setImageSrc] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileDropdownOpen, setMobileDropdownOpen] = useState(false);
@@ -56,11 +56,11 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
 
 
   const menuItems = [
-    { name: 'HACKQUEST', href: '/hackquest', img: "/hack.png" },
-    { name: 'GALLERY', href: '/gallery', img: "/galleryImg.jpg" },
-    { name: 'EVENTS', href: '/events', img: "/event.png" },
+    { name: 'HACKQUEST', href: '/hackquest', img: "/nav-hover-images/hack.png" },
+    { name: 'EVENTS', href: '/events', img: "/nav-hover-images/event.png" },
+    { name: 'GALLERY', href: '/gallery', img: "/gallery/closing.jpg" },
     { name: 'SPONSORS', href: '/sponsors', img: "/sponsorImg.png" },
-    { name: 'LEADERBOARD', href: '/leaderboard', img: "/Leaderboard.png" },
+    { name: 'LEADERBOARD', href: '/leaderboard', img: "/nav-hover-images/Leaderboard.png" },
   ];
 
   const navItems = [
@@ -204,7 +204,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
           // Show Logo when nav is closed
           <Link href="/">
             <Image
-              src="/pantheon_logo_purple.png"
+              src="/pantheon/pantheon_Emblem_White.png"
               alt="Pantheon logo"
               width={40}
               height={40}

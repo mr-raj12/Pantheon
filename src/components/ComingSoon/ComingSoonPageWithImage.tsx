@@ -193,10 +193,10 @@ export default function ComingSoonPage(): JSX.Element {
                     // "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=400&h=600&fit=crop",
                     // "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=600&fit=crop",
                     // "https://images.unsplash.com/photo-1571266028243-d220c9c82a48?w=400&h=600&fit=crop",
-                    "/_DSC0044.jpg",
-                    "/_MG_0017.jpg",
-                    "/_MG_2177.jpg",
-                    "/Copy of DSC_1826.jpg"
+                    "/gallery/_DSC0044.jpg",
+                    "/hero-sec-img/_MG_0017.jpg",
+                    "/hero-sec-img/_MG_2177.jpg",
+                    "/hero-sec-img/Copy of DSC_1826.jpg"
                 ].map((src, i) => (
                     <div key={i} className="relative flex-1 overflow-hidden group">
                         <img
@@ -298,7 +298,7 @@ export default function ComingSoonPage(): JSX.Element {
                                         textShadow: '0 0 20px rgba(255, 255, 255, 0.8)'
                                     }}
                                 >
-                                    <Image src="/pantheon_logo_purple.png" alt="P" width={96} height={96} />
+                                    <Image src="/pantheon/pantheon_Emblem_White.png" alt="P" width={96} height={96} />
                                 </span>
                                 {/* Animated shimmer effect */}
                                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
