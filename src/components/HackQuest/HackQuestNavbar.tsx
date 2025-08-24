@@ -29,7 +29,7 @@ const HackQuestNavbar = () => {
     { label: 'ABOUT', href: '#about' },
     { label: 'PRIZES', href: '#prizes' },
     { label: 'TIMELINE', href: '#timeline' },
-    { label: 'TRACKS', href: '#tracks' },
+    { label: 'TRACKS', href: '#hackquestPS' },
     { label: 'FAQ', href: '#faq' },
   ];
 
