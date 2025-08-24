@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 
 const HackQuestNavbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -75,25 +74,19 @@ const HackQuestNavbar = () => {
             <div 
               className="w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110"
               style={{
-                // background: 'linear-gradient(135deg, #00f8f1 0%, #ffbd1e 50%, #fe848f 100%)',
-                // boxShadow: '0 0 20px rgba(0, 248, 241, 0.3)'
+                background: 'linear-gradient(135deg, #00f8f1 0%, #ffbd1e 50%, #fe848f 100%)',
+                boxShadow: '0 0 20px rgba(0, 248, 241, 0.3)'
               }}
             >
-              <Image
-              src="/pantheon_logo_purple.png"
-              alt="Pantheon logo"
-              width={40}
-              height={40}
-            />
-              {/* <svg 
-                className="w-4 h-4 sm:w-6 sm:h-6 text-black font-bold" 
+              <svg 
+                className="w-6 h-6 text-black font-bold" 
                 fill="currentColor" 
                 viewBox="0 0 24 24"
               >
                 <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
                 <path d="M2 17L12 22L22 17"/>
                 <path d="M2 12L12 17L22 12"/>
-              </svg> */}
+              </svg>
             </div>
             <div>
               <div 
@@ -139,13 +132,12 @@ const HackQuestNavbar = () => {
                 boxShadow: '0 0 15px rgba(255, 249, 203, 0.3)'
               }}
             >
-              REGISTERATION STARTING SOON
+              REGISTRATION STARTING SOON
             </button>
           </div>
 
           {/* Mobile menu button */}
-          {/* abhi k liye comoment kiye h  */}
-          {/* <div className="lg:hidden">
+          <div className="md:hidden">
             <button
               onClick={toggleNavigation}
               className="text-gray-300 hover:text-white transition-colors duration-300 p-2 flex flex-col gap-1"
@@ -155,7 +147,7 @@ const HackQuestNavbar = () => {
               <span className="w-5 h-0.5 bg-current transition-all duration-300"></span>
               <span className="w-5 h-0.5 bg-current transition-all duration-300"></span>
             </button>
-          </div> */}
+          </div>
         </div>
       </div>
 

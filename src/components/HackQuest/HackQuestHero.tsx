@@ -49,7 +49,7 @@ const HackQuestHero = () => {
                 letterSpacing: '0.2em'
               }}
             >
-              REGISTERATION STARTING SOON
+              REGISTRATION STARTING SOON
             </button>
           </div>
 

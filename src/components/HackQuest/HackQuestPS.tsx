@@ -146,12 +146,20 @@ const HackQuestPS = () => {
 
   return (
     <>
-      <div className="mt-12 px-4 md:px-8 lg:px-16 max-w-7xl mx-auto">
-        <div className="text-center mb-16 relative">
+      <style dangerouslySetInnerHTML={{
+        __html: `
+          .modal-scrollbar::-webkit-scrollbar {
+            width: 6px;
+          }
+        `
+      }} />
+      
+      <div className="mt-8 sm:mt-10 md:mt-12 px-4 sm:px-6 md:px-8 lg:px-16 max-w-7xl mx-auto">
+        <div className="text-center mb-12 sm:mb-16 relative">
           <h2
-            className="text-4xl md:text-6xl font-bold mb-6"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6"
             style={{
-              fontFamily: '"Martian Mono", monospace',
+              fontFamily: 'var(--hackquest-font-primary)',
               background: 'linear-gradient(135deg, #fff9cb 0%, #00f8f1 100%)',
               backgroundClip: 'text',
               WebkitBackgroundClip: 'text',
@@ -161,27 +169,28 @@ const HackQuestPS = () => {
             MISSION TRACKS
           </h2>
           <p
-            className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed"
-            style={{ fontFamily: '"Martian Mono", monospace' }}
+            className="text-base sm:text-lg md:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed"
+            style={{ fontFamily: 'var(--hackquest-font-primary)' }}
           >
             Choose your mission path and embark on a journey to solve real-world challenges
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="tracks-grid flex flex-wrap justify-center gap-6 sm:gap-8 max-w-6xl mx-auto">
           {tracks.map((track, index) => (
             <div
               key={index}
-              className="group p-8 rounded-lg border transition-all duration-300 hover:scale-105 hover:shadow-2xl cursor-pointer"
+              className="track-card group p-4 sm:p-6 md:p-8 rounded-lg border flex flex-col justify-evenly transition-all duration-300 hover:scale-105 hover:shadow-2xl 
+                 w-full sm:w-[calc(50%-1rem)] lg:w-[calc(30%-1rem)]"
               style={{
                 background: 'rgba(0, 0, 0, 0.1)',
                 border: `1px solid ${track.borderColor}`,
                 backdropFilter: 'blur(5px)'
               }}
             >
-              <div className="text-center mb-6">
+              <div className="text-center mb-4 sm:mb-6">
                 <div
-                  className="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center text-4xl transition-all duration-300 group-hover:scale-110"
+                  className="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-3 sm:mb-4 rounded-full flex items-center justify-center text-3xl sm:text-4xl transition-all duration-300 group-hover:scale-110"
                   style={{
                     background: track.gradient,
                     boxShadow: `0 0 30px ${track.borderColor}`
@@ -190,10 +199,10 @@ const HackQuestPS = () => {
                   {track.icon}
                 </div>
                 <h3
-                  className="text-xl font-bold mb-4"
+                  className="text-lg sm:text-xl font-bold mb-3 sm:mb-4"
                   style={{
                     color: '#fff9cb',
-                    fontFamily: '"Martian Mono", monospace'
+                    fontFamily: 'var(--hackquest-font-primary)'
                   }}
                 >
                   {track.title}
@@ -201,19 +210,19 @@ const HackQuestPS = () => {
               </div>
 
               <p
-                className="text-gray-300 text-center text-sm leading-relaxed"
-                style={{ fontFamily: '"Martian Mono", monospace' }}
+                className="text-gray-300 text-center text-sm sm:text-base leading-relaxed"
+                style={{ fontFamily: 'var(--hackquest-font-primary)' }}
               >
                 {track.description}
               </p>
 
-              <div className="mt-6 text-center">
+              <div className="mt-4 sm:mt-6 text-center">
                 <button
                   onClick={() => handleExploreTrack(track)}
-                  className="px-6 py-2 text-sm font-bold text-black rounded-lg transition-all duration-300 hover:scale-105"
+                  className="px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm font-bold text-black rounded-lg transition-all duration-300 hover:scale-105 cursor-pointer "
                   style={{
                     background: track.gradient,
-                    fontFamily: '"Martian Mono", monospace'
+                    fontFamily: 'var(--hackquest-font-primary)'
                   }}
                 >
                   EXPLORE TRACK
@@ -226,84 +235,160 @@ const HackQuestPS = () => {
       </div>
 
       {/* Modal */}
-      {isModalOpen && selectedTrack && (
-        <div 
-          className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
-          style={{ zIndex: 1000 }}
-          onClick={closeModal}
-        >
-          <div 
-            className="bg-black/20 border rounded-lg p-8 max-w-md w-full mx-4 relative"
-            style={{
-              border: `1px solid ${selectedTrack.borderColor}`,
-              backdropFilter: 'blur(10px)'
-            }}
-            onClick={(e) => e.stopPropagation()}
+      {isModalOpen && selectedTrack &&
+        createPortal(
+          <div
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+            style={{ zIndex: 9999 }}
+            onClick={closeModal}
           >
-            {/* Close Button */}
-            <button
-              onClick={closeModal}
-              className="absolute top-4 right-4 text-white/60 hover:text-white text-2xl font-light"
-              style={{ fontFamily: '"Martian Mono", monospace' }}
+            <div
+              className="bg-black/20 border rounded-xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative modal-scrollbar"
+              style={{
+                border: `1px solid ${selectedTrack.borderColor}`,
+                backdropFilter: 'blur(10px)',
+                zIndex: 10000
+              }}
+              onClick={(e) => e.stopPropagation()}
             >
-              ×
-            </button>
-
-            {/* Modal Content */}
-            <div className="text-center">
-              <div
-                className="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center text-3xl"
-                style={{
-                  background: selectedTrack.gradient,
-                  boxShadow: `0 0 30px ${selectedTrack.borderColor}`
-                }}
-              >
-                {selectedTrack.icon}
-              </div>
-              
-              <h3
-                className="text-2xl font-bold mb-6"
-                style={{
-                  color: '#fff9cb',
-                  fontFamily: '"Martian Mono", monospace'
-                }}
-              >
-                {selectedTrack.title}
-              </h3>
-
-              <div 
-                className="text-6xl font-bold mb-4"
-                style={{
-                  fontFamily: '"Martian Mono", monospace',
-                  background: selectedTrack.gradient,
-                  backgroundClip: 'text',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent'
-                }}
-              >
-                COMING SOON
-              </div>
-
-              <p
-                className="text-gray-300 text-sm leading-relaxed mb-6"
-                style={{ fontFamily: '"Martian Mono", monospace' }}
-              >
-                Stay tuned for detailed problem statements and exciting challenges in this track!
-              </p>
-
+              {/* Close Button */}
               <button
                 onClick={closeModal}
-                className="px-6 py-2 text-sm font-bold text-white border border-white/20 rounded-lg transition-all duration-300 hover:border-white/40 hover:bg-white/5"
-                style={{
-                  fontFamily: '"Martian Mono", monospace'
-                }}
+                className="absolute top-4 right-4 text-white/60 hover:text-white text-3xl font-light z-10"
+                style={{ fontFamily: 'var(--hackquest-font-primary)' }}
               >
-                GOT IT
+                ×
               </button>
+
+              {/* Header */}
+              <div className="text-center mb-6">
+                <div
+                  className="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center text-3xl"
+                  style={{
+                    background: selectedTrack.gradient,
+                    boxShadow: `0 0 30px ${selectedTrack.borderColor}`
+                  }}
+                >
+                  {selectedTrack.icon}
+                </div>
+                
+                <h2
+                  className="text-2xl font-bold mb-2"
+                  style={{
+                    color: '#fff9cb',
+                    fontFamily: 'var(--hackquest-font-primary)'
+                  }}
+                >
+                  {selectedTrack.title}
+                </h2>
+                
+                <h3
+                  className="text-lg font-semibold mb-4"
+                  style={{
+                    background: selectedTrack.gradient,
+                    backgroundClip: 'text',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    fontFamily: 'var(--hackquest-font-primary)'
+                  }}
+                >
+                  {selectedTrack.problemStatement.heading}
+                </h3>
+              </div>
+
+              {/* Problem Statement */}
+              <div className="space-y-6">
+                <div>
+                  <h4
+                    className="text-lg font-bold mb-3"
+                    style={{
+                      color: '#fff9cb',
+                      fontFamily: 'var(--hackquest-font-primary)'
+                    }}
+                  >
+                    THE PROBLEM
+                  </h4>
+                  <p
+                    className="text-gray-300 text-sm leading-relaxed"
+                    style={{ fontFamily: 'var(--hackquest-font-primary)' }}
+                  >
+                    {selectedTrack.problemStatement.problem}
+                  </p>
+                </div>
+
+                <div>
+                  <h4
+                    className="text-lg font-bold mb-3"
+                    style={{
+                      color: '#fff9cb',
+                      fontFamily: 'var(--hackquest-font-primary)'
+                    }}
+                  >
+                    PROPOSED SOLUTION
+                  </h4>
+                  <ul className="space-y-2">
+                    {selectedTrack.problemStatement.proposedSolution.map((solution, index) => (
+                      <li
+                        key={index}
+                        className="text-gray-300 text-sm leading-relaxed flex items-start"
+                        style={{ fontFamily: 'var(--hackquest-font-primary)' }}
+                      >
+                        <span
+                          className="inline-block w-2 h-2 rounded-full mr-3 mt-2 flex-shrink-0"
+                          style={{ background: selectedTrack.gradient }}
+                        ></span>
+                        {solution}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h4
+                    className="text-lg font-bold mb-3"
+                    style={{
+                      color: '#fff9cb',
+                      fontFamily: 'var(--hackquest-font-primary)'
+                    }}
+                  >
+                    HACKATHON MVP
+                  </h4>
+                  <ul className="space-y-2">
+                    {selectedTrack.problemStatement.hackathonMVP.map((mvp, index) => (
+                      <li
+                        key={index}
+                        className="text-gray-300 text-sm leading-relaxed flex items-start"
+                        style={{ fontFamily: 'var(--hackquest-font-primary)' }}
+                      >
+                        <span
+                          className="inline-block w-2 h-2 rounded-full mr-3 mt-2 flex-shrink-0"
+                          style={{ background: selectedTrack.gradient }}
+                        ></span>
+                        {mvp}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Action Button */}
+              <div className="text-center mt-8">
+                <button
+                  onClick={closeModal}
+                  className="px-6 py-3 text-sm font-bold text-black rounded-lg transition-all duration-300 hover:scale-105"
+                  style={{
+                    background: selectedTrack.gradient,
+                    fontFamily: 'var(--hackquest-font-primary)'
+                  }}
+                >
+                  START BUILDING
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )
+      }
     </>
   );
 };

@@ -6,9 +6,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { HackQuestNavbar, HackQuestHero } from '@/components/HackQuest';
 import HackQuestLoader from '@/components/HackQuest/HackQuestLoader';
-import '@/styles/hackquest.css';
-import RouteLayout from '@/components/Layout/RouteLayout';
-import ComingSoonPageWithImage from "@/components/ComingSoon/ComingSoonPageWithImage";
 
 // Lazy load heavy components
 const HackQuestAbout = lazy(() => import('@/components/HackQuest').then(module => ({ default: module.HackQuestAbout })));
@@ -102,39 +99,39 @@ once: true // Only animate once
 
 }, [isLoading, showSections]);
 
-  // Show loader if still loading
-  if (isLoading) {
-    return <HackQuestLoader onLoadingComplete={handleLoadingComplete} />;
-  }
-  
-  return (
-    <div 
-      ref={containerRef}
-      className="hackquest-container  relative" 
-      style={{ overflowY: 'auto', minHeight: '100vh' }} 
-      data-page="hackquest"
-    >
-      {/* Background Space Animation - Optimized */}
-      <div className="fixed inset-0 w-screen h-screen overflow-hidden pointer-events-none z-0 ">
-        <iframe
-          src="/space/index.html"
-          title="HackQuest Space Background"
-          className="w-full h-full border-none"
-          style={{
-            pointerEvents: 'none',
-            width: '200vw',
-            height: '120vh',
-            objectFit: 'cover',
-            transform: 'scale(1.8)',
-            transformOrigin: 'center center',
-            position: 'absolute',
-            top: '-10%',
-            left: '-50%',
-            filter: 'brightness(0.4) contrast(1.2)'
-          }}
-          loading="lazy"
-        />
-      </div>
+// Show loader if still loading
+if (isLoading) {
+return <HackQuestLoader onLoadingComplete={handleLoadingComplete} />;
+}
+
+return (
+<div
+ref={containerRef}
+className="hackquest-container hackquest-page relative"
+style={{ overflowY: 'auto', minHeight: '100vh' }}
+data-page="hackquest"
+>
+{/* Background Space Animation - Optimized */}
+<div className="fixed inset-0 w-screen h-screen overflow-hidden pointer-events-none z-0">
+<iframe
+src="/space/index.html"
+title="HackQuest Space Background"
+className="w-full h-full border-none"
+style={{
+pointerEvents: 'none',
+width: '200vw',
+height: '120vh',
+objectFit: 'cover',
+transform: 'scale(1.8)',
+transformOrigin: 'center center',
+position: 'absolute',
+top: '-10%',
+left: '-50%',
+filter: 'brightness(0.4) contrast(1.2)'
+}}
+loading="lazy"
+/>
+</div>
 
 {/* All content with relative z-index to appear above background */}
 <div className="relative z-10">
@@ -157,11 +154,11 @@ once: true // Only animate once
 </Suspense>
 </div>
 
-            <div className="hackquest-section ">
-              <Suspense fallback={<div className="h-20 bg-transparent" />}>
-                <HackQuestPrizes />
-              </Suspense>
-            </div>
+<div className="hackquest-section">
+<Suspense fallback={<div className="h-20 bg-transparent" />}>
+<HackQuestPrizes />
+</Suspense>
+</div>
 
 <div className="hackquest-section">
 <Suspense fallback={<div className="h-20 bg-transparent" />}>
@@ -181,18 +178,14 @@ once: true // Only animate once
 </Suspense>
 </div>
 
-            <div className="hackquest-section">
-              <Suspense fallback={<div className="h-20 bg-transparent" />}>
-                <HackQuestFAQ />
-              </Suspense>
-            </div>
-          </>
-        )}
-      </div>
-    </div>
-
-    // <RouteLayout>
-    //   <ComingSoonPageWithImage />
-    // </RouteLayout>
-  );
+<div className="hackquest-section">
+<Suspense fallback={<div className="h-20 bg-transparent" />}>
+<HackQuestFAQ />
+</Suspense>
+</div>
+</>
+)}
+</div>
+</div>
+);
 }
