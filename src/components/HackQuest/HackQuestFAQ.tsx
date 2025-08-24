@@ -28,7 +28,7 @@ const HackQuestFAQ = () => {
     },
     {
       question: "What is the team size limit?",
-      answer: "Each team can have 3–4 members. Individual participation is not allowed."
+      answer: "Each team can have 3–5 members. Individual participation is not allowed."
     },
     {
       question: "Will accommodation and food be provided?",
