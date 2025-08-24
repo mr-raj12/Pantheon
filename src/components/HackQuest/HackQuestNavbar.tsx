@@ -63,25 +63,47 @@ const HackQuestNavbar = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between py-6">
             {/* Logo/Brand */}
-            <Link href="/" className="flex items-center space-x-3 group">
-              <div className="w-10 h-10 rounded-xl border border-gray-500 flex items-center justify-center transition-all duration-300 group-hover:scale-110 bg-black/40">
-                <Image src="/hackquestlogo.png" alt="Hackquest logo" width={40} height={40} />
-              </div>
-              <div>
-                <div
-                  className="hackquest-text-lg font-bold"
-                  style={{
-                    background: 'linear-gradient(135deg, #fff9cb 0%, #00f8f1 100%)',
-                    backgroundClip: 'text',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                  }}
-                >
-                  HACKQUEST
+            <div className="flex items-center space-x-3">
+              {/* Pantheon Logo */}
+              {/* Pantheon Logo */}
+              <Link href="/" className="group">
+                <Image
+                  src="/pantheon/pantheon_Emblem_White.png"
+                  alt="Pantheon logo"
+                  width={40}
+                  height={40}
+                  className="transition-transform duration-300 group-hover:scale-110"
+                />
+              </Link>
+
+              {/* Separator Line */}
+              <div className="w-px h-8 bg-gradient-to-b from-white to-gray-300"></div>
+
+              {/* HackQuest Logo */}
+              <Link href="/hackquest" className="flex items-center space-x-3 group">
+                <Image
+                  src="/hackquestlogo.PNG"
+                  alt="Hackquest logo"
+                  width={50}
+                  height={50}
+                  className="transition-transform duration-300 group-hover:scale-110"
+                />
+                <div>
+                  <div
+                    className="hackquest-text-lg font-bold"
+                    style={{
+                      background: 'linear-gradient(135deg, #fff9cb 0%, #00f8f1 100%)',
+                      backgroundClip: 'text',
+                      WebkitBackgroundClip: 'text',
+                      WebkitTextFillColor: 'transparent',
+                    }}
+                  >
+                    HACKQUEST
+                  </div>
+                  <div className="text-xs text-gray-400 -mt-1">PANTHEON 2025</div>
                 </div>
-                <div className="text-xs text-gray-400 -mt-1">PANTHEON 2025</div>
-              </div>
-            </Link>
+              </Link>
+            </div>
 
             {/* Desktop nav */}
             <div className="hidden md:flex flex-1 items-center justify-center space-x-8">
@@ -100,15 +122,18 @@ const HackQuestNavbar = () => {
 
             {/* CTA */}
             <div className="hackquest-responsive-hide-mobile">
-              <button
-                className="px-6 py-2 text-sm font-bold text-black rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg"
+              <a
+                href="https://unstop.com/p/hackquest25-pantheon-techfest25-bit-mesra-ranchi-1544437"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block px-6 py-2 text-sm font-bold text-black rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg"
                 style={{
                   background: 'linear-gradient(135deg, #fff9cb 0%, #ffbd1e 100%)',
                   boxShadow: '0 0 15px rgba(255, 249, 203, 0.3)',
                 }}
               >
-                REGISTRATION STARTING SOON
-              </button>
+                Register
+              </a>
             </div>
 
             {/* Mobile menu button */}
