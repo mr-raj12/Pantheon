@@ -106,6 +106,50 @@ const tracks: Track[] = [
     }
   },
   {
+    title: 'EXPENSE CHATBOT (SplitKaro Special)',
+    description: 'Build a conversational chatbot to add, manage, and analyze expenses in natural language, making finance management effortless.',
+    icon: '💬',
+    gradient: 'linear-gradient(135deg, #7b42f6 0%, #00f8f1 100%)',
+    borderColor: 'rgba(123, 66, 246, 0.3)',
+    problemStatement: {
+      heading: 'Expense Chatbot – Conversational Finance Assistant (SplitKaro)',
+      problem: 'Managing expenses can feel tedious as users must navigate multiple screens to add/view details. What if expense management could be as simple as chatting with a friend?',
+      proposedSolution: [
+        'Allow users to add expenses conversationally (e.g., "I spent ₹500 on dinner with Rahul and Meera").',
+        'Enable natural language queries for analytics (e.g., "How much did I spend on food last month?").',
+        'Provide seamless, intuitive, and human-like interaction experience.'
+      ],
+      hackathonMVP: [
+        'Chat interface to add expenses via conversation.',
+        'Enable analytics queries like top categories/monthly spend.',
+        'Real-time updates to expense data.',
+        'Engaging, error-tolerant UX.'
+      ]
+    }
+  },
+  {
+    title: 'EXPENSE AUTOMATION (SplitKaro Special)',
+    description: 'Automate expense tracking by reading SMS, receipts, or bank data, with intelligent categorization for effortless, complete tracking.',
+    icon: '⚡',
+    gradient: 'linear-gradient(135deg, #ff6f61 0%, #ffbd1e 100%)',
+    borderColor: 'rgba(255, 111, 97, 0.3)',
+    problemStatement: {
+      heading: 'Expense Automation – Redefining Effortless Tracking (SplitKaro)',
+      problem: 'Expense apps often require manual entry, which is time-consuming and leads to incomplete tracking.',
+      proposedSolution: [
+        'Automate expense entry by reading SMS, emails, notifications, digital receipts, or bank statements.',
+        'Use intelligent categorization (e.g., "Swiggy" → Food, "Uber" → Travel).',
+        'Ensure privacy, security, and no redundancy in captured data.'
+      ],
+      hackathonMVP: [
+        'System that auto-detects and logs expenses from multiple sources.',
+        'Accurate categorization of expenses.',
+        'Seamless user dashboard to view auto-tracked expenses.',
+        'Privacy-preserving design.'
+      ]
+    }
+  },
+  {
     title: 'OPEN INNOVATION',
     description: 'Propose and build bold, cross-domain solutions using emerging tech or hybridizing problem statements beyond the given scope.',
     icon: '🚀',
@@ -129,6 +173,7 @@ const tracks: Track[] = [
     }
   }
 ];
+
 
 const HackQuestPS = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
