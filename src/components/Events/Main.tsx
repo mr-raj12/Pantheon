@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Eventsday, clubs, Eventsnight } from "./data";
 import { Button } from "@/components/ui/button";
@@ -15,9 +15,11 @@ import EventCard from "./EventCard";
 // import ChatbotPopup from "@/components/chatbot/chatbot-popup";
 import { ScrollProgress } from "@/components/magicui/scroll-progress";
 import NightEvents from "@/components/landing/night-events";
+import gsap from "gsap";
 
 export default function EventsPage() {
   const [activeTab, setActiveTab] = useState("day");
+  const gradientRef = useRef(null);
   const [selectedDay, setSelectedDay] = useState<number>(() => {
     if (typeof window !== "undefined") {
       return Number(localStorage.getItem("selectedDay")) || 1;
@@ -48,6 +50,33 @@ export default function EventsPage() {
     }
   }, [activeTab, nightEvents, selectedEvent]);
 
+  useEffect(() => {
+    const blobRef = gradientRef.current;
+
+    // Initial zoom-in
+    gsap.fromTo(
+      blobRef,
+      { scale: 0.8, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 2.5, ease: "power3.out" }
+    );
+
+    gsap.to(blobRef, {
+      borderRadius: "40% 60% 65% 35% / 40% 35% 65% 60%",
+      duration: 6,
+      ease: "sine.inOut",
+    });
+
+    gsap.to(blobRef, {
+      opacity: 0.5,
+      filter: "blur(80px) saturate(1.2)",
+      "--c1": "#ff6b9d", // highlight pink
+      "--c2": "#6a2f5f", // deep purple
+      "--c3": "#19172c", // dark background merge
+      duration: 8,
+      ease: "sine.inOut",
+    });
+  }, []);
+
   //  Memoized Filtering
   const filteredDayEvents = useMemo(() => {
     return dayEvents.filter(
@@ -73,6 +102,17 @@ export default function EventsPage() {
 
           {/* NOTE: Add here radial gradient blob... */}
 
+          <div
+            ref={gradientRef}
+            className="w-[500px] absolute h-[500px] md:w-[850px] md:h-[850px] left-1/2 -translate-x-1/2"
+            style={{
+              borderRadius: "50%",
+              background: `radial-gradient(circle at 30% 30%, var(--c1, #ff9a9e), var(--c2, #7928ca), var(--c3, #1b1828))`,
+              filter: "blur(60px) saturate(1.1)",
+              boxShadow: "0 0 100px rgba(157,47,106,0.4)",
+            }}
+          />
+
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -80,7 +120,7 @@ export default function EventsPage() {
             className="text-center space-y-4 mb-6 relative z-10"
           >
             <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-2 sm:mb-8">
-              <span className="bg-gradient-to-r from-[#ffd685] via-[#ff6b9d] to-[#9d2f6a] bg-clip-text text-transparent drop-shadow-xl">
+              <span className="bg-gradient-to-br from-[#ffd685] via-[#ff6b9d] to-[#9d2f6a] bg-clip-text text-transparent drop-shadow-xl">
                 Pantheon{" "}
                 <span className="underline underline-offset-8 decoration-4 decoration-[#ff6b9d]">
                   Events
