@@ -3,6 +3,7 @@
 import { useRef, useEffect, useState } from 'react';
 import gsap from 'gsap';
 import './CircularSlider.scss';
+import Image from 'next/image';
 
 // Register GSAP plugins
 let Draggable: any;
@@ -54,54 +55,54 @@ export default function CircularSlider({ slides = defaultSlides }: CircularSlide
 
   // Function to update active slide based on current rotation
   const updateActiveSlide = () => {
-  if (!wheelRef.current) return;
+    if (!wheelRef.current) return;
 
-  const currentRotation = gsap.getProperty(wheelRef.current, "rotation") as number;
-  const normalizedRotation = ((currentRotation % 360) + 360) % 360;
-  const degreesPerSlide = 360 / slides.length;
+    const currentRotation = gsap.getProperty(wheelRef.current, "rotation") as number;
+    const normalizedRotation = ((currentRotation % 360) + 360) % 360;
+    const degreesPerSlide = 360 / slides.length;
 
-  // 🔧 safer index math (prevents DAY 0 bug after 360°)
-  let newActiveIndex = Math.round((360 - normalizedRotation) / degreesPerSlide);
-  newActiveIndex = ((newActiveIndex % slides.length) + slides.length) % slides.length;
+    // 🔧 safer index math (prevents DAY 0 bug after 360°)
+    let newActiveIndex = Math.round((360 - normalizedRotation) / degreesPerSlide);
+    newActiveIndex = ((newActiveIndex % slides.length) + slides.length) % slides.length;
 
-  // Titles fade
-  gsap.to(titlesRef.current, { opacity: 0, duration: 0.3 });
-  if (titlesRef.current[newActiveIndex]) {
-    gsap.fromTo(
-      titlesRef.current[newActiveIndex],
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }
-    );
-  }
-
-  // Images brighten/dim
-  const wheelItems = wheelRef.current?.querySelectorAll("li");
-  wheelItems?.forEach((item, index) => {
-    const img = item.querySelector("img");
-    if (!img) return;
-
-    if (index === newActiveIndex) {
+    // Titles fade
+    gsap.to(titlesRef.current, { opacity: 0, duration: 0.3 });
+    if (titlesRef.current[newActiveIndex]) {
       gsap.fromTo(
-        img,
-        { filter: "brightness(0.6) contrast(1)", scale: 1 },
-        { filter: "brightness(1.1) contrast(1.1)", scale: 1.05, duration: 0.6, ease: "power2.out" }
+        titlesRef.current[newActiveIndex],
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }
       );
-    } else {
-      gsap.to(img, {
-        filter: "brightness(0.6) contrast(1)",
-        scale: 1,
-        duration: 0.6,
-        ease: "power2.out"
-      });
     }
-  });
 
-  setActiveIndex(newActiveIndex);
-};
+    // Images brighten/dim
+    const wheelItems = wheelRef.current?.querySelectorAll("li");
+    wheelItems?.forEach((item, index) => {
+      const img = item.querySelector("img");
+      if (!img) return;
+
+      if (index === newActiveIndex) {
+        gsap.fromTo(
+          img,
+          { filter: "brightness(0.6) contrast(1)", scale: 1 },
+          { filter: "brightness(1.1) contrast(1.1)", scale: 1.05, duration: 0.6, ease: "power2.out" }
+        );
+      } else {
+        gsap.to(img, {
+          filter: "brightness(0.6) contrast(1)",
+          scale: 1,
+          duration: 0.6,
+          ease: "power2.out"
+        });
+      }
+    });
+
+    setActiveIndex(newActiveIndex);
+  };
 
   useEffect(() => {
-  // Hide all titles
-  gsap.to(titlesRef.current, { opacity: 0, duration: 0.3 });
+    // Hide all titles
+    gsap.to(titlesRef.current, { opacity: 0, duration: 0.3 });
 
     if (titlesRef.current[activeIndex]) {
       gsap.fromTo(
@@ -135,7 +136,7 @@ export default function CircularSlider({ slides = defaultSlides }: CircularSlide
       let isTransitioning = false;
       let accumulatedDelta = 0;
       const threshold = 50; // Sensitivity threshold
-      
+
       // For touch devices
       let touchStartX = 0;
       let touchStartY = 0;
@@ -148,11 +149,11 @@ export default function CircularSlider({ slides = defaultSlides }: CircularSlide
           // This is primarily vertical scrolling, don't interfere
           return;
         }
-        
+
         // Only prevent horizontal scrolling for slider navigation
         e.preventDefault();
         e.stopPropagation();
-        
+
         if (isTransitioning) return;
 
         // Accumulate wheel delta for smoother detection (only horizontal)
@@ -161,7 +162,7 @@ export default function CircularSlider({ slides = defaultSlides }: CircularSlide
         // Check if we've reached the threshold
         if (Math.abs(accumulatedDelta) > threshold) {
           isTransitioning = true;
-          
+
           if (accumulatedDelta > 0) {
             // Swipe left / scroll right - next slide
             nextSlide();
@@ -172,7 +173,7 @@ export default function CircularSlider({ slides = defaultSlides }: CircularSlide
 
           // Reset
           accumulatedDelta = 0;
-          
+
           // Allow next transition after animation completes
           setTimeout(() => {
             isTransitioning = false;
@@ -198,12 +199,12 @@ export default function CircularSlider({ slides = defaultSlides }: CircularSlide
 
       const handleTouchMove = (e: TouchEvent) => {
         if (!isTouching || e.touches.length !== 1) return;
-        
+
         const currentX = e.touches[0].clientX;
         const currentY = e.touches[0].clientY;
         const deltaX = Math.abs(currentX - touchStartX);
         const deltaY = Math.abs(currentY - touchStartY);
-        
+
         // Only prevent page scrolling for horizontal swipes when horizontal movement is dominant
         if (deltaX > deltaY && deltaX > 10) {
           e.preventDefault();
@@ -213,10 +214,10 @@ export default function CircularSlider({ slides = defaultSlides }: CircularSlide
 
       const handleTouchEnd = (e: TouchEvent) => {
         if (!isTouching || isTransitioning) return;
-        
+
         const touchEndX = e.changedTouches[0]?.clientX || touchStartX;
         const touchEndY = e.changedTouches[0]?.clientY || touchStartY;
-        
+
         const deltaX = touchEndX - touchStartX;
         const deltaY = touchEndY - touchStartY;
 
@@ -226,7 +227,7 @@ export default function CircularSlider({ slides = defaultSlides }: CircularSlide
           e.preventDefault();
           e.stopPropagation();
           isTransitioning = true;
-          
+
           if (deltaX > 0) {
             // Swipe right - previous slide
             prevSlide();
@@ -240,7 +241,7 @@ export default function CircularSlider({ slides = defaultSlides }: CircularSlide
             isTransitioning = false;
           }, 600);
         }
-        
+
         isTouching = false;
       };
 
@@ -273,7 +274,7 @@ export default function CircularSlider({ slides = defaultSlides }: CircularSlide
   // Rotate to specific slide with smooth animation
   const rotateTo = (degrees: number, callback?: () => void) => {
     if (!wheelRef.current) return;
-    
+
     const currentRotation = gsap.getProperty(wheelRef.current, "rotation") as number;
     const newRotation = currentRotation + degrees;
 
@@ -301,10 +302,9 @@ export default function CircularSlider({ slides = defaultSlides }: CircularSlide
     rotateTo(-degreePerSlide);
   };
 
-  
 
   return (
-    <div 
+    <div
       className="circular-slider-container"
       ref={containerRef}
       onWheel={(e) => {
@@ -347,7 +347,13 @@ export default function CircularSlider({ slides = defaultSlides }: CircularSlide
                   </h1>
                   <hr className="small" />
                 </div>
-                <img src={slide.image} alt={slide.title} />
+                <Image
+                  src={slide.image}
+                  alt={slide.title}
+                  width={600}        // Replace with appropriate width
+                  height={400}       // Replace with appropriate height
+                  layout="responsive" // Optional: use this for responsive images
+                />
               </div>
             </li>
           ))}
