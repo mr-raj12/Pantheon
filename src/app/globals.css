@@ -165,3 +165,334 @@ body {
 .marquee-wrapper:hover::-webkit-scrollbar {
   display: none; /* Chrome, Safari, Opera */
 }
+
+/* ===== HACKQUEST RESPONSIVE STYLES ===== */
+
+/* Mobile-first responsive design for HackQuest page */
+@media (max-width: 768px) {
+  .hackquest-hero-title,
+  .glitch-text,
+  .glitch {
+    font-size: clamp(3rem, 14vw, 5rem) !important;
+    line-height: 1.1 !important;
+  }
+
+  .hackquest-hero-subtitle {
+    font-size: 0.95rem !important;
+    margin-top: 1rem !important;
+    letter-spacing: 0.1em !important;
+  }
+
+  .glitch {
+    text-align: center !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    position: relative !important;
+  }
+
+  /* restore horizontal glitch offsets */
+    .glitch::before {
+    left: -8px !important;
+    text-shadow: -3px 0 cyan !important;
+    animation: glitch 1.5s infinite linear alternate-reverse !important;
+  }
+
+  .glitch::after {
+    left: 8px !important;
+    text-shadow: 3px 0 red !important;
+    animation: glitch 1.8s infinite linear alternate-reverse !important;
+  }
+
+  /* Stats section mobile layout */
+  .hackquest-hero-stats {
+    gap: 2rem !important;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .hackquest-hero-stats > div {
+    font-size: 1.25rem !important;
+  }
+  
+  /* Button mobile adjustments */
+  .hackquest-hero-cta {
+    padding: 0.75rem 1.5rem !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.15em !important;
+  }
+  
+  /* About section mobile */
+  .hackquest-about-title {
+    font-size: 2rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  /* Card adjustments */
+  .hackquest-card {
+    padding: 1rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  /* Navbar mobile adjustments */
+  .hackquest-nav-item {
+    font-size: 0.875rem !important;
+    padding: 0.5rem !important;
+  }
+  
+  /* Terminal/Console components mobile */
+  .hackquest-terminal {
+    font-size: 0.75rem !important;
+    padding: 1rem !important;
+  }
+  
+  /* Timeline Mobile Fixes - Major Changes */
+  .timeline-container-mobile {
+    padding-left: 2rem !important;
+    padding-right: 1rem !important;
+  }
+  
+  .timeline-line-mobile {
+    left: 1rem !important;
+    transform: none !important;
+    width: 2px !important;
+  }
+  
+  .timeline-event-mobile {
+    justify-content: flex-start !important;
+    padding-left: 3rem !important;
+    text-align: left !important;
+  }
+  
+  .timeline-event-mobile .timeline-event-card {
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    text-align: left !important;
+  }
+  
+  .timeline-icon-mobile {
+    left: -3rem !important;
+    right: auto !important;
+    transform: none !important;
+    top: 1rem !important;
+  }
+  
+  /* FAQ mobile adjustments */
+  .hackquest-faq-item {
+    padding: 1rem !important;
+  }
+  
+  /* Prize cards mobile */
+  .hackquest-prize-card {
+    padding: 1rem !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  /* Tracks section mobile */
+  .hackquest-track-card {
+    padding: 1rem !important;
+    margin-bottom: 1rem !important;
+  }
+}
+
+/* Tablet responsive styles */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hackquest-hero-title {
+    font-size: 4rem !important;
+  }
+  
+  .hackquest-hero-subtitle {
+    font-size: 1rem !important;
+  }
+  
+  .hackquest-hero-stats {
+    gap: 3rem !important;
+  }
+  
+  .hackquest-about-title {
+    font-size: 3rem !important;
+  }
+  
+  .hackquest-card {
+    padding: 1.5rem !important;
+  }
+}
+
+/* Font application for all HackQuest components */
+.hackquest-page,
+.hackquest-page * {
+  font-family: var(--hackquest-font-primary) !important;
+}
+
+/* Override for specific elements that need different fonts */
+.hackquest-hero-title,
+.hackquest-hero-subtitle,
+.hackquest-nav-item,
+.hackquest-about-title {
+  font-family: var(--hackquest-font-primary) !important;
+}
+
+/* Ensure proper spacing and sizing for mobile */
+@media (max-width: 640px) {
+  .hackquest-section {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  
+  .hackquest-container {
+    max-width: 100% !important;
+    padding: 0 1rem !important;
+  }
+  
+  /* Glitch text mobile sizing */
+  .glitch-text {
+    font-size: 2.5rem !important;
+  }
+  
+  /* Button stacking on very small screens */
+  .hackquest-buttons {
+    flex-direction: column !important;
+    gap: 1rem !important;
+  }
+  
+  /* Grid adjustments for mobile */
+  .hackquest-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+  
+  /* Text size adjustments */
+  .hackquest-text-lg {
+    font-size: 1rem !important;
+  }
+  
+  .hackquest-text-xl {
+    font-size: 1.125rem !important;
+  }
+  
+  .hackquest-text-2xl {
+    font-size: 1.5rem !important;
+  }
+}
+
+/* Additional utility classes for responsive behavior */
+.hackquest-responsive-hide-mobile {
+  @media (max-width: 768px) {
+    display: none !important;
+  }
+}
+
+.hackquest-responsive-show-mobile {
+  display: none !important;
+  @media (max-width: 768px) {
+    display: block !important;
+  }
+}
+
+.hackquest-responsive-flex-mobile {
+  display: none !important;
+  @media (max-width: 768px) {
+    display: flex !important;
+  }
+}
+
+/* Additional HackQuest specific responsive enhancements */
+@media (max-width: 640px) {
+  /* Improve mobile navigation */
+  .hackquest-navbar .flex.items-center.justify-between {
+    padding: 1rem 0 !important;
+  }
+  
+  /* Better mobile hero layout */
+  .hackquest-hero-title .glitch-text {
+    font-size: 2.25rem !important;
+    line-height: 1.1 !important;
+  }
+  
+  /* Responsive spacing for sections */
+  .hackquest-section {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+  
+  /* Mobile-friendly button sizing */
+  .hackquest-hero-cta {
+    width: 100% !important;
+    max-width: 280px !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+  
+  /* Timeline adjustments for mobile */
+  .hackquest-timeline-item h3 {
+    font-size: 1.125rem !important;
+  }
+  
+  /* FAQ mobile styling */
+  .hackquest-faq-item h3 {
+    font-size: 1rem !important;
+  }
+  
+  /* Prize card mobile optimization */
+  .hackquest-prize-card {
+    max-width: 300px !important;
+    margin: 0 auto 1.5rem auto !important;
+  }
+  
+  /* Track card mobile optimization */
+  .hackquest-track-card {
+    max-width: 100% !important;
+  }
+  
+  /* Mobile scroll indicator positioning */
+  .hackquest-scroll-indicator {
+    bottom: 1rem !important;
+  }
+  
+  /* Mobile friendly text sizes */
+  .hackquest-about-title {
+    font-size: 1.875rem !important;
+    line-height: 1.2 !important;
+  }
+}
+
+/* Landscape mobile (small tablets) */
+@media (max-width: 768px) and (orientation: landscape) {
+  .hackquest-hero-title {
+    font-size: 3rem !important;
+  }
+  
+  .hackquest-section {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+}
+
+/* Ensure proper font loading and fallbacks */
+.hackquest-page {
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Loading state improvements */
+.hackquest-loader {
+  font-family: var(--hackquest-font-primary) !important;
+}
+
+/* Background iframe responsive adjustments */
+@media (max-width: 768px) {
+  .hackquest-container iframe[src*="space"] {
+    transform: scale(1.5) !important;
+    filter: brightness(0.3) contrast(1.1) !important;
+  }
+}
+
+/* Performance optimizations */
+.hackquest-section {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}

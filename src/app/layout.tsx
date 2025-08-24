@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     siteName: "Pantheon 2025",
     images: [
       {
-        url: "/pantheon_without_date.svg",
+        url: "/pantheon/pantheon_without_date.svg",
         width: 1200,
         height: 630,
         alt: "Pantheon 2025 - Science and Technology Festival",

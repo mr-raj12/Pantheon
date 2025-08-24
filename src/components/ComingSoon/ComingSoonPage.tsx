@@ -121,7 +121,7 @@ export default function ComingSoonPage(): JSX.Element {
                 >
                     <div className="relative flex h-[200px] w-[200px] md:h-[250px] md:w-[250px] flex-col items-center justify-center border border-[#ff6b9d]/20 rounded-2xl bg-white/5 backdrop-blur-xl shadow-xl hover:border-[#ff6b9d]/40 transition-all duration-300 group overflow-hidden hover:shadow-lg hover:shadow-[#ff6b9d]/25">
                         <motion.img
-                            src="/pantheon_logo_purple.png"
+                            src="/pantheon/pantheon_Emblem_White.png"
                             alt="Pantheon Logo"
                             className="w-32 md:w-40 mx-auto opacity-60 group-hover:opacity-100 transition-all duration-300 relative z-10 drop-shadow-2xl transform group-hover:scale-110"
                             initial={{ opacity: 0, scale: 0.8 }}

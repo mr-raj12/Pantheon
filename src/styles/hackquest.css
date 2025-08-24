@@ -1,42 +1,5 @@
 /* HackQuest Responsive Styles */
 
-/* Technical font variables for hackathon vibe */
-:root {
-  --hackquest-font-primary: "Fira Code", "JetBrains Mono", "Source Code Pro", monospace;
-  --hackquest-font-secondary: "Space Mono", "Fira Code", monospace;
-}
-
-/* Technical font enhancements for hackathon vibe */
-.hackquest-container {
-  font-feature-settings: "liga" 1, "calt" 1, "ss01" 1;
-  font-variant-ligatures: contextual;
-}
-
-/* Enhanced text rendering for code fonts */
-.hackquest-section {
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Special terminal-like effects for headings */
-.hackquest-hero-title {
-  font-weight: 400 !important;
-  letter-spacing: 0.05em !important;
-  text-shadow: 0 0 10px rgba(0, 248, 241, 0.3);
-}
-
-/* Monospace styling for better code aesthetics */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--hackquest-font-primary) !important;
-}
-
-/* Button and interactive elements */
-button {
-  font-family: var(--hackquest-font-primary) !important;
-  font-feature-settings: "tnum" 1;
-}
-
 /* Smooth scrolling for the entire page */
 html {
   scroll-behavior: smooth;
@@ -129,23 +92,6 @@ html {
 }
 
 /* Responsive improvements */
-@media (max-width: 1024px) {
-  .hackquest-container {
-    overflow-x: hidden;
-  }
-  
-  /* Tablet adjustments */
-  .hackquest-section {
-    padding: 0 2rem;
-    margin-bottom: 3rem;
-  }
-  
-  .hackquest-hero-title {
-    font-size: 4rem !important;
-    line-height: 1.1;
-  }
-}
-
 @media (max-width: 768px) {
   .hackquest-container {
     overflow-x: hidden;
@@ -170,168 +116,25 @@ html {
   .hackquest-hero-stats {
     gap: 2rem !important;
     flex-wrap: wrap;
-    justify-content: center !important;
   }
   
   .hackquest-hero-cta {
     padding: 0.75rem 1.5rem !important;
     font-size: 0.75rem !important;
-    max-width: 90% !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-  }
-  
-  /* About section mobile improvements */
-  .about-card {
-    padding: 1.5rem !important;
-    margin: 0.5rem !important;
-  }
-  
-  /* FAQ mobile improvements */
-  .faq-item {
-    padding: 1rem !important;
-  }
-  
-  .faq-question {
-    font-size: 1rem !important;
-    line-height: 1.4 !important;
-  }
-  
-  /* Prizes section mobile improvements */
-  .prize-card {
-    padding: 1.5rem !important;
-    margin-bottom: 1rem !important;
-  }
-  
-  .prize-amount {
-    font-size: 1.5rem !important;
-  }
-  
-  /* Ensure proper spacing between prizes title and cards */
-  #prizes .flex {
-    margin-top: 2rem !important;
-  }
-  
-  /* Tracks section mobile improvements */
-  .tracks-grid {
-    grid-template-columns: 1fr !important;
-    gap: 1rem !important;
-  }
-  
-  .track-card {
-    padding: 1.5rem !important;
-    margin-bottom: 1rem !important;
-  }
-  
-  /* Terminal mobile improvements */
-  .terminal-container {
-    max-width: 100% !important;
-    overflow-x: auto !important;
-    font-size: 0.75rem !important;
-  }
-}
-
-@media (max-width: 640px) {
-  .hackquest-section {
-    padding: 0 1rem;
-    margin-bottom: 2rem;
-  }
-  
-  .hackquest-hero-title {
-    font-size: 2.5rem !important;
-  }
-  
-  .hackquest-hero-subtitle {
-    font-size: 0.75rem !important;
-    letter-spacing: 0.1em !important;
-  }
-  
-  .hackquest-hero-stats {
-    gap: 1.5rem !important;
-    margin-top: 2rem !important;
-  }
-  
-  .hackquest-hero-stats > div {
-    min-width: 60px !important;
-  }
-  
-  /* Typography mobile improvements */
-  h2 {
-    font-size: 2rem !important;
-    line-height: 1.2 !important;
-  }
-  
-  h3 {
-    font-size: 1.5rem !important;
-    line-height: 1.3 !important;
-  }
-  
-  p {
-    font-size: 0.875rem !important;
-    line-height: 1.5 !important;
   }
 }
 
 @media (max-width: 480px) {
   .hackquest-hero-title {
-    font-size: 2rem !important;
-    margin-bottom: 1rem !important;
-  }
-  
-  .hackquest-hero-subtitle {
-    font-size: 0.7rem !important;
-    letter-spacing: 0.05em !important;
+    font-size: 2.5rem !important;
   }
   
   .hackquest-hero-stats {
     gap: 1rem !important;
-    margin-top: 1.5rem !important;
-  }
-  
-  .hackquest-hero-cta {
-    padding: 0.5rem 1rem !important;
-    font-size: 0.7rem !important;
-    letter-spacing: 0.1em !important;
   }
   
   .hackquest-section {
-    padding: 0 0.75rem;
-    margin-bottom: 1.5rem;
-  }
-  
-  /* Ultra small screen typography */
-  h2 {
-    font-size: 1.75rem !important;
-    margin-bottom: 1rem !important;
-  }
-  
-  h3 {
-    font-size: 1.25rem !important;
-    margin-bottom: 0.75rem !important;
-  }
-  
-  p {
-    font-size: 0.8rem !important;
-  }
-  
-  /* Button improvements for small screens */
-  button {
-    min-height: 44px !important; /* Touch target size */
-    padding: 0.75rem 1rem !important;
-  }
-  
-  /* Grid improvements */
-  .grid {
-    gap: 0.75rem !important;
-  }
-  
-  .grid-cols-3 {
-    grid-template-columns: 1fr !important;
-  }
-  
-  .grid-cols-2 {
-    grid-template-columns: 1fr !important;
+    padding: 0 0.5rem;
   }
 }
 
@@ -345,23 +148,6 @@ html {
 .hackquest-loaded {
   opacity: 1;
   transform: translateY(0);
-}
-
-/* Prize section specific spacing */
-.prize-section-container {
-  margin-top: 3rem !important;
-}
-
-@media (min-width: 768px) {
-  .prize-section-container {
-    margin-top: 4rem !important;
-  }
-}
-
-@media (min-width: 1024px) {
-  .prize-section-container {
-    margin-top: 5rem !important;
-  }
 }
 
 /* Enhanced button hover effects */
@@ -403,106 +189,10 @@ html {
   .glitch-text {
     font-size: 3rem !important;
   }
-  
-  /* Terminal specific mobile improvements */
-  .terminal-container {
-    font-size: 0.75rem !important;
-  }
-  
-  .terminal-container pre {
-    white-space: pre-wrap !important;
-    word-break: break-word !important;
-  }
-  
-  /* Mobile menu improvements */
-  .mobile-nav-item {
-    padding: 0.75rem !important;
-    font-size: 1.25rem !important;
-  }
-}
-
-@media (max-width: 640px) {
-  .glitch-text {
-    font-size: 2.5rem !important;
-  }
-  
-  /* Even smaller terminal text for small screens */
-  .terminal-container {
-    font-size: 0.7rem !important;
-    line-height: 1.3 !important;
-  }
-  
-  /* Improved touch targets for mobile */
-  .faq-item {
-    min-height: 44px !important;
-  }
-  
-  .track-card button,
-  .prize-card button,
-  .faq-item button {
-    min-height: 44px !important;
-    min-width: 44px !important;
-  }
 }
 
 @media (max-width: 480px) {
   .glitch-text {
-    font-size: 2rem !important;
-  }
-  
-  /* Ultra mobile terminal improvements */
-  .terminal-container {
-    font-size: 0.65rem !important;
-    padding: 0.5rem !important;
-  }
-  
-  /* Stack mobile stats vertically on very small screens */
-  .hackquest-hero-stats {
-    flex-direction: column !important;
-    gap: 0.75rem !important;
-  }
-  
-  .hackquest-hero-stats > div {
-    width: 100% !important;
-    max-width: 120px !important;
-    margin: 0 auto !important;
-  }
-}
-
-/* Enhanced mobile navigation */
-@media (max-width: 1024px) {
-  .mobile-nav-overlay {
-    backdrop-filter: blur(20px) !important;
-    background: rgba(0, 0, 0, 0.95) !important;
-  }
-  
-  .mobile-nav-item {
-    transition: all 0.3s ease !important;
-    border-bottom: 1px solid transparent !important;
-  }
-  
-  .mobile-nav-item:hover {
-    background: rgba(255, 255, 255, 0.05) !important;
-    border-bottom-color: rgba(255, 189, 30, 0.3) !important;
-  }
-}
-
-/* Performance optimizations for mobile */
-@media (max-width: 768px) {
-  .hackquest-float {
-    animation-duration: 4s !important; /* Slower animation for battery */
-  }
-  
-  .hackquest-pulse {
-    animation-duration: 3s !important;
-  }
-  
-  /* Reduce backdrop blur on mobile for performance */
-  .backdrop-blur-md {
-    backdrop-filter: blur(8px) !important;
-  }
-  
-  .backdrop-blur-sm {
-    backdrop-filter: blur(4px) !important;
+    font-size: 2.5rem !important;
   }
 }
