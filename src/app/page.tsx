@@ -2,7 +2,7 @@ import PantheonHomepage from "@/components/PantheonHomepage";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Pantheon 2025 - Tradition to Technology | BIT Mesra",
+  title: "Pantheon 2025 - Tradition of Technology | BIT Mesra",
   description: "Join Pantheon 2025, the annual science and technology festival of BIT Mesra. Experience events, hackathons, workshops, and more from September 5-7, 2025.",
   keywords: [
     "Pantheon 2025",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Pantheon 2025 - Tradition to Technology",
+    title: "Pantheon 2025 - Tradition of Technology",
     description: "Join Pantheon 2025, the annual science and technology festival of BIT Mesra. Experience events, hackathons, workshops, and more from September 5-7, 2025.",
     // url: "https://pantheon.bitmesra.ac.in",
     url: "https://pantheon25.com",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pantheon 2025 - Tradition to Technology",
+    title: "Pantheon 2025 - Tradition of Technology",
     description: "Join Pantheon 2025, the annual science and technology festival of BIT Mesra. Experience events, hackathons, workshops, and more from September 5-7, 2025.",
     images: ["/pantheon_hero.webp"],
   },

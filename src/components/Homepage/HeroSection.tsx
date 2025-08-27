@@ -138,7 +138,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
                 fontFamily: "PriceDown",
               }}
             >
-              TRADITION TO
+              TRADITION OF
               <br />
               TECHNOLOGY
             </h3>

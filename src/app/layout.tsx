@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pantheon25.com"),
-  title: "Pantheon 2025 - Tradition to Technology | BIT Mesra",
+  title: "Pantheon 2025 - Tradition of Technology | BIT Mesra",
   description:
     "Join Pantheon 2025, the annual science and technology festival of Birla Institute of Technology, Mesra. Experience innovation, creativity, and technical excellence from September 5-7, 2025.",
   keywords: [
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   creator: "BIT Mesra",
   publisher: "BIT Mesra",
   openGraph: {
-    title: "Pantheon 2025 - Tradition to Technology",
+    title: "Pantheon 2025 - Tradition of Technology",
     description:
       "The annual science and technology festival of BIT Mesra. September 5-7, 2025.",
     url: "https://pantheon25.com",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pantheon 2025 - Tradition to Technology",
+    title: "Pantheon 2025 - Tradition of Technology",
     description:
       "Join the annual science and technology festival of BIT Mesra. September 5-7, 2025.",
     images: ["/pantheon_hero.webp"],
