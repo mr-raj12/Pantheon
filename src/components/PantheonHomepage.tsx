@@ -11,6 +11,7 @@ import AboutSection from './Homepage/AboutSection';
 import ScrollIndicator from './Homepage/ScrollIndicator';
 import ErrorBoundary from './ErrorBoundary';
 import Footer from './Homepage/Footer';
+import Timeline from './Timeline';
 
 // GTA sections with videos
 import './sections/gta6.css';
@@ -388,23 +389,24 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
           {/* Glimpses of Past section - Title and Circular Slider */}
           <div
             ref={circularSliderRef}
-            className="absolute top-0 w-full min-h-screen"
+            className="absolute top-0 w-full min-h-screen overflow-hidden "
             style={{ visibility: 'hidden', opacity: 0 }}
           >
-            {/* Section Title */}
-            <div className="relative py-12 sm:py-16 lg:py-20 px-4 md:px-6 lg:px-8 max-w-7xl mx-auto">
-              <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-center mb-12 sm:mb-16 lg:mb-20">
+
+            <div className="relative py-12 sm:py-16 lg:py-20 px-4 md:px-6 lg:px-8 max-w-7xl mx-auto mt-32 md:mt-0">
+              <h2 className="text-5xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-center mb-12 sm:mb-16 lg:mb-20">
                 <span
                   style={{ fontFamily: "pricedown" }}
                   className="bg-clip-text text-transparent bg-gradient-to-r from-[#FFD685] via-[#F74D52] to-[#912A69]"
                 >
-                  Glimpses of Past
+                  Glimpses of 
+                  <br />
+                  Past
                 </span>
               </h2>
             </div>
             
-            {/* Circular Slider */}
-            <div className="relative -mt-16">
+            <div className="absolute top-0 w-full h-full pt-80 md:pt-40 scale-[160%] md:scale-100 ">
               <CircularSlider />
             </div>
           </div>
@@ -421,8 +423,11 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
           {/* <div className='py-20' ></div> */}
 
         </div>
-          <Footer />
 
+        {/* Timeline Section */}
+        <Timeline />
+
+            <Footer />
         {/* GTA sections with Jason and Lucia videos */}
         {/* <div className="gta-sections-wrapper relative z-0">
           {/* <GTAHero /> 

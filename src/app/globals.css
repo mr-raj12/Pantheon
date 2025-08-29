@@ -130,6 +130,16 @@ body {
   will-change: transform;
   animation: scroll-horizontal 20s linear infinite;
 }
+
+
+/* Hide scrollbars */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* Internet Explorer 10+ */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Safari and Chrome *
 @keyframes scroll-right {
   0% {
     transform: translateX(-100%);
@@ -495,4 +505,5 @@ body {
   will-change: transform, opacity;
   backface-visibility: hidden;
   transform: translateZ(0);
+
 }

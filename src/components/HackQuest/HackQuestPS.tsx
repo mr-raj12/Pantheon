@@ -199,7 +199,7 @@ const HackQuestPS = () => {
         `
       }} />
       
-      <div className="mt-8 sm:mt-10 md:mt-12 px-4 sm:px-6 md:px-8 lg:px-16 max-w-7xl mx-auto">
+      <div className="hackquestPS mt-8 sm:mt-10 md:mt-12 px-4 sm:px-6 md:px-8 lg:px-16 max-w-7xl mx-auto" id='hackquestPS'>
         <div className="text-center mb-12 sm:mb-16 relative">
           <h2
             className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6"

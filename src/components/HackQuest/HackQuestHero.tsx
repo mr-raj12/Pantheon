@@ -28,7 +28,7 @@ const HackQuestHero = () => {
             <div 
               className="hackquest-hero-subtitle text-lg mt-20 md:text-xl text-white/60 font-light tracking-widest"
             >
-              PANTHEON 2025 • TBA!
+              PANTHEON 2025
             </div>
           </div>
 
@@ -39,18 +39,29 @@ const HackQuestHero = () => {
             >
               Innovation meets infinity
             </p>
+            
+            <p 
+              className="hackquest-text-lg md:hackquest-text-xl text-white/50 leading-loose max-w-2xl mx-auto font-light"
+            >
+              6-7th September 2025 | BIT Mesra, Ranchi
+            </p>
+            
           </div>
 
           {/* Single CTA */}
           <div className="mb-12">
-            <button
-              className="hackquest-hero-cta hackquest-btn-enhanced px-8 py-4 text-sm font-light text-white border border-white/20 rounded-none transition-all duration-500 hover:border-white/40 hover:bg-white/5 hover:shadow-lg hover:shadow-white/10"
-              style={{
-                letterSpacing: '0.2em'
-              }}
-            >
-              REGISTRATION STARTING SOON
-            </button>
+            <a
+            href="https://unstop.com/p/hackquest25-pantheon-techfest25-bit-mesra-ranchi-1544437"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block px-8 py-3 text-base font-bold text-black rounded-xl transition-all duration-300 hover:scale-110 hover:shadow-xl"
+            style={{
+              background: 'linear-gradient(135deg, #fff9cb 0%, #ffbd1e 100%)',
+              boxShadow: '0 0 20px rgba(255, 249, 203, 0.4)',
+            }}
+          >
+            Register
+          </a>
           </div>
 
           {/* Minimal Stats */}

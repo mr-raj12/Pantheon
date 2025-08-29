@@ -7,7 +7,7 @@ const Footer = () => {
   return (
     <footer 
       id='contact' 
-      className="min-h-48 text-gray-300 py-12 px-6 flex justify-center relative overflow-hidden"
+      className="min-h-48 text-gray-300 py-12 px-6 flex justify-center relative overflow-hidden "
       style={{
         background: `linear-gradient(
           223.17deg,

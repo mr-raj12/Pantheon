@@ -51,6 +51,9 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
   const [imageSrc, setImageSrc] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileDropdownOpen, setMobileDropdownOpen] = useState(false);
+  const [showTermsPopup, setShowTermsPopup] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+
 
   const dropdownPosition = useDropdownPosition(userDropdownRef);
 
@@ -58,8 +61,8 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
   const menuItems = [
     { name: 'HACKQUEST', href: '/hackquest', img: "/nav-hover-images/hack.png" },
     { name: 'EVENTS', href: '/events', img: "/nav-hover-images/event.png" },
-    { name: 'GALLERY', href: '/gallery', img: "/gallery/closing.jpg" },
-    { name: 'SPONSORS', href: '/sponsors', img: "/sponsorImg.png" },
+    { name: 'GALLERY', href: '/gallery', img: "/nav-hover-images/galleryImg.jpg" },
+    { name: 'SPONSORS', href: '/sponsors', img: "/sponsors/sponsorImg.png" },
     { name: 'LEADERBOARD', href: '/leaderboard', img: "/nav-hover-images/Leaderboard.png" },
   ];
 
@@ -138,32 +141,32 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
     });
   };
 
-//   useGSAP(() => {
-//   if (!userDropdownRef.current) return;
+  //   useGSAP(() => {
+  //   if (!userDropdownRef.current) return;
 
-//   if (isOpen) {
-//     gsap.fromTo(
-//       userDropdownRef.current,
-//       { opacity: 0, scale: 0.9 },
-//       { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" }
-//     );
-//   } else {
-//     gsap.to(userDropdownRef.current, {
-//       opacity: 0,
-//       scale: 0.9,
-//       duration: 0.3,
-//       ease: "power3.in",
-//     });
-//   }
-// }, [isOpen]);
+  //   if (isOpen) {
+  //     gsap.fromTo(
+  //       userDropdownRef.current,
+  //       { opacity: 0, scale: 0.9 },
+  //       { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" }
+  //     );
+  //   } else {
+  //     gsap.to(userDropdownRef.current, {
+  //       opacity: 0,
+  //       scale: 0.9,
+  //       duration: 0.3,
+  //       ease: "power3.in",
+  //     });
+  //   }
+  // }, [isOpen]);
 
-// useGSAP(() => {
-//   if (isOpen) {
-//     tl.current?.play();
-//   } else {
-//     tl.current?.reverse();
-//   }
-// }, [isOpen]);
+  // useGSAP(() => {
+  //   if (isOpen) {
+  //     tl.current?.play();
+  //   } else {
+  //     tl.current?.reverse();
+  //   }
+  // }, [isOpen]);
 
 
   // Hamburger animation
@@ -266,7 +269,8 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
               </div>
             ) : (
               <button
-                onClick={() => signIn("google", { callbackUrl: "/" })}
+                // onClick={() => signIn("google", { callbackUrl: "/" })}
+                onClick={() => setShowTermsPopup(true)}
                 className="group relative rounded-full font-semibold text-sm tracking-wide shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out before:absolute before:inset-0 before:rounded-full before:bg-black/20 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 overflow-hidden flex items-center gap-1 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-1 py-1"
               >
                 <div className="w-8 h-8 bg-gradient-to-br from-slate-400 to-slate-600 rounded-full flex items-center justify-center">
@@ -471,7 +475,8 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
                   </div>
                 ) : (
                   <button
-                    onClick={() => signIn("google", { callbackUrl: "/" })}
+                    // onClick={() => signIn("google", { callbackUrl: "/" })}
+                    onClick={() => setShowTermsPopup(true)}
                     className="group relative rounded-full font-semibold text-sm tracking-wide shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out before:absolute before:inset-0 before:rounded-full before:bg-black/20 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 overflow-hidden flex items-center gap-1 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 text-slate-900 shadow-amber-500/20 hover:shadow-amber-500/30 hover:scale-105 px-1 py-1"
                   >
                     <div className="w-8 h-8 bg-gradient-to-br from-slate-400 to-slate-600 rounded-full flex items-center justify-center">
@@ -511,7 +516,59 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
             </div>
           </div>
         </div>
+        {showTermsPopup && (
+          <div className="fixed inset-0 flex items-center justify-center bg-black/70 z-[2000]">
+            <div className="bg-slate-900 text-slate-200 rounded-lg shadow-lg w-[90%] max-w-md p-6 relative">
+              {/* Close Button */}
+              <button
+                onClick={() => setShowTermsPopup(false)}
+                className="absolute top-2 right-2 text-slate-400 hover:text-white text-lg"
+              >
+                ✕
+              </button>
+
+              <h2 className="text-lg font-bold mb-4">Terms & Conditions</h2>
+              <p className="text-sm mb-4">
+                Please read and accept our{" "}
+                <Link href="/termsAndCondition" className="text-amber-400 underline">
+                  Terms & Conditions
+                </Link>{" "}
+                before signing in.
+              </p>
+
+              {/* Checkbox */}
+              <label className="flex items-center gap-2 mb-4">
+                <input
+                  type="checkbox"
+                  checked={acceptedTerms}
+                  onChange={(e) => setAcceptedTerms(e.target.checked)}
+                  className="w-4 h-4"
+                />
+                <span>I agree to the Terms & Conditions</span>
+              </label>
+
+              {/* Sign In */}
+              <button
+                onClick={() => {
+                  if (acceptedTerms) {
+                    signIn("google", { callbackUrl: "/" });
+                    setShowTermsPopup(false);
+                  }
+                }}
+                disabled={!acceptedTerms}
+                className={`w-full py-2 rounded-md font-semibold transition ${acceptedTerms
+                    ? "bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-400 text-slate-900 hover:scale-105"
+                    : "bg-slate-700 text-slate-500 cursor-not-allowed"
+                  }`}
+              >
+                Sign In
+              </button>
+            </div>
+          </div>
+        )}
       </div>
+
+
     </>
   );
 }

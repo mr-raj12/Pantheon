@@ -307,14 +307,17 @@ const TimelineSection = forwardRef<HTMLElement, TimelineSectionProps>(
                                 READY TO JOIN THE HEIST?
                             </h3>
                             <p className="text-gray-300 mb-6">
-                                Register now and be part of the most epic hackathon in BIT MESRA!
+                                Register and be part of the most epic hackathon in BIT MESRA!
                             </p>
-                            <button
-                                className="px-8 py-4 bg-gradient-to-r from-[#ff6b9d] to-[#4ecdc4] text-black font-bold text-lg rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-lg"
-                                style={{ fontFamily: 'var(--hackquest-font-primary)' }}
+                            <a
+                            href="https://unstop.com/p/hackquest25-pantheon-techfest25-bit-mesra-ranchi-1544437"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-block px-8 py-4 bg-gradient-to-r from-[#ff6b9d] to-[#4ecdc4] text-black font-bold text-lg rounded-xl transition-all duration-300 hover:scale-105 hover:shadow-lg"
+                            style={{ fontFamily: 'var(--hackquest-font-primary)' }}
                             >
-                                REGISTRATION STARTING SOON
-                            </button>
+                            Register
+                            </a>
                         </div>
                     </div>
                 </div>

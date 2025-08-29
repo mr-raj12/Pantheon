@@ -133,8 +133,11 @@ const HackQuestTracks = () => {
           >
             Can&apos;t decide? You can switch tracks during the event!
           </p>
-          <button
-            className="px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base md:text-lg font-bold text-black rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg"
+          <a
+            href="https://unstop.com/p/hackquest25-pantheon-techfest25-bit-mesra-ranchi-1544437"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base md:text-lg font-bold text-black rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg"
             style={{
               background: 'linear-gradient(135deg, #fff9cb 0%, #ffbd1e 100%)',
               fontFamily: 'var(--hackquest-font-primary)',
@@ -142,8 +145,8 @@ const HackQuestTracks = () => {
             }}
           >
             <span className="hidden sm:inline">REGISTER FOR HACKQUEST</span>
-            <span className="sm:hidden">REGISTER NOW</span>
-          </button>
+            <span className="sm:hidden">Register</span>
+          </a>
         </div>
       </div>
 
