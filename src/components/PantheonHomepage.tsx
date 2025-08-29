@@ -11,6 +11,7 @@ import AboutSection from './Homepage/AboutSection';
 import ScrollIndicator from './Homepage/ScrollIndicator';
 import ErrorBoundary from './ErrorBoundary';
 import Footer from './Homepage/Footer';
+import Timeline from './Timeline';
 
 // GTA sections with videos
 import './sections/gta6.css';
@@ -422,6 +423,9 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
           {/* <div className='py-20' ></div> */}
 
         </div>
+
+        {/* Timeline Section */}
+        <Timeline />
 
             <Footer />
         {/* GTA sections with Jason and Lucia videos */}
