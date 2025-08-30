@@ -35,7 +35,7 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
           ref={heroMainContainerRef}
           className="w-full h-screen relative transform scale-100 bg-no-repeat bg-center pb-[200px] "
           style={{
-            backgroundImage: "url('/pantheon/pantheon_without_date.svg')",
+            backgroundImage: "url('/pantheon/logo_white.svg')",
             backgroundSize: "1000vh", // 🔹 responsive fix
             // backgroundPosition: "center",
           }}
@@ -94,11 +94,11 @@ const HeroSection = forwardRef<HTMLDivElement, HeroSectionProps>(
             className="absolute inset-0 z-[1] flex items-center justify-center gap-4 md:gap-6 pointer-events-none px-8"
           >
             <Image
-              src="/pantheon/pantheon_without_date.svg"
+              src="/pantheon/logo_white.svg"
               alt="Pantheon Logo"
               width={180}
               height={180}
-              className="max-h-[15vh] md:max-h-[20vh] w-auto object-contain  "
+              className="max-h-[15vh] md:max-h-[25vh] w-auto object-contain  "
               draggable={false}
             />
           </div>
