@@ -69,7 +69,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
   const navItems = [
     { name: session ? `HI,${session?.user?.name}` : 'SIGN IN', href: session ? '/' : '/auth/signin', img: "/events.jpg", type: 'cta' },
     { name: 'DEVS', href: '/devs', img: "/hackathon.jpeg", type: 'link' },
-    { name: 'CONTACT US', href: '#contact', img: "/gallery.webp", type: 'link' },
+    { name: 'CONTACT US', href: '/#contact', img: "/gallery.webp", type: 'link' },
     { name: 'TEAM', href: '/team', img: "/team.webp", type: 'link' },
   ];
 

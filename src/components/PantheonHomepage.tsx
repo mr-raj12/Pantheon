@@ -14,6 +14,7 @@ import Footer from './Homepage/Footer';
 import Timeline from './Timeline';
 
 import Sponsors from './PastSponors';
+import { useRouter } from 'next/router';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -29,12 +30,45 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
   const [error, setError] = useState<string | null>(null);
 
   // Loader timeout
+  
   useEffect(() => {
+  if (typeof window === "undefined") return;
+
+  const hasVisited = localStorage.getItem("hasVisited");
+  const hash = window.location.hash;
+
+  if (!hasVisited) {
+    // First visit → show loader
     const timer = setTimeout(() => {
       setIsLoading(false);
+      localStorage.setItem("hasVisited", "true");
+
+      // Scroll to hash after loader ends
+      if (hash) {
+        const el = document.querySelector(hash);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+      }
     }, 3000);
+
     return () => clearTimeout(timer);
-  }, []);
+  } else {
+    // Revisit → skip loader
+    setIsLoading(false);
+
+    // Scroll instantly after DOM paints
+    if (hash) {
+      setTimeout(() => {
+        const el = document.querySelector(hash);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 50);
+    }
+  }
+}, []);
+
 
   const containerRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
