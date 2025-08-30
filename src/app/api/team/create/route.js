@@ -4,12 +4,12 @@ import { v4 as uuidv4 } from "uuid";
 
 export async function POST(req) {
   try {
-    const { team_name, userId, contact, memberName, eventId } = await req.json();
+    const { team_name, userId, contact, memberName } = await req.json();
 
     // validate input
-    if (!team_name || !userId || !contact || !memberName || !eventId) {
+    if (!team_name || !userId || !contact || !memberName) {
       return NextResponse.json(
-        { error: "team_name, userId, contact, memberName, and eventId are required" },
+        { error: "team_name, userId, contact, and memberName are required" },
         { status: 400 }
       );
     }
@@ -45,11 +45,6 @@ export async function POST(req) {
             contact,
             memberName,
             role: "LEADER",
-          },
-        },
-        events: {
-          create: {
-            eventId,
           },
         },
       },

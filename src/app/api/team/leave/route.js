@@ -3,18 +3,18 @@ import { prisma } from "@/lib/prisma";
 
 export async function POST(req) {
   try {
-    const { teamId, userId } = await req.json();
+    const { userId } = await req.json();
 
-    if (!teamId || !userId) {
+    if (  !userId) {
       return NextResponse.json(
-        { error: "teamId and userId are required" },
+        { error: "userId is required" },
         { status: 400 }
       );
     }
 
-    // check membership (composite unique key)
+    // check membership (using composite unique key)
     const member = await prisma.teamMember.findUnique({
-      where: { teamId_userId: { teamId, userId } },
+      where: { userId },
     });
 
     if (!member) {
@@ -24,7 +24,9 @@ export async function POST(req) {
       );
     }
 
-    if (member.role === "LEADER") {
+    const teamId = member.teamId;
+
+    if (member.isLeader) {
       // check if other members exist
       const otherMembers = await prisma.teamMember.findMany({
         where: { teamId, NOT: { userId } },
@@ -32,19 +34,14 @@ export async function POST(req) {
 
       if (otherMembers.length > 0) {
         return NextResponse.json(
-          {
-            error:
-              "Leader must transfer leadership before leaving the team",
-          },
+          { error: "Leader must transfer leadership or delete the team before leaving" },
           { status: 400 }
         );
       } else {
         // leader is last member → delete team completely
         await prisma.team.delete({ where: { id: teamId } });
         return NextResponse.json(
-          {
-            message: "Team deleted as leader left (last member)",
-          },
+          { message: "Team deleted as leader left (last member)" },
           { status: 200 }
         );
       }
@@ -58,7 +55,7 @@ export async function POST(req) {
       { status: 200 }
     );
   } catch (err) {
-    console.error("Leave team error:", err);
+    console.error(err);
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }
