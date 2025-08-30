@@ -1,11 +1,16 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
+// Leader only operation
 export async function POST(req) {
   try {
+    console.log("Received request to delete team");
+
     const { teamId, requesterId } = await req.json();
+    console.log("Request body:", { teamId, requesterId });
 
     if (!teamId || !requesterId) {
+      console.log("Missing teamId or requesterId");
       return NextResponse.json(
         { error: "teamId and requesterId are required" },
         { status: 400 }
@@ -17,8 +22,10 @@ export async function POST(req) {
       where: { id: teamId },
       include: { members: true },
     });
+    console.log("Fetched team:", team);
 
     if (!team) {
+      console.log("Team not found for id:", teamId);
       return NextResponse.json({ error: "Team not found" }, { status: 404 });
     }
 
@@ -26,8 +33,10 @@ export async function POST(req) {
     const leader = team.members.find(
       (m) => m.userId === requesterId && m.role === "LEADER"
     );
+    console.log("Leader found:", leader);
 
     if (!leader) {
+      console.log("Requester is not the team leader:", requesterId);
       return NextResponse.json(
         { error: "Only the team leader can delete this team" },
         { status: 403 }
@@ -35,9 +44,10 @@ export async function POST(req) {
     }
 
     // delete team (members will be deleted automatically due to cascade)
-    await prisma.team.delete({
+    const deleteResult = await prisma.team.delete({
       where: { id: teamId },
     });
+    console.log("Deleted team:", deleteResult);
 
     return NextResponse.json(
       { message: "Team deleted successfully" },

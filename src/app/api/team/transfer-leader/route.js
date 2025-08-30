@@ -64,13 +64,42 @@ export async function POST(req) {
     }
 
     // perform updates atomically
+    // await prisma.$transaction([
+    //   prisma.teamMember.update({
+    //     where: { teamId_userId: { teamId, userId: currentLeaderId } },
+    //     data: { role: "MEMBER" },
+    //   }),
+    //   prisma.teamMember.update({
+    //     where: { teamId_userId: { teamId, userId: newLeaderId } },
+    //     data: { role: "LEADER" },
+    //   }),
+    // ]);
+
+    // // fetch updated team
+    // const updatedTeam = await prisma.team.findUnique({
+    //   where: { id: teamId },
+    //   include: {
+    //     members: {
+    //       include: {
+    //         user: {
+    //           select: {
+    //             id: true,
+    //             name: true,
+    //             email: true,
+    //             image: true,
+    //           },
+    //         },
+    //       },
+    //     },
+    //   },
+    // });
     await prisma.$transaction([
       prisma.teamMember.update({
-        where: { teamId_userId: { teamId, userId: currentLeaderId } },
+        where: { userId_teamId: { userId: currentLeaderId, teamId } },
         data: { role: "MEMBER" },
       }),
       prisma.teamMember.update({
-        where: { teamId_userId: { teamId, userId: newLeaderId } },
+        where: { userId_teamId: { userId: newLeaderId, teamId } },
         data: { role: "LEADER" },
       }),
     ]);
@@ -92,7 +121,7 @@ export async function POST(req) {
           },
         },
       },
-    });
+    }); 
 
     return NextResponse.json(
       {

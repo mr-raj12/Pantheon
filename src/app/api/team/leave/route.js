@@ -26,7 +26,7 @@ export async function POST(req) {
 
     const teamId = member.teamId;
 
-    if (member.isLeader) {
+    if (member.role === "LEADER") {
       // check if other members exist
       const otherMembers = await prisma.teamMember.findMany({
         where: { teamId, NOT: { userId } },

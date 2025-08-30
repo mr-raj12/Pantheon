@@ -33,10 +33,11 @@ export async function POST(req) {
         { status: 403 }
       );
     }
+    console.log("Leader verified:", leader.userId);
 
     // check membership of target user
     const member = await prisma.teamMember.findUnique({
-      where: { teamId_userId: { teamId, userId } },
+      where: { userId_teamId: { userId, teamId } },
     });
 
     if (!member) {
@@ -56,7 +57,7 @@ export async function POST(req) {
 
     // remove member
     await prisma.teamMember.delete({
-      where: { teamId_userId: { teamId, userId } },
+      where: { userId_teamId: { userId, teamId } },
     });
 
     return NextResponse.json(
