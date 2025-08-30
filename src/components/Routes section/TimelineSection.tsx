@@ -81,14 +81,6 @@ const TimelineSection = forwardRef<HTMLElement, TimelineSectionProps>(
     type: "mentoring",
     icon: "🧑‍🏫"
   },
-//   {
-//     time: "05:00 AM",
-//     title: "EVALUATION PREP",
-//     description: "Pre-screening of submissions and ensuring project repositories are ready.",
-//     date: "Day 2 - September 7",
-//     type: "evaluation",
-//     icon: "📝"
-//   },
   {
     time: "07:00 AM",
     title: "BREAKFAST & FINAL TOUCHES",
