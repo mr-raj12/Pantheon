@@ -40,7 +40,7 @@ const Footer = () => {
           
           {/* Pantheon Logo Section → FIRST on mobile */}
           <div className="flex flex-col items-center gap-4 justify-self-center w-full max-w-xs order-1 md:order-2">
-            <div className="w-16 h-16 relative">
+            <div className="w-24 h-24 relative">
               <Image 
                 src="/pantheon/pantheon_Emblem_White.png" 
                 alt="Pantheon Emblem" 
@@ -50,9 +50,9 @@ const Footer = () => {
                 priority
               />
             </div>
-            <div className="h-8 relative w-40">
+            <div className="h-12 relative w-56">
               <Image 
-                src="/pantheon/pantheon_without_date.svg" 
+                src="/pantheon/logo_white.svg" 
                 alt="Pantheon" 
                 fill
                 className="object-contain opacity-90"
