@@ -141,34 +141,6 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
     });
   };
 
-  //   useGSAP(() => {
-  //   if (!userDropdownRef.current) return;
-
-  //   if (isOpen) {
-  //     gsap.fromTo(
-  //       userDropdownRef.current,
-  //       { opacity: 0, scale: 0.9 },
-  //       { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" }
-  //     );
-  //   } else {
-  //     gsap.to(userDropdownRef.current, {
-  //       opacity: 0,
-  //       scale: 0.9,
-  //       duration: 0.3,
-  //       ease: "power3.in",
-  //     });
-  //   }
-  // }, [isOpen]);
-
-  // useGSAP(() => {
-  //   if (isOpen) {
-  //     tl.current?.play();
-  //   } else {
-  //     tl.current?.reverse();
-  //   }
-  // }, [isOpen]);
-
-
   // Hamburger animation
   useGSAP(() => {
     const lines = hamburgerRef.current?.querySelectorAll('span');

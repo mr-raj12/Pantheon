@@ -41,8 +41,7 @@ function TeamPage() {
       timestamp: new Date().toISOString()
     }
     
-    console.log('Create Team Form Submitted:', createTeamData)
-    alert('Create Team form submitted! Check console for details.')
+    alert('Create Team form submitted!')
   }
 
   const handleJoinTeam = (e: React.FormEvent) => {
@@ -67,8 +66,7 @@ function TeamPage() {
       timestamp: new Date().toISOString()
     }
     
-    console.log('Join Team Form Submitted:', joinTeamData)
-    alert('Join Team form submitted! Check console for details.')
+    alert('Join Team form submitted!')
   }
   
   const NotchTailLeft = () => (

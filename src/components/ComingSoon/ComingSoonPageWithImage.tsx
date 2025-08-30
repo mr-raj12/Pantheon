@@ -189,10 +189,6 @@ export default function ComingSoonPage(): JSX.Element {
             {/* Modern hero images grid */}
             <div className="w-full h-full absolute inset-0 flex opacity-90">
                 {[
-                    // "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&h=600&fit=crop",
-                    // "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=400&h=600&fit=crop",
-                    // "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=600&fit=crop",
-                    // "https://images.unsplash.com/photo-1571266028243-d220c9c82a48?w=400&h=600&fit=crop",
                     "/gallery/_DSC0044.jpg",
                     "/hero-sec-img/_MG_0017.jpg",
                     "/hero-sec-img/_MG_2177.jpg",

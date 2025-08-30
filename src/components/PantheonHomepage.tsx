@@ -13,10 +13,7 @@ import ErrorBoundary from './ErrorBoundary';
 import Footer from './Homepage/Footer';
 import Timeline from './Timeline';
 
-// GTA sections with videos
-import './sections/gta6.css';
 import Sponsors from './PastSponors';
-import CircularSlider from './CircularSlider';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -51,8 +48,6 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
   const hero2ContainerRef = useRef<HTMLDivElement>(null);
   // Add sponsors ref
   const sponsorsContainerRef = useRef<HTMLDivElement>(null);
-  // Add circular slider ref
-  const circularSliderRef = useRef<HTMLDivElement>(null);
 
   const toggleNavigation = () => {
     setIsNavOpen(prev => !prev);
@@ -157,7 +152,7 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
           scrub: 2,
           pin: true,
           start: 'top top',
-          end: '+=6000', // Extended for sponsors section and circular slider
+          end: '+=4000', // Shortened after removing circular slider
         },
       });
 
@@ -256,41 +251,7 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
         '+=1'
       );
 
-      // Show circular slider section first
-      if (circularSliderRef.current) {
-        tl.set(circularSliderRef.current, { visibility: 'visible', opacity: 0 });
-
-        tl.fromTo(
-          circularSliderRef.current,
-          {
-            opacity: 0,
-            scale: 0.9,
-            y: 100,
-          },
-          {
-            opacity: 1,
-            scale: 1,
-            y: 0,
-            duration: 3,
-            ease: 'power2.out',
-          },
-          '<+=0.5'
-        );
-
-        // Transition from Circular Slider to Sponsors
-        tl.to(
-          circularSliderRef.current,
-          {
-            scale: 0.8,
-            opacity: 0,
-            y: -100,
-            duration: 2,
-          },
-          '+=2'
-        );
-      }
-
-      // Show sponsors section after circular slider
+      // Show sponsors section 
       if (sponsorsContainerRef.current) {
         tl.set(sponsorsContainerRef.current, { visibility: 'visible', opacity: 0 });
 
@@ -385,31 +346,6 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
           <AboutSection hero2ContainerRef={hero2ContainerRef} />
 
           <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
-          
-          {/* Glimpses of Past section - Title and Circular Slider */}
-          <div
-            ref={circularSliderRef}
-            className="absolute top-0 w-full min-h-screen overflow-hidden "
-            style={{ visibility: 'hidden', opacity: 0 }}
-          >
-
-            <div className="relative py-12 sm:py-16 lg:py-20 px-4 md:px-6 lg:px-8 max-w-7xl mx-auto mt-32 md:mt-0">
-              <h2 className="text-5xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-center mb-12 sm:mb-16 lg:mb-20">
-                <span
-                  style={{ fontFamily: "pricedown" }}
-                  className="bg-clip-text text-transparent bg-gradient-to-r from-[#FFD685] via-[#F74D52] to-[#912A69]"
-                >
-                  Glimpses of 
-                  <br />
-                  Past
-                </span>
-              </h2>
-            </div>
-            
-            <div className="absolute top-0 w-full h-full pt-80 md:pt-40 scale-[160%] md:scale-100 ">
-              <CircularSlider />
-            </div>
-          </div>
 
           {/* Sponsors section with ref and initially hidden */}
           <div
@@ -420,25 +356,12 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
             <Sponsors />
           </div>
 
-          {/* <div className='py-20' ></div> */}
-
         </div>
 
         {/* Timeline Section */}
         <Timeline />
 
-            <Footer />
-        {/* GTA sections with Jason and Lucia videos */}
-        {/* <div className="gta-sections-wrapper relative z-0">
-          {/* <GTAHero /> 
-          <FirstVideo />
-          <Jason />
-          <SecondVideo />
-          <Lucia />
-          <PostCard />
-          <Final />
-          <Outro />
-        </div> */}
+        <Footer />
 
       </div>
     </ErrorBoundary>
