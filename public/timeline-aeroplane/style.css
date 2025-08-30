@@ -1,11 +1,18 @@
 @import url("https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap");
+
+@font-face {
+  font-family: 'BlinkerB';
+  src: url('/fonts/Blinker-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+}
 svg {
   z-index: 100;
 }
 
 :root {
   --padding: 10vmin;
-  --color-background: #D0CBC7;
+  --color-background: transparent;
   --font-size-large: 8vw;
   --font-size-medium: 4vw;
   --font-size-normal: 2vw;
@@ -26,7 +33,7 @@ svg {
 }
 
 a {
-  color: white;
+  color: #ff6b9d;
 }
 
 ul {
@@ -43,8 +50,9 @@ html, body {
   margin: 0;
   min-height: 100%;
   min-width: 100%;
-  font-family: "Libre Baskerville", serif;
-  background-color: var(--color-background);
+  font-family: "BlinkerB", "Libre Baskerville", serif;
+  background-color: transparent !important;
+  background: transparent !important;
   font-weight: 400;
   font-size: var(--font-size-normal);
   overflow-x: hidden;
@@ -74,6 +82,7 @@ canvas {
 .content {
   position: relative;
   z-index: 1;
+  color: #ffb0c4;
 }
 .content .trigger {
   position: absolute;
@@ -90,16 +99,20 @@ canvas {
   z-index: 2;
 }
 .content .section.dark {
-  color: white;
-  background-color: black;
+  color: #ffb0c4;
+  background-color: rgba(28, 24, 41, 0.6);
 }
 .content .section.right {
   text-align: right;
 }
 .content .blueprint {
   position: relative;
-  background-color: #131C2A;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px), linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-color: rgba(28, 24, 41, 0.8);
+  background-image: 
+    linear-gradient(rgba(255, 107, 157, 0.1) 1px, transparent 1px), 
+    linear-gradient(90deg, rgba(255, 107, 157, 0.1) 1px, transparent 1px), 
+    linear-gradient(rgba(157, 47, 106, 0.05) 1px, transparent 1px), 
+    linear-gradient(90deg, rgba(157, 47, 106, 0.05) 1px, transparent 1px);
   background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
   background-position: -2px -2px, -2px -2px, -1px -1px, -1px -1px;
   background-attachment: fixed;
@@ -110,7 +123,7 @@ canvas {
   left: 0;
   width: 100vw;
   height: 100vh;
-  stroke: white;
+  stroke: #ff6b9d;
   pointer-events: none;
   visibility: hidden;
 }
@@ -134,11 +147,14 @@ canvas {
 }
 .content .ground-container .ground {
   z-index: -1;
-  background-image: url("https://assets.codepen.io/557388/background-reduced.jpg");
+  background: transparent !important;
+  background-image: none !important;
 }
 .content .ground-container .clouds {
   z-index: 2;
   background-image: url("https://assets.codepen.io/557388/clouds.png");
+  opacity: 0.3;
+  filter: brightness(0.8) contrast(0.6);
 }
 .content .scroll-cta, .content .credits {
   position: absolute;
@@ -147,22 +163,38 @@ canvas {
 .content .scroll-cta {
   font-size: var(--font-size-medium);
   opacity: 0;
+  color: #ff6b9d;
+  font-family: "BlinkerB", serif;
+  background: linear-gradient(45deg, #ff6b9d, #c147a3);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
 }
 .content .sunset {
-  background: url("https://assets.codepen.io/557388/sunset-reduced.jpg") no-repeat top center;
-  background-size: cover;
-  transform-origin: top center;
+  background: transparent !important;
+  background-image: none !important;
 }
 .content h1, .content h2 {
   font-size: var(--font-size-large);
   margin: 0vmin 0 2vmin 0;
-  font-weight: 700;
+  font-weight: 400;
   display: inline;
+  font-family: "BlinkerB", serif;
+  background: linear-gradient(45deg, #ff6b9d, #c147a3, #9d2f6a);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  letter-spacing: 2px;
 }
 .content h3 {
   font-size: var(--font-size-medium);
   font-weight: 400;
   margin: 0;
+  color: #ffb0c4;
+  font-family: "BlinkerB", serif;
+  letter-spacing: 1px;
 }
 .content .end h2 {
   margin-bottom: 50vh;
@@ -177,4 +209,6 @@ canvas {
   align-items: center;
   justify-content: center;
   font-size: var(--font-size-medium);
+  font-family: "BlinkerB", serif;
+  letter-spacing: 1px;
 }

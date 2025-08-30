@@ -2,87 +2,10 @@ function _defineProperty(obj, key, value) {if (key in obj) {Object.definePropert
 
 console.clear();
 
-// there are 3 parts to this
-//
-// Scene:           Setups and manages threejs rendering
-// loadModel:       Loads the 3d obj file
-// setupAnimation:  Creates all the GSAP 
-//                  animtions and scroll triggers 
-//
-// first we call loadModel, once complete we call
-// setupAnimation which creates a new Scene
-
 class Scene
 {
   constructor(model)
   {_defineProperty(this, "render",
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     () =>
     {
       for (var ii = 0; ii < this.views.length; ++ii) {
@@ -133,7 +56,7 @@ class Scene
 
   function onModelLoaded() {
     object.traverse(function (child) {
-      let mat = new THREE.MeshPhongMaterial({ color: 0x171511, specular: 0xD0CBC7, shininess: 5, flatShading: true });
+      let mat = new THREE.MeshLambertMaterial({ color: 0x171511 });
       child.material = mat;
     });
 

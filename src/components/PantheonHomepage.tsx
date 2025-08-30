@@ -46,7 +46,8 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
   const heroTextLogoRef = useRef<HTMLDivElement>(null);
   const hero1ContainerRef = useRef<HTMLDivElement>(null);
   const hero2ContainerRef = useRef<HTMLDivElement>(null);
-  // Add sponsors ref
+  // Add timeline and sponsors refs
+  const timelineContainerRef = useRef<HTMLDivElement>(null);
   const sponsorsContainerRef = useRef<HTMLDivElement>(null);
 
   const toggleNavigation = () => {
@@ -239,7 +240,7 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
         '<1.2'
       );
 
-      // Transition from About to Circular Slider (Glimpses of Past)
+      // Transition from About to Timeline
       tl.to(
         hero2ContainerRef.current,
         {
@@ -250,6 +251,44 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
         },
         '+=1'
       );
+
+      // Show Timeline section
+      if (timelineContainerRef.current) {
+        tl.set(timelineContainerRef.current, { visibility: 'visible', opacity: 0 });
+
+        tl.fromTo(
+          timelineContainerRef.current,
+          {
+            opacity: 0,
+            scale: 0.9,
+            y: 50,
+            filter: 'brightness(0.5) saturate(0.7)',
+          },
+          {
+            opacity: 1,
+            scale: 1,
+            y: 0,
+            filter: 'brightness(1) saturate(1)',
+            duration: 3,
+            ease: 'power2.out',
+          },
+          '<+=0.5'
+        );
+      }
+
+      // Transition from Timeline to Sponsors
+      if (timelineContainerRef.current) {
+        tl.to(
+          timelineContainerRef.current,
+          {
+            scale: 0.9,
+            opacity: 0,
+            y: -50,
+            duration: 2,
+          },
+          '+=2'
+        );
+      }
 
       // Show sponsors section 
       if (sponsorsContainerRef.current) {
@@ -347,19 +386,25 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
 
           <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
 
+          {/* Timeline section with ref and initially hidden */}
+          <div
+            ref={timelineContainerRef}
+            className="absolute inset-0 w-full min-h-screen"
+            style={{ visibility: 'hidden', opacity: 0 }}
+          >
+            <Timeline />
+          </div>
+
           {/* Sponsors section with ref and initially hidden */}
           <div
             ref={sponsorsContainerRef}
-            className="absolute top-4 w-full min-h-screen flex items-center justify-center"
+            className="absolute inset-0 w-full min-h-screen flex items-center justify-center"
             style={{ visibility: 'hidden', opacity: 0 }}
           >
             <Sponsors />
           </div>
 
         </div>
-
-        {/* Timeline Section */}
-        <Timeline />
 
         <Footer />
 
