@@ -89,7 +89,7 @@ export default function TeamPage() {
 
         {/* Right Projector Orb */}
         <motion.div
-          className="hidden lg:flex fixed -right-30 top-12 sm:right-0 sm:scale-75 z-[1000] w-150 pointer-events-none scale-50"
+          className="hidden lg:flex fixed -right-30 top-12 sm:right-0 sm:scale-75 z-[10] w-150 pointer-events-none scale-50"
           initial={{ x: 200, opacity: 0, scale: 0 }}
           animate={{ x: 0, opacity: 1, scale: 1 }}
           transition={{ duration: 1.5, ease: "easeOut" }}
