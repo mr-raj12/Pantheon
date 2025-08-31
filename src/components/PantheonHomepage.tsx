@@ -14,7 +14,6 @@ import Footer from './Homepage/Footer';
 import Timeline from './Timeline';
 
 import Sponsors from './PastSponors';
-import { useRouter } from 'next/router';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
