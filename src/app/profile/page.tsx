@@ -1,7 +1,7 @@
 "use client";
 
 import { useSession, signOut } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ProfileHeader } from "@/components/Profile/ProfileHeader";
 import { ProfileStats } from "@/components/Profile/ProfileStats";
@@ -11,6 +11,7 @@ import Navigation from "@/components/Navigation/Navigation";
 import LoadingPage from "@/components/LoadingPage";
 
 export default function ProfilePage() {
+  redirect("/not-found");
   const { data: session, status } = useSession();
   const router = useRouter();
   const [userStats, setUserStats] = useState({
