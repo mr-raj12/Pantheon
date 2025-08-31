@@ -21,10 +21,10 @@ interface DevCardProps {
 
 const Dev = [
   {
-    image: "/galleryDevs/satyam.jpeg",
+    image: "/galleryDevs/harsh.jpg",
     name: "Harsh Reddy",
     description: "Tech Lead",
-    instagram: "https://instagram.com/username",
+    instagram: "https://instagram.com/harsh03.bat",
     linkedin: "https://linkedin.com/in/harsh-reddy-2697b4317/",
   },
   {
@@ -70,17 +70,17 @@ const Dev = [
     linkedin: "https://linkedin.com/in/sh20raj/",
   },
   {
-    image: "/galleryDevs/kammo.jpeg",
+    image: "/galleryDevs/salil.jpg",
     name: "Salil Lakra",
     description: "Tech team K24",
     instagram: "https://www.instagram.com/officialsalillakra/",
     linkedin: "https://linkedin.com/in/salillakra/",
   },
   {
-    image: "/galleryDevs/kammo.jpeg",
+    image: "/galleryDevs/kishan.jpg",
     name: "Kishan",
     description: "Tech team K24",
-    instagram: "https://instagram.com/username",
+    instagram: "https://instagram.com",
     linkedin: "https://linkedin.com/in/kishan-agarwal028/",
   },
 ];
@@ -203,119 +203,115 @@ export default function DevPage() {
   };
 
   return (
-    // <div className="min-h-screen bg-black text-white relative overflow-x-hidden">
-    //   {/* BACKGROUND EFFECTS */}
-    //   <div className="absolute inset-0 overflow-hidden" suppressHydrationWarning>
-    //     {/* Radial Glow Following Cursor */}
-    //     <div
-    //       className="absolute w-[700px] h-[700px] bg-[radial-gradient(circle,rgba(34,211,238,0.3),rgba(192,132,252,0.2),transparent)] rounded-full blur-3xl"
-    //       style={{
-    //         left: mousePosition.x / 10 - 200,
-    //         top: mousePosition.y / 10 - 200,
-    //       }}
-    //     />
-    //     {/* Static Orb */}
-    //     <div className="absolute w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(236,72,153,0.2),rgba(250,204,21,0.2),transparent)] blur-2xl animate-pulse bottom-0 right-0 rounded-full" />
+    <div className="min-h-screen bg-black text-white relative overflow-x-hidden">
+      {/* BACKGROUND EFFECTS */}
+      <div className="absolute inset-0 overflow-hidden" suppressHydrationWarning>
+        {/* Radial Glow Following Cursor */}
+        <div
+          className="absolute w-[700px] h-[700px] bg-[radial-gradient(circle,rgba(34,211,238,0.3),rgba(192,132,252,0.2),transparent)] rounded-full blur-3xl"
+          style={{
+            left: mousePosition.x / 10 - 200,
+            top: mousePosition.y / 10 - 200,
+          }}
+        />
+        {/* Static Orb */}
+        <div className="absolute w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(236,72,153,0.2),rgba(250,204,21,0.2),transparent)] blur-2xl animate-pulse bottom-0 right-0 rounded-full" />
 
-    //     {/* Starfield */}
-    //     {[...Array(40)].map((_, i) => (
-    //       <div
-    //         key={i}
-    //         className="absolute bg-white/40 rounded-full"
-    //         style={{
-    //           width: Math.random() * 2 + "px",
-    //           height: Math.random() * 2 + "px",
-    //           left: Math.random() * 100 + "%",
-    //           top: Math.random() * 100 + "%",
-    //           animation: `twinkle ${2 + Math.random() * 5}s infinite`,
-    //         }}
-    //       />
-    //     ))}
+        {/* Starfield */}
+        {[...Array(40)].map((_, i) => (
+          <div
+            key={i}
+            className="absolute bg-white/40 rounded-full"
+            style={{
+              width: Math.random() * 2 + "px",
+              height: Math.random() * 2 + "px",
+              left: Math.random() * 100 + "%",
+              top: Math.random() * 100 + "%",
+              animation: `twinkle ${2 + Math.random() * 5}s infinite`,
+            }}
+          />
+        ))}
 
-    //     {/* Floating particles */}
-    //     {[...Array(15)].map((_, i) => (
-    //       <div
-    //         key={i}
-    //         className="absolute w-1 h-1 bg-cyan-300 rounded-full opacity-50"
-    //         style={{
-    //           left: Math.random() * 100 + "%",
-    //           top: Math.random() * 100 + "%",
-    //           animation: `float ${4 + Math.random() * 6}s ease-in-out infinite`,
-    //           animationDelay: `${Math.random() * 5}s`,
-    //         }}
-    //       />
-    //     ))}
-    //   </div>
+        {/* Floating particles */}
+        {[...Array(15)].map((_, i) => (
+          <div
+            key={i}
+            className="absolute w-1 h-1 bg-cyan-300 rounded-full opacity-50"
+            style={{
+              left: Math.random() * 100 + "%",
+              top: Math.random() * 100 + "%",
+              animation: `float ${4 + Math.random() * 6}s ease-in-out infinite`,
+              animationDelay: `${Math.random() * 5}s`,
+            }}
+          />
+        ))}
+      </div>
 
-    //   {/* NAVIGATION */}
-    //   <Navigation isOpen={isOpen} setIsOpen={setIsOpen} onToggle={toggleNavigation} />
+      {/* NAVIGATION */}
+      <Navigation isOpen={isOpen} setIsOpen={setIsOpen} onToggle={toggleNavigation} />
 
-    //   {/* HEADER */}
-    //   <div className="relative z-10 pt-16 sm:pt-20 pb-8 sm:pb-12 md:pb-16 text-center">
-    //     <div className="max-w-7xl mx-auto px-4 sm:px-6">
-    //       <div
-    //         className={`inline-flex items-center gap-2 sm:gap-3 bg-[radial-gradient(circle,rgba(34,211,238,0.2),rgba(59,130,246,0.2))] border border-cyan-400/40 rounded-full px-4 sm:px-6 md:px-8 py-3 sm:py-4 mb-6 sm:mb-8 md:mb-12 backdrop-blur-md transition-all duration-1000 ${
-    //           isLoaded ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
-    //         }`}
-    //       >
-    //         <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400" />
-    //         <span className="text-cyan-300 font-bold text-sm sm:text-lg md:text-xl whitespace-nowrap">
-    //           PANTHEON • TECH TEAM 2025
-    //         </span>
-    //         <Star
-    //           className="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400"
-    //           style={{ animation: "spin 8s linear infinite" }}
-    //         />
-    //       </div>
+      {/* HEADER */}
+      <div className="relative z-10 pt-16 sm:pt-20 pb-8 sm:pb-12 md:pb-16 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div
+            className={`inline-flex items-center gap-2 sm:gap-3 bg-[radial-gradient(circle,rgba(34,211,238,0.2),rgba(59,130,246,0.2))] border border-cyan-400/40 rounded-full px-4 sm:px-6 md:px-8 py-3 sm:py-4 mb-6 sm:mb-8 md:mb-12 backdrop-blur-md transition-all duration-1000 ${
+              isLoaded ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
+            }`}
+          >
+            <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400" />
+            <span className="text-cyan-300 font-bold text-sm sm:text-lg md:text-xl whitespace-nowrap">
+              PANTHEON • TECH TEAM 2025
+            </span>
+            <Star
+              className="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400"
+              style={{ animation: "spin 8s linear infinite" }}
+            />
+          </div>
 
-    //       <h1
-    //         className={`text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black mb-4 sm:mb-6 md:mb-8 bg-[radial-gradient(circle,rgba(34,211,238,1),rgba(192,132,252,1),rgba(236,72,153,1),rgba(250,204,21,1))] bg-clip-text text-transparent transition-all duration-1500 px-4 ${
-    //           isLoaded ? "scale-100 opacity-100" : "scale-90 opacity-0"
-    //         }`}
-    //         style={{ fontFamily: "Blinker, monospace" }}
-    //       >
-    //         Meet our Developers
-    //       </h1>
-    //     </div>
-    //   </div>
+          <h1
+            className={`text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black mb-4 sm:mb-6 md:mb-8 bg-[radial-gradient(circle,rgba(34,211,238,1),rgba(192,132,252,1),rgba(236,72,153,1),rgba(250,204,21,1))] bg-clip-text text-transparent transition-all duration-1500 px-4 ${
+              isLoaded ? "scale-100 opacity-100" : "scale-90 opacity-0"
+            }`}
+            style={{ fontFamily: "Blinker, monospace" }}
+          >
+            Meet our Developers
+          </h1>
+        </div>
+      </div>
 
-    //   {/* CARDS */}
-    //   <div className="flex flex-wrap justify-center gap-6 sm:gap-8 md:gap-10 lg:gap-8 xl:gap-6 mx-4 sm:mx-8 md:mx-12 lg:mx-16 xl:mx-20 mt-8 sm:mt-10 md:mt-12 mb-6 sm:mb-8 relative z-10">
-    //     {Dev.map((dev, idx) => (
-    //       <motion.div
-    //         key={idx}
-    //         className="w-[18rem] sm:w-[17rem] md:w-[18rem] lg:w-[17rem] xl:w-[16rem]"
-    //         initial={{ opacity: 0, y: 50 }}
-    //         animate={{ opacity: 1, y: 0 }}
-    //         transition={{ delay: idx * 0.1, duration: 0.6 }}
-    //       >
-    //         <DevCard {...dev} />
-    //       </motion.div>
-    //     ))}
-    //   </div>
+      {/* CARDS */}
+      <div className="flex flex-wrap justify-center gap-6 sm:gap-8 md:gap-10 lg:gap-8 xl:gap-6 mx-4 sm:mx-8 md:mx-12 lg:mx-16 xl:mx-20 mt-8 sm:mt-10 md:mt-12 mb-6 sm:mb-8 relative z-10">
+        {Dev.map((dev, idx) => (
+          <motion.div
+            key={idx}
+            className="w-[18rem] sm:w-[17rem] md:w-[18rem] lg:w-[17rem] xl:w-[16rem]"
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: idx * 0.1, duration: 0.6 }}
+          >
+            <DevCard {...dev} />
+          </motion.div>
+        ))}
+      </div>
 
-    //   {/* Animations */}
-    //   <style jsx>{`
-    //     @keyframes float {
-    //       0%, 100% { transform: translateY(0px); }
-    //       50% { transform: translateY(-20px); }
-    //     }
-    //     @keyframes twinkle {
-    //       0%, 100% { opacity: 0.5; }
-    //       50% { opacity: 1; }
-    //     }
-    //     @keyframes spin {
-    //       0% { transform: rotate(0deg); }
-    //       100% { transform: rotate(360deg); }
-    //     }
-    //   `}</style>
+      {/* Animations */}
+      <style jsx>{`
+        @keyframes float {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-20px); }
+        }
+        @keyframes twinkle {
+          0%, 100% { opacity: 0.5; }
+          50% { opacity: 1; }
+        }
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+      `}</style>
 
-    //   {/* FOOTER */}
-    //   <Footer />
-    // </div>
-    <RouteLayout>
-        <ComingSoonPageWithImage />
-  
-    </RouteLayout>
+      {/* FOOTER */}
+      <Footer />
+    </div>
   );
 }
