@@ -20,8 +20,12 @@ import { leaveTeam } from "@/services/teamServices/leaveTeamService"
 import { deleteTeam } from "@/services/teamServices/deleteTeamService"
 import { transferLeadership } from "@/services/teamServices/transferLeaderService"
 import toast from "react-hot-toast"; // ✅ using toast
+import { redirect } from "next/navigation"
 
 export default function TeamPage() {
+
+  redirect("/hackquest");
+
   const [activeTab, setActiveTab] = useState('create')
   const [showInfo, setShowInfo] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
