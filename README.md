@@ -1,4 +1,7 @@
 sh-dep-final
+timeline on home to be made responsive and themed, colors issue on mobile
+teams route on hold as of now, final test remaining
+devs page - content needs to be updated
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
