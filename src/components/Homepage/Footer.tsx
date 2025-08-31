@@ -64,7 +64,7 @@ const Footer = () => {
               className="text-sm tracking-wide"
               style={{ color: '#ffb0c4', fontFamily: '"Round", sans-serif' }}
             >
-              TO BE ANNOUNCED
+              5<sup>th</sup> – 7<sup>th</sup> September
             </p>
           </div>
 
@@ -101,18 +101,29 @@ const Footer = () => {
             </div>
             <div className="flex flex-col gap-2 text-lg">
               <p 
-                className="text-gray-300 font-medium"
-                style={{ color: '#ffb0c4' }}
+              className="text-gray-300 font-medium"
+              style={{ color: '#ffb0c4' }}
               >
-                Akshat Suman
+              Mrityunjay Raj
               </p>
               <a 
-                href="tel:+917970797810" 
-                className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300"
+              href="tel:+917970797810" 
+              className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300"
               >
-                +91 7970797810
+              +91 9471828932
               </a>
-              
+              <p 
+              className="text-gray-300 font-medium"
+              style={{ color: '#ffb0c4' }}
+              >
+              Rishav Kamal
+              </p>
+              <a 
+              href="tel:+919876543210" 
+              className="text-gray-400 hover:text-[#fff9cb] transition-colors duration-300"
+              >
+              +91 7667993009
+              </a>
             </div>
           </div>
         </div>
