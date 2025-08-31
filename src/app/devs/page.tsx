@@ -133,8 +133,8 @@ function DevCard({
       xl:top-[calc(15%+12rem+0.2rem)] left-1/2 -translate-x-1/2 flex flex-col items-center">
         <div
           className={`relative flex items-center justify-center transition-transform duration-300 ease-out ${
-            isMobileHovered ? "-translate-y-8" : "translate-y-0"
-          } md:group-hover:-translate-y-9 md:translate-y-0`}
+            isMobileHovered ? "-translate-y-6" : "translate-y-0"
+          } md:group-hover:-translate-y-6 md:translate-y-0`}
         >
           <img
             src={rectangle}
@@ -150,9 +150,11 @@ function DevCard({
         </div>
 
         {/* Description + Socials */}
-        <div className="flex flex-col items-center -mt-4 sm:-mt-5 md:-mt-6 space-y-2">
+        <div className={`flex flex-col items-center space-y-2 transition-all duration-300 ease-out ${
+          isMobileHovered ? "-mt-6 sm:-mt-7 md:-mt-6" : "-mt-4 sm:-mt-5 md:-mt-6"
+        } md:group-hover:-mt-8`}>
           <p
-            className={`text-base sm:text-base md:text-lg text-gray-300 text-center transition-opacity duration-300 ease-out max-w-[16rem] sm:max-w-[17rem] md:max-w-[18rem] leading-tight px-2 ${
+            className={`text-base sm:text-base md:text-lg text-gray-300 text-center transition-opacity duration-300 ease-out max-w-[14rem] sm:max-w-[15rem] md:max-w-[16rem] leading-tight px-2 ${
               isMobileHovered
                 ? "opacity-100"
                 : "opacity-0 md:opacity-0 md:group-hover:opacity-100"
@@ -163,7 +165,7 @@ function DevCard({
           </p>
 
           <div
-            className={`flex justify-center space-x-4 transition-opacity duration-300 ease-out ${
+            className={`flex justify-center -mt-2 space-x-4 transition-opacity duration-300 ease-out ${
               isMobileHovered
                 ? "opacity-100"
                 : "opacity-0 md:opacity-0 md:group-hover:opacity-100"
@@ -171,12 +173,12 @@ function DevCard({
           >
             {instagram && (
               <a href={instagram} target="_blank" rel="noopener noreferrer">
-                <Instagram className="w-6 h-6 text-pink-400 hover:scale-110 active:scale-95 transition-transform" />
+                <Instagram className="w-5 h-5 text-pink-400 hover:scale-110 active:scale-95 transition-transform" />
               </a>
             )}
             {linkedin && (
               <a href={linkedin} target="_blank" rel="noopener noreferrer">
-                <Linkedin className="w-6 h-6 text-blue-400 hover:scale-110 active:scale-95 transition-transform" />
+                <Linkedin className="w-5 h-5 text-blue-400 hover:scale-110 active:scale-95 transition-transform" />
               </a>
             )}
           </div>
