@@ -420,13 +420,13 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
           <ScrollIndicator scrollIndicatorRef={scrollIndicatorRef} />
 
           {/* Timeline section with ref and initially hidden */}
-          {/* <div
+          <div
             ref={timelineContainerRef}
             className="absolute inset-0 w-full min-h-screen"
             style={{ visibility: 'hidden', opacity: 0 }}
           >
             <Timeline />
-          </div> */}
+          </div>
 
           {/* Sponsors section with ref and initially hidden */}
           <div
