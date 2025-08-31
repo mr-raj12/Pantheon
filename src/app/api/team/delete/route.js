@@ -43,6 +43,20 @@ export async function POST(req) {
       );
     }
 
+    if(leader && team.members.length === 1) {
+      console.log("Deleting team:", teamId);
+      return NextResponse.json({ message: "Deleting team..." });
+    }
+    else{
+      console.log("Team has other members, cannot delete:, Please transfer leadership", teamId);
+      return NextResponse.json(
+        { error: "Team has other members, cannot delete" },
+        { status: 403 }
+      );
+    }
+
+    console.log("Deleting team:", teamId);
+    return NextResponse.json({ message: "Deleting team..." });
     // delete team (members will be deleted automatically due to cascade)
     const deleteResult = await prisma.team.delete({
       where: { id: teamId },
