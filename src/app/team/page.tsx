@@ -24,7 +24,7 @@ import { redirect } from "next/navigation"
 
 export default function TeamPage() {
 
-  // redirect("/hackquest");
+  redirect("/hackquest");
 
   const [activeTab, setActiveTab] = useState('create')
   const [showInfo, setShowInfo] = useState(false)
