@@ -128,7 +128,9 @@ function DevCard({
       </div>
 
       {/* Rectangle + Description + Socials */}
-      <div className="absolute top-[calc(15%+12rem+0.2rem)] sm:top-[calc(15%+13rem+0.25rem)] md:top-[calc(15%+13rem+0.3rem)] lg:top-[calc(15%+12rem+0.25rem)] xl:top-[calc(15%+12rem+0.2rem)] left-1/2 -translate-x-1/2 flex flex-col items-center">
+      <div className="absolute top-[calc(15%+12rem+0.2rem)] 
+      sm:top-[calc(15%+13rem+0.25rem)] md:top-[calc(15%+13rem+0.3rem)] lg:top-[calc(15%+12rem+0.25rem)] 
+      xl:top-[calc(15%+12rem+0.2rem)] left-1/2 -translate-x-1/2 flex flex-col items-center">
         <div
           className={`relative flex items-center justify-center transition-transform duration-300 ease-out ${
             isMobileHovered ? "-translate-y-8" : "translate-y-0"
