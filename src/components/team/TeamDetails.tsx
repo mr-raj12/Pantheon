@@ -178,7 +178,7 @@ export default function TeamDetails({
             {team.members.map((member, index) => (
               <div
                 key={member.id}
-                className={`group relative overflow-hidden rounded-lg sm:rounded-xl border transition-all duration-300 hover:scale-[1.01] sm:hover:scale-[1.02] hover:shadow-xl ${
+                className={`group relative overflow-hidden rounded-lg sm:rounded-xl border transition-all duration-300 hover:scale-lauda-[1.01] sm:hover:scale-lauda-[1.02] hover:shadow-xl ${
                   member.id === currentUser?.id
                     ? 'bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border-cyan-400/40 shadow-cyan-400/20'
                     : 'bg-gradient-to-r from-slate-800/50 to-slate-700/50 border-slate-600/30 hover:border-slate-500/50'
@@ -259,14 +259,14 @@ export default function TeamDetails({
                         <div className="flex gap-2 transition-opacity duration-200">
                           <button
                             onClick={() => onMakeLeader(member?.user?.id)}
-                            className="p-2 sm:p-3 bg-yellow-500/20 border border-yellow-400/40 rounded-lg hover:bg-yellow-500/30 hover:scale-110 transition-all duration-200 group/btn"
+                            className="p-2 sm:p-3 bg-yellow-500/20 border border-yellow-400/40 rounded-lg hover:bg-yellow-500/30 hover:scale-lauda-110 transition-all duration-200 group/btn"
                             title="Promote to Leader"
                           >
                             <Crown className="w-3 h-3 sm:w-4 sm:h-4 text-yellow-400 group-hover/btn:text-yellow-300" />
                           </button>
                           <button
                             onClick={() => onRemoveMember(team.id , member?.user.id )}
-                            className="p-2 sm:p-3 bg-red-500/20 border border-red-400/40 rounded-lg hover:bg-red-500/30 hover:scale-110 transition-all duration-200 group/btn"
+                            className="p-2 sm:p-3 bg-red-500/20 border border-red-400/40 rounded-lg hover:bg-red-500/30 hover:scale-lauda-110 transition-all duration-200 group/btn"
                             title="Remove Member"
                           >
                             <Trash2 className="w-3 h-3 sm:w-4 sm:h-4 text-red-400 group-hover/btn:text-red-300" />
@@ -290,7 +290,7 @@ export default function TeamDetails({
         <div className="grid grid-cols-1 gap-3 sm:gap-4">
           <button
             onClick={onLeaveTeam}
-            className="group bg-gradient-to-r from-orange-500/20 to-red-500/20 border border-orange-400/40 text-orange-300 font-bold py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl hover:from-orange-500/30 hover:to-red-500/30 hover:border-orange-400/60 hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-2 sm:gap-3"
+            className="group bg-gradient-to-r from-orange-500/20 to-red-500/20 border border-orange-400/40 text-orange-300 font-bold py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl hover:from-orange-500/30 hover:to-red-500/30 hover:border-orange-400/60 hover:scale-lauda-[1.02] transition-all duration-300 flex items-center justify-center gap-2 sm:gap-3"
           >
             <LogOut className="w-4 h-4 sm:w-5 sm:h-5 group-hover:rotate-12 transition-transform duration-300" />
             <span className="text-sm sm:text-base">Leave Team</span>
@@ -299,7 +299,7 @@ export default function TeamDetails({
           {isLeader && (
             <button
               onClick={onDeleteTeam}
-              className="group bg-gradient-to-r from-red-500/20 to-pink-500/20 border border-red-400/40 text-red-300 font-bold py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl hover:from-red-500/30 hover:to-pink-500/30 hover:border-red-400/60 hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-2 sm:gap-3"
+              className="group bg-gradient-to-r from-red-500/20 to-pink-500/20 border border-red-400/40 text-red-300 font-bold py-3 sm:py-4 px-4 sm:px-6 rounded-lg sm:rounded-xl hover:from-red-500/30 hover:to-pink-500/30 hover:border-red-400/60 hover:scale-lauda-[1.02] transition-all duration-300 flex items-center justify-center gap-2 sm:gap-3"
             >
               <Trash2 className="w-4 h-4 sm:w-5 sm:h-5 group-hover:rotate-12 transition-transform duration-300" />
               <span className="text-sm sm:text-base">Delete Team</span>
