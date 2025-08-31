@@ -2,70 +2,253 @@
 
 import { motion } from "framer-motion"
 import Image from "next/image"
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
 import { Info, Users, Shield, FileCheck, Calendar, MessageCircle, HelpCircle } from "lucide-react"
 import RouteLayout from "@/components/Layout/RouteLayout"
 import Footer from '../../components/Homepage/Footer';
 import TeamRules from "@/components/team/TeamRules"
 import ContactSection from "@/components/team/ContactSection"
-
+import CreateTeamForm from "@/components/team/CreateTeamForm"
+import JoinTeamForm from "@/components/team/JoinTeamForm"
+import TeamDetails from "@/components/team/TeamDetails"
+import { useSession } from "next-auth/react"
+import { createTeam } from "@/services/teamServices/createTeamService"
+import { joinTeam } from "@/services/teamServices/joinTeamService"
+import { byUserTeam } from "@/services/teamServices/byUserService"
+import { removeMember } from "@/services/teamServices/removeMemberService"
+import { leaveTeam } from "@/services/teamServices/leaveTeamService"
+import { deleteTeam } from "@/services/teamServices/deleteTeamService"
+import { transferLeadership } from "@/services/teamServices/transferLeaderService"
+import toast from "react-hot-toast"; // ✅ using toast
 
 export default function TeamPage() {
   const [activeTab, setActiveTab] = useState('create')
-  const [instituteSelection, setInstituteSelection] = useState<'bit' | 'non-bit' | null>(null)
   const [showInfo, setShowInfo] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
+  const [teamActionLoading, setTeamActionLoading] = useState<string | null>(null)
+  const [isInitialLoad, setIsInitialLoad] = useState(true)
 
-  // Form state
-  const [teamName, setTeamName] = useState('')
-  const [leaderMobile, setLeaderMobile] = useState('')
-  const [teamId, setTeamId] = useState('')
-  const [memberMobile, setMemberMobile] = useState('')
+  const { data: session } = useSession();
+  console.log("session", session);
 
-  // Submit handlers
-  const handleCreateTeam = (e: React.FormEvent) => {
-    e.preventDefault()
+  // Team state - in real app, this would come from API/context
+  const [userTeam, setUserTeam] = useState<any>(null)
+  const userId = session?.user?.id;
+  // Check if user is part of a team
+  const isPartOfTeam = userTeam !== null
 
-    if (!teamName.trim()) {
-      alert('Team name is required!')
-      return
+  const fetchUserTeam = async () => {
+    if (!session?.user?.id) return;
+    setIsInitialLoad(true);
+    try {
+      const teamData = await byUserTeam({ userId: session.user.id });
+      setUserTeam(teamData?.team);
+    } catch (error) {
+      console.error("Error fetching user team:", error);
+      toast.error("Failed to fetch team details.");
+    } finally {
+      setIsInitialLoad(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchUserTeam();
+  }, [session?.user?.id]);
+
+  const handleCreateTeam = async (data: { teamName: string; leaderMobile: string }) => {
+    if (!userId) return toast.error("You must be logged in to create a team.");
+    if (!data.teamName.trim() || !data.leaderMobile.trim()) {
+      return toast.error("Team name and leader mobile are required.");
     }
 
-    if (!leaderMobile.trim()) {
-      alert('Leader mobile number is required!')
-      return
+    setIsLoading(true);
+    try {
+      const newTeam = {
+        userId,
+        team_name: data.teamName,
+        contact: data.leaderMobile,
+        memberName: session?.user?.name,
+      };
+
+      const resp = await createTeam(newTeam);
+      console.log(resp);
+
+      toast.success("Team created successfully!");
+      
+      // Smooth transition to team view
+      setTimeout(() => {
+        setUserTeam(resp.team ?? newTeam);
+      }, 500);
+      
+    } catch (error: any) {
+      console.error("Error creating team:", error);
+      toast.error(error?.message || "Failed to create team.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleJoinTeam = async (data: { teamId: string; memberMobile: string }) => {
+    if (!userId) return toast.error("You must be logged in to join a team.");
+    if (!data.teamId.trim() || !data.memberMobile.trim()) {
+      return toast.error("Team ID and mobile number are required.");
     }
 
-    const createTeamData = {
-      teamName: teamName.trim(),
-      leaderMobile: leaderMobile.trim(),
-      instituteSelection,
-      timestamp: new Date().toISOString()
+    setIsLoading(true);
+    try {
+      const joinNewTeam = {
+        userId,
+        teamCode: data.teamId,
+        contact: data.memberMobile,
+        memberName: session?.user?.name,
+      };
+
+      const resp = await joinTeam(joinNewTeam);
+      console.log(resp);
+
+      toast.success("Joined team successfully!");
+      
+      // Smooth transition to team view
+      setTimeout(() => {
+        fetchUserTeam();
+        setUserTeam(resp.member.team ?? null);
+      }, 500);
+      
+    } catch (error: any) {
+      console.error("Error joining team:", error);
+      toast.error(error?.message || "Failed to join team.");
+    } finally {
+      setIsLoading(false);
     }
+  };
 
-    alert('Create Team form submitted!')
-  }
+  const handleRemoveMember = async (teamId: string, memberId: string) => {
+    if (!userId) return toast.error("Login required.");
 
-  const handleJoinTeam = (e: React.FormEvent) => {
-    e.preventDefault()
+    setTeamActionLoading(`remove-${memberId}`);
+    try {
+      const resp = await removeMember({
+        userId: memberId,
+        teamId,
+        requesterId: userId,
+      });
 
-    if (!teamId.trim()) {
-      alert('Team ID is required!')
-      return
+      console.log(resp);
+      toast.success("Member removed successfully!");
+      
+      // Refresh team data to show updated member list
+      const updatedTeamData = await byUserTeam({ userId });
+      setUserTeam(updatedTeamData?.team);
+      
+    } catch (error: any) {
+      console.error("Error removing member:", error);
+      toast.error(error?.message || "Failed to remove member.");
+    } finally {
+      setTeamActionLoading(null);
     }
+  };
 
-    if (!memberMobile.trim()) {
-      alert('Mobile number is required!')
-      return
+  const handleDeleteTeam = async () => {
+    if (!userId) return toast.error("Login required.");
+    if (!userTeam?.id) return toast.error("No team found to delete.");
+    if (!confirm("Are you sure you want to delete the team?")) return;
+
+    setTeamActionLoading('delete');
+    try {
+      const resp = await deleteTeam({
+        teamId: userTeam.id,
+        requesterId: userId,
+      });
+
+      console.log(resp);
+      toast.success("Team deleted successfully!");
+      
+      // Smooth transition back to create/join view
+      setTimeout(() => {
+        setUserTeam(null);
+        setActiveTab('create');
+      }, 500);
+      
+    } catch (error: any) {
+      console.error("Error deleting team:", error);
+      toast.error(error?.message || "Failed to delete team.");
+    } finally {
+      setTeamActionLoading(null);
     }
+  };
 
-    const joinTeamData = {
-      teamId: teamId.trim(),
-      memberMobile: memberMobile.trim(),
-      instituteSelection,
-      timestamp: new Date().toISOString()
+  const handleLeaveTeam = async () => {
+    if (!userId) return toast.error("Login required.");
+    if (!confirm("Are you sure you want to leave the team?")) return;
+
+    setTeamActionLoading('leave');
+    try {
+      const resp = await leaveTeam({ userId });
+      if (resp.error) {
+        console.error("Error leaving team:", resp.error);
+        return toast.error(resp.error.message || "Failed to leave team.");
+      }
+      console.log(resp);
+
+      toast.success("Left team successfully!");
+      
+      // Smooth transition back to create/join view
+      setTimeout(() => {
+        setUserTeam(null);
+        setActiveTab('create');
+      }, 500);
+      
+    } catch (error: any) {
+      console.error("Error leaving team:", error);
+      toast.error(error?.message || "Failed to leave team.");
+    } finally {
+      setTeamActionLoading(null);
     }
+  };
 
-    alert('Join Team form submitted!')
+  const handleTransferLeadership = async (newLeaderId: string) => {
+    if (!userId) return toast.error("Login required.");
+    if (!userTeam?.id) return toast.error("No team to transfer leadership from.");
+
+    setTeamActionLoading(`transfer-${newLeaderId}`);
+    try {
+      const resp = await transferLeadership({
+        teamId: userTeam.id,
+        currentLeaderId: userId,
+        newLeaderId,
+      });
+
+      console.log(resp);
+      toast.success("Leadership transferred successfully!");
+      
+      // Refresh team data to show updated leadership
+      const updatedTeamData = await byUserTeam({ userId });
+      setUserTeam(updatedTeamData?.team);
+      
+    } catch (error: any) {
+      console.error("Error transferring leadership:", error);
+      toast.error(error?.message || "Failed to transfer leadership.");
+    } finally {
+      setTeamActionLoading(null);
+    }
+  };
+
+  // Show loading state during initial load
+  if (isInitialLoad) {
+    return (
+      <RouteLayout>
+        <div className="w-screen min-h-screen flex flex-col justify-center items-center bg-black text-white">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="flex flex-col items-center gap-4"
+          >
+            <div className="w-12 h-12 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin"></div>
+            <p className="text-cyan-400 font-mono">Loading team data...</p>
+          </motion.div>
+        </div>
+      </RouteLayout>
+    );
   }
 
   return (
@@ -194,7 +377,7 @@ export default function TeamPage() {
             />
           ))}
 
-          {/* Team Management Form Section */}
+          {/* Team Management Section */}
           <div className="relative w-[90%] md:w-[60%] mx-auto mb-16 mt-20">
 
             {/* Header */}
@@ -212,21 +395,11 @@ export default function TeamPage() {
                   TEAM MANAGEMENT
                 </h1>
               </div>
-
-              {/* <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5, duration: 0.8 }}
-            >
-              <div className="w-16 h-16 bg-gradient-to-br from-cyan-400/20 to-[#cf43cf]/20 rounded-full flex items-center justify-center backdrop-blur-sm border border-white/10">
-                <div className="w-8 h-8 bg-white rounded" style={{ maskImage: 'url(/logo_white.svg)', maskSize: 'contain', maskRepeat: 'no-repeat', maskPosition: 'center' }} />
-              </div>
-            </motion.div> */}
             </motion.div>
 
             {/* Main Content Container */}
             <motion.div
-              className="relative backdrop-blur-xl bg-black/20 border  border-white/10 rounded-xl overflow-hidden"
+              className="relative backdrop-blur-xl bg-black/20 border border-white/10 rounded-xl overflow-hidden"
               style={{
                 boxShadow: `
                 0 0 60px rgba(0, 255, 255, 0.1),
@@ -245,36 +418,51 @@ export default function TeamPage() {
               <div className="absolute bottom-0 left-0 w-6 h-6 border-l-2 border-b-2 border-cyan-400/60" />
               <div className="absolute bottom-0 right-0 w-6 h-6 border-r-2 border-b-2 border-[#cf43cf]/60" />
 
-              {/* Tab Navigation */}
-              <div className="flex items-center justify-between p-6 border-b border-white/10">
-                <div className="flex items-center gap-2 mx-auto ">
-                  <button
-                    onClick={() => setActiveTab('create')}
-                    className={`px-6 py-2 rounded-lg font-semibold text-sm transition-all duration-300 ${activeTab === 'create'
-                        ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40'
-                        : 'text-gray-400 border border-transparent hover:text-cyan-300 hover:border-cyan-400/20'
-                      }`}
-                  >
-                    Create Team
-                  </button>
-                  <button
-                    onClick={() => setActiveTab('join')}
-                    className={`px-6 py-2 rounded-lg font-semibold text-sm transition-all duration-300 ${activeTab === 'join'
-                        ? 'bg-[#cf43cf]/20 text-[#cf43cf] border border-[#cf43cf]/40'
-                        : 'text-gray-400 border border-transparent hover:text-[#cf43cf] hover:border-[#cf43cf]/20'
-                      }`}
-                  >
-                    Join Team
-                  </button>
-                </div>
-
-                <button
-                  onClick={() => setShowInfo(!showInfo)}
-                  className="p-2 rounded-lg border border-gray-400/20 hover:border-gray-400/40 transition-all duration-300 group"
+              {/* Tab Navigation - Only show when not part of team */}
+              {!isPartOfTeam && (
+                <motion.div 
+                  className="flex items-center justify-between p-6 border-b border-white/10"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
                 >
-                  <Info className="w-4 h-4 text-gray-400 group-hover:text-white transition-colors" />
-                </button>
-              </div>
+                  <div className="flex items-center gap-2 mx-auto ">
+                    <motion.button
+                      onClick={() => setActiveTab('create')}
+                      className={`px-6 py-2 rounded-lg font-semibold text-sm transition-all duration-300 ${activeTab === 'create'
+                          ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40'
+                          : 'text-gray-400 border border-transparent hover:text-cyan-300 hover:border-cyan-400/20'
+                        }`}
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      disabled={isLoading}
+                    >
+                      Create Team
+                    </motion.button>
+                    <motion.button
+                      onClick={() => setActiveTab('join')}
+                      className={`px-6 py-2 rounded-lg font-semibold text-sm transition-all duration-300 ${activeTab === 'join'
+                          ? 'bg-[#cf43cf]/20 text-[#cf43cf] border border-[#cf43cf]/40'
+                          : 'text-gray-400 border border-transparent hover:text-[#cf43cf] hover:border-[#cf43cf]/20'
+                        }`}
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      disabled={isLoading}
+                    >
+                      Join Team
+                    </motion.button>
+                  </div>
+
+                  <motion.button
+                    onClick={() => setShowInfo(!showInfo)}
+                    className="p-2 rounded-lg border border-gray-400/20 hover:border-gray-400/40 transition-all duration-300 group"
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.9 }}
+                  >
+                    <Info className="w-4 h-4 text-gray-400 group-hover:text-white transition-colors" />
+                  </motion.button>
+                </motion.div>
+              )}
 
               {/* Content Area */}
               <div className="relative p-6">
@@ -283,179 +471,106 @@ export default function TeamPage() {
                   transition={{ type: "spring", stiffness: 300, damping: 30 }}
                   className="w-full"
                 >
-                  {/* Form Section */}
-                  <div className="max-w-md mx-auto">
-                    {activeTab === 'create' ? (
-                      <div className="space-y-6">
-                        <div>
-                          <label className="block text-cyan-300 text-sm mb-2 font-mono">Team Name</label>
-                          <input
-                            type="text"
-                            placeholder="Enter team name"
-                            value={teamName}
-                            onChange={(e) => setTeamName(e.target.value)}
-                            className="w-full bg-white/5 border border-cyan-400/30 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none transition-colors backdrop-blur-sm"
-                            required
-                          />
-                        </div>
-
-                        <div>
-                          <label className="block text-cyan-300 text-sm mb-2 font-mono">Leader Mobile</label>
-                          <input
-                            type="tel"
-                            placeholder="Enter mobile number"
-                            value={leaderMobile}
-                            onChange={(e) => setLeaderMobile(e.target.value)}
-                            className="w-full bg-white/5 border border-cyan-400/30 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:border-cyan-400 focus:outline-none transition-colors backdrop-blur-sm"
-                            required
-                          />
-                        </div>
-
-                        <div>
-                          <label className="block text-cyan-300 text-sm mb-3 font-mono">Institute Type</label>
-                          <div className="space-y-2">
-                            <label className="flex items-center gap-3 cursor-pointer p-2 rounded border border-transparent hover:border-cyan-400/20 transition-colors">
-                              <input
-                                type="radio"
-                                name="institute-create"
-                                checked={instituteSelection === 'bit'}
-                                onChange={() => setInstituteSelection('bit')}
-                                className="w-4 h-4 text-cyan-400 border-cyan-400/50 focus:ring-cyan-400"
-                              />
-                              <span className="text-gray-300 text-sm">BIT Mesra student</span>
-                            </label>
-                            <label className="flex items-center gap-3 cursor-pointer p-2 rounded border border-transparent hover:border-[#cf43cf]/20 transition-colors">
-                              <input
-                                type="radio"
-                                name="institute-create"
-                                checked={instituteSelection === 'non-bit'}
-                                onChange={() => setInstituteSelection('non-bit')}
-                                className="w-4 h-4 text-[#cf43cf] border-[#cf43cf]/50 focus:ring-[#cf43cf]"
-                              />
-                              <span className="text-gray-300 text-sm">Non-BIT student</span>
-                            </label>
-                          </div>
-                        </div>
-
-                        <button
-                          onClick={handleCreateTeam}
-                          className="w-full bg-gradient-to-r from-cyan-500/80 to-cyan-600/80 text-white font-semibold py-3 px-6 rounded-lg hover:from-cyan-500 hover:to-cyan-600 transition-all duration-300 backdrop-blur-sm"
-                        >
-                          Create Team
-                        </button>
-                      </div>
-                    ) : (
-                      <div className="space-y-6">
-                        <div>
-                          <label className="block text-[#cf43cf] text-sm mb-2 font-mono">Team ID</label>
-                          <input
-                            type="text"
-                            placeholder="Enter team ID"
-                            value={teamId}
-                            onChange={(e) => setTeamId(e.target.value)}
-                            className="w-full bg-white/5 border border-[#cf43cf]/30 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:border-[#cf43cf] focus:outline-none transition-colors backdrop-blur-sm"
-                            required
-                          />
-                        </div>
-
-                        <div>
-                          <label className="block text-[#cf43cf] text-sm mb-2 font-mono">Mobile Number</label>
-                          <input
-                            type="tel"
-                            placeholder="Enter mobile number"
-                            value={memberMobile}
-                            onChange={(e) => setMemberMobile(e.target.value)}
-                            className="w-full bg-white/5 border border-[#cf43cf]/30 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:border-[#cf43cf] focus:outline-none transition-colors backdrop-blur-sm"
-                            required
-                          />
-                        </div>
-
-                        <div>
-                          <label className="block text-[#cf43cf] text-sm mb-3 font-mono">Institute Type</label>
-                          <div className="space-y-2">
-                            <label className="flex items-center gap-3 cursor-pointer p-2 rounded border border-transparent hover:border-cyan-400/20 transition-colors">
-                              <input
-                                type="radio"
-                                name="institute-join"
-                                checked={instituteSelection === 'bit'}
-                                onChange={() => setInstituteSelection('bit')}
-                                className="w-4 h-4 text-cyan-400 border-cyan-400/50 focus:ring-cyan-400"
-                              />
-                              <span className="text-gray-300 text-sm">BIT Mesra student</span>
-                            </label>
-                            <label className="flex items-center gap-3 cursor-pointer p-2 rounded border border-transparent hover:border-[#cf43cf]/20 transition-colors">
-                              <input
-                                type="radio"
-                                name="institute-join"
-                                checked={instituteSelection === 'non-bit'}
-                                onChange={() => setInstituteSelection('non-bit')}
-                                className="w-4 h-4 text-[#cf43cf] border-[#cf43cf]/50 focus:ring-[#cf43cf]"
-                              />
-                              <span className="text-gray-300 text-sm">Non-BIT student</span>
-                            </label>
-                          </div>
-                        </div>
-
-                        <button
-                          onClick={handleJoinTeam}
-                          className="w-full bg-gradient-to-r from-[#cf43cf]/80 to-[#905a90]/80 text-white font-semibold py-3 px-6 rounded-lg hover:from-[#cf43cf] hover:to-[#905a90] transition-all duration-300 backdrop-blur-sm"
-                        >
-                          Join Team
-                        </button>
-                      </div>
-                    )}
-                  </div>
+                  {/* Conditional Content Based on Team Status */}
+                  {isPartOfTeam ? (
+                    <motion.div
+                      key="team-details"
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.5 }}
+                    >
+                      <TeamDetails 
+                        team={userTeam}
+                        userId={userId}
+                        onLeaveTeam={handleLeaveTeam}
+                        onRemoveMember={handleRemoveMember}
+                        onDeleteTeam={handleDeleteTeam}
+                        onMakeLeader={handleTransferLeadership}
+                        isLoading={teamActionLoading}
+                      />
+                    </motion.div>
+                  ) : (
+                    <motion.div 
+                      className="max-w-md mx-auto"
+                      key={activeTab}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      {activeTab === 'create' ? (
+                        <CreateTeamForm 
+                          onSubmit={handleCreateTeam} 
+                          isLoading={isLoading}
+                        />
+                      ) : (
+                        <JoinTeamForm 
+                          onSubmit={handleJoinTeam} 
+                          isLoading={isLoading}
+                        />
+                      )}
+                    </motion.div>
+                  )}
 
                   {/* Status Indicator */}
-                  <div className="flex items-center justify-center gap-2 mt-8 text-xs font-mono text-cyan-300/60">
+                  <motion.div 
+                    className="flex items-center justify-center gap-2 mt-8 text-xs font-mono text-cyan-300/60"
+                    animate={{ opacity: [0.6, 1, 0.6] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  >
                     <div className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-pulse" />
-                    <span>SYSTEM READY</span>
+                    <span>
+                      {isLoading || teamActionLoading ? 'PROCESSING...' : 
+                       isPartOfTeam ? 'TEAM ACTIVE' : 'SYSTEM READY'}
+                    </span>
                     <div className="w-1.5 h-1.5 bg-[#cf43cf] rounded-full animate-pulse" />
-                  </div>
+                  </motion.div>
                 </motion.div>
 
-                {/* Info Panel */}
-                <motion.div
-                  initial={{ x: '-100%' }}
-                  animate={{ x: showInfo ? '0%' : '-100%' }}
-                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  className="absolute top-0 left-0 w-full h-full bg-black/80 backdrop-blur-xl border border-cyan-400/20 rounded-lg p-6"
-                >
-                  <div className="flex items-center gap-3 mb-6">
-                    <h2 className="text-xl font-bold text-transparent bg-gradient-to-r from-cyan-400 to-[#cf43cf] bg-clip-text">
-                      Team Information
-                    </h2>
-                  </div>
-
-                  <div className="space-y-4 text-sm text-gray-300 max-h-96 overflow-y-auto">
-                    <div className="bg-white/5 p-4 rounded-lg border-l-2 border-red-400">
-                      <h3 className="text-red-400 font-semibold mb-2">Important Requirements</h3>
-                      <ul className="space-y-1 text-xs">
-                        <li>• Bring your current institution ID card</li>
-                        <li>• Information mismatch leads to disqualification</li>
-                        <li>• Maximum 8 participants per team</li>
-                      </ul>
+                {/* Info Panel - Only show when not part of team */}
+                {!isPartOfTeam && (
+                  <motion.div
+                    initial={{ x: '-100%' }}
+                    animate={{ x: showInfo ? '0%' : '-100%' }}
+                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                    className="absolute top-0 left-0 w-full h-full bg-black/80 backdrop-blur-xl border border-cyan-400/20 rounded-lg p-6"
+                  >
+                    <div className="flex items-center gap-3 mb-6">
+                      <h2 className="text-xl font-bold text-transparent bg-gradient-to-r from-cyan-400 to-[#cf43cf] bg-clip-text">
+                        Team Information
+                      </h2>
                     </div>
 
-                    <div className="bg-white/5 p-4 rounded-lg border-l-2 border-cyan-400">
-                      <h3 className="text-cyan-400 font-semibold mb-2">General Rules</h3>
-                      <ul className="space-y-1 text-xs">
-                        <li>• All team members must be from same institution</li>
-                        <li>• BIT webmail users have automatic verification</li>
-                        <li>• Non-BIT students: day events only</li>
-                      </ul>
-                    </div>
+                    <div className="space-y-4 text-sm text-gray-300 max-h-96 overflow-y-auto">
+                      <motion.div 
+                        className="bg-white/5 p-4 rounded-lg border-l-2 border-red-400"
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.2 }}
+                      >
+                        <h3 className="text-red-400 font-semibold mb-2">Important Requirements</h3>
+                        <ul className="space-y-1 text-xs">
+                          <li>• Bring your current institution ID card</li>
+                          <li>• Information mismatch leads to disqualification</li>
+                          <li>• Maximum 8 participants per team</li>
+                        </ul>
+                      </motion.div>
 
-                    <div className="bg-white/5 p-4 rounded-lg border-l-2 border-[#cf43cf]">
-                      <h3 className="text-[#cf43cf] font-semibold mb-2">Contact for Modifications</h3>
-                      <div className="text-xs">
-                        <p className="text-white">Mrityunjay Raj</p>
-                        <p className="text-cyan-300">WhatsApp: 9471828932</p>
-                        <p className="text-gray-400 italic">(Extreme cases only)</p>
-                      </div>
+                      <motion.div 
+                        className="bg-white/5 p-4 rounded-lg border-l-2 border-cyan-400"
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.4 }}
+                      >
+                        <h3 className="text-cyan-400 font-semibold mb-2">General Rules</h3>
+                        <ul className="space-y-1 text-xs">
+                          <li>• All team members must be from same institution</li>
+                          <li>• BIT webmail users have automatic verification</li>
+                          <li>• Non-BIT students: day events only</li>
+                        </ul>
+                      </motion.div>
                     </div>
-                  </div>
-                </motion.div>
+                  </motion.div>
+                )}
               </div>
             </motion.div>
           </div>
