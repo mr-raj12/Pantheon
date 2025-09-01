@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma"; // adjust path
 
 export async function POST(req: NextRequest) {
   try {
-    const { teamId, teamCode, eventId, memberIds } = await req.json();
+    const { teamId, teamCode, eventId, eventName, memberIds } = await req.json();
 
     if (!teamId || !teamCode || !eventId || !Array.isArray(memberIds)) {
       return NextResponse.json({ error: "Invalid input" }, { status: 400 });
@@ -19,20 +19,18 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid team or team code" }, { status: 400 });
     }
 
-    // 2. Validate event
-    const event = await prisma.event.findUnique({
+    // 2. Validate or create event
+    const event = await prisma.event.upsert({
       where: { id: eventId },
+      update: {}, // do nothing if exists
+      create: { id: eventId, name: eventName || "Unnamed Event" },
     });
-    if (!event) {
-      return NextResponse.json({ error: "Event not found" }, { status: 404 });
-    }
 
     // 3. Check if already registered
     const existing = await prisma.teamEvent.findUnique({
-      where: {
-        teamId_eventId: { teamId, eventId },
-      },
+      where: { teamId_eventId: { teamId, eventId } },
     });
+
     if (existing) {
       return NextResponse.json({ error: "Team already registered for this event" }, { status: 400 });
     }
