@@ -127,22 +127,32 @@ const NightEvents = () => {
   const eventButtons = useMemo(() => {
     return events.map((event, index) => (
       <button
-        key={index}
-        onClick={() => setSelectedEvent(event)}
-        className={`bg-[#0C111E]/80 cursor-pointer text-[#4D90FF] px-3 py-2 md:px-6 md:py-2 rounded-lg border ${
-          selectedEvent.day === event.day
-            ? "border-[#4D90FF] ring-1 ring-[#4D90FF]/50 shadow-[0_0_15px_rgba(77,144,255,0.4)]"
-            : "border-[#4D90FF]/20 hover:border-[#4D90FF]/60 transition-all duration-300"
-        } flex items-center space-x-2 backdrop-blur-md relative overflow-hidden`}
-      >
-        {/* Tech decorative element */}
-        <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#4D90FF]/30 to-transparent"></div>
-        <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#4D90FF]/30 to-transparent"></div>
+  key={index}
+  onClick={() => setSelectedEvent(event)}
+  className={`
+    bg-[#1A1310]/70 cursor-pointer text-[#FFD587] px-3 py-2 md:px-6 md:py-2 rounded-lg border 
+    ${selectedEvent.day === event.day
+      ? "border-[#FFD587] ring-1 ring-[#FFD587]/40 shadow-[0_0_15px_rgba(255,213,135,0.4)]"
+      : "border-[#FFD587]/20 hover:border-[#FF4D52]/60 transition-all duration-300"
+    } flex items-center space-x-2 backdrop-blur-md relative overflow-hidden font-['Blinker']
+  `}
+>
+  {/* Gold/pink circuit line decorations */}
+  <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#FFD587]/20 to-transparent"></div>
+  <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#FF4D52]/20 to-transparent"></div>
 
-        <span className="text-sm md:text-base font-mono tracking-wide">
-          {event.day}
-        </span>
-      </button>
+  <span className="text-sm md:text-base tracking-wide"
+    style={{
+      background: 'linear-gradient(90deg, #FFD587 0%, #FF4D52 60%, #9D2F6A 100%)',
+      WebkitBackgroundClip: 'text',
+      backgroundClip: 'text',
+      color: 'transparent'
+    }}
+  >
+    {event.day}
+  </span>
+</button>
+
     ));
   }, [selectedEvent]);
 
@@ -151,38 +161,43 @@ const NightEvents = () => {
       ref={containerRef}
       className="relative text-[#F6F1E2] pb-12 rounded-lg max-w-full md:max-w-6xl mx-auto md:px-16"
     >
-      {/* Tech-themed section header */}
+      {/* Section header matching team page style */}
       <div className="mb-8 relative">
         <div className="inline-block">
           <div className="flex items-center justify-start gap-2 mb-1">
-            <div className="h-[2px] w-6 bg-gradient-to-r from-transparent to-[#4D90FF]"></div>
-            <span className="text-[#4D90FF] text-sm font-mono tracking-wider">
-              PANTHEON_2K25
+            <div className="h-[2px] w-6 bg-gradient-to-r from-transparent to-[#FFD587]"></div>
+            <span className="text-[#FFD587] text-sm font-['Blinker'] tracking-wider">
+              PANTHEON 2K25
             </span>
           </div>
         </div>
 
-        <h2 className="text-5xl font-extrabold tracking-tight mb-3 relative">
-          <span className="bg-gradient-to-br from-[#4D90FF] via-[#ff6b9d] to-[#9D2F6A] bg-clip-text text-transparent drop-shadow-xl font-mono">
-            AFTER_HOURS
-          </span>
+        <h2 
+          className="text-5xl font-['pricedown'] text-transparent bg-clip-text tracking-wider mb-3 relative"
+          style={{
+            background: 'linear-gradient(135deg, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)',
+            WebkitBackgroundClip: 'text',
+            backgroundClip: 'text'
+          }}
+        >
+          AFTER HOURS
         </h2>
 
         <div className="relative">
           <div
             ref={circuitLineRef}
-            className="h-[2px] bg-gradient-to-r from-[#4D90FF] via-[#9D2F6A] to-[#4D90FF]/20 w-full mb-8"
+            className="h-[2px] bg-gradient-to-r from-[#FFD587] via-[#FF4D52] to-[#9D2F6A]/50 w-full mb-8"
           ></div>
-          <div className="absolute right-0 bottom-0 text-[#4D90FF]/40 font-mono text-xs">
-            {"// Night Events"}
+          <div className="absolute right-0 bottom-0 text-[#FFD587]/60 font-['Blinker'] text-xs">
+            Night Events
           </div>
         </div>
       </div>
 
-      {/* Tech-styled buttons */}
+      {/* Event selection buttons */}
       <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-16 relative">
-        {/* Circuit decoration for buttons */}
-        <div className="absolute top-1/2 left-0 w-full h-[1px] bg-gradient-to-r from-[#4D90FF]/20 via-transparent to-[#4D90FF]/20"></div>
+        {/* Decorative line for buttons */}
+        <div className="absolute top-1/2 left-0 w-full h-[1px] bg-gradient-to-r from-[#FFD587]/20 via-transparent to-[#FFD587]/20"></div>
         {eventButtons}
       </div>
 
@@ -193,56 +208,73 @@ const NightEvents = () => {
           animate="visible"
           exit="exit"
           variants={zoomInAnimation}
-          className="flex flex-col md:flex-row items-center space-y-8 md:space-y-0 md:space-x-8 relative"
+          className="relative backdrop-blur-xl bg-black/30 border border-[#FFD587]/20 rounded-2xl overflow-hidden shadow-2xl"
+          style={{
+            boxShadow: `
+              0 0 60px rgba(255,213,133,0.1),
+              0 0 120px rgba(145,42,105,0.05),
+              inset 0 1px 0 rgba(255,213,133,0.1)
+            `,
+          }}
         >
-          {/* Tech circuit decoration */}
-          <div className="absolute top-1/2 left-0 w-[1px] h-[40%] bg-gradient-to-b from-transparent via-[#4D90FF]/30 to-transparent"></div>
-          <div className="absolute top-1/2 right-0 w-[1px] h-[40%] bg-gradient-to-b from-transparent via-[#4D90FF]/30 to-transparent"></div>
+          {/* Corner Decorations */}
+          <div className="absolute top-4 left-4 w-8 h-8 border-l-2 border-t-2 border-[#FFD587]/60" />
+          <div className="absolute top-4 right-4 w-8 h-8 border-r-2 border-t-2 border-[#9D2F6A]/60" />
+          <div className="absolute bottom-4 left-4 w-8 h-8 border-l-2 border-b-2 border-[#FFD587]/60" />
+          <div className="absolute bottom-4 right-4 w-8 h-8 border-r-2 border-b-2 border-[#9D2F6A]/60" />
 
-          <div
-            ref={imageContainerRef}
-            className="w-full md:w-1/2 bg-[#0C111E]/40 p-2 rounded-lg relative overflow-hidden"
-          >
-            {/* Tech frame decoration */}
-            <div className="absolute top-0 left-0 w-full h-full border border-[#4D90FF]/30 rounded-lg pointer-events-none"></div>
-            <div className="absolute top-0 left-0 w-[20px] h-[1px] bg-[#4D90FF]/70"></div>
-            <div className="absolute top-0 left-0 h-[20px] w-[1px] bg-[#4D90FF]/70"></div>
-            <div className="absolute bottom-0 right-0 w-[20px] h-[1px] bg-[#4D90FF]/70"></div>
-            <div className="absolute bottom-0 right-0 h-[20px] w-[1px] bg-[#4D90FF]/70"></div>
+          <div className="flex flex-col md:flex-row items-center space-y-8 md:space-y-0 md:space-x-8 p-8">
+            <div
+              ref={imageContainerRef}
+              className="w-full md:w-1/2 bg-black/40 p-2 rounded-lg relative overflow-hidden"
+            >
+              {/* Image corner decorations */}
+              <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-[#FFD587]/60" />
+              <div className="absolute top-2 right-2 w-4 h-4 border-r-2 border-t-2 border-[#9D2F6A]/60" />
+              <div className="absolute bottom-2 left-2 w-4 h-4 border-l-2 border-b-2 border-[#FFD587]/60" />
+              <div className="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-[#9D2F6A]/60" />
 
-            <img
-              src={selectedEvent.image}
-              alt={selectedEvent.title}
-              className="w-full h-auto object-cover rounded-lg"
-              style={{ boxShadow: "0 0 20px rgba(77, 144, 255, 0.2)" }}
-            />
-          </div>
-
-          <div className="w-full md:w-1/2 flex flex-col justify-center text-start bg-[#0C111E]/40 p-6 rounded-lg backdrop-blur-sm border border-[#4D90FF]/10">
-            <div className="flex items-center mb-3 gap-2">
-              <div className="h-[1px] w-12 bg-gradient-to-r from-[#4D90FF] to-transparent"></div>
-              <span className="text-[#4D90FF]/70 text-xs font-mono">
-                {selectedEvent.day}.exe
-              </span>
+              <img
+                src={selectedEvent.image}
+                alt={selectedEvent.title}
+                className="w-full h-auto object-cover rounded-lg"
+                style={{ boxShadow: "0 0 20px rgba(255, 213, 133, 0.2)" }}
+              />
             </div>
 
-            <h2 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#4D90FF] to-[#9D2F6A]">
-              {selectedEvent.title}
-            </h2>
+            <div className="w-full md:w-1/2 flex flex-col justify-center text-start">
+              <div className="flex items-center mb-3 gap-2">
+                <div className="h-[1px] w-12 bg-gradient-to-r from-[#FFD587] to-transparent"></div>
+                <span className="text-[#FFD587]/70 text-xs font-['Blinker']">
+                  {selectedEvent.day}
+                </span>
+              </div>
 
-            <div className="mt-4 text-[#F6F1E2]/90 relative">
-              <div className="absolute left-0 top-0 w-[2px] h-full bg-gradient-to-b from-[#4D90FF]/50 via-[#9D2F6A]/30 to-transparent"></div>
-              <p className="pl-4 text-lg">{selectedEvent.description}</p>
-            </div>
+              <h2 
+                className="text-4xl font-['pricedown'] text-transparent bg-clip-text tracking-wider"
+                style={{
+                  background: 'linear-gradient(135deg, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)',
+                  WebkitBackgroundClip: 'text',
+                  backgroundClip: 'text'
+                }}
+              >
+                {selectedEvent.title}
+              </h2>
 
-            {/* Tech-themed footer decoration */}
-            <div className="mt-6 text-right">
-              <div className="inline-block">
-                <div className="flex items-center justify-end gap-2">
-                  <span className="text-[#4D90FF]/50 text-xs font-mono">
-                    {"// END_EVENT_" + selectedEvent.day.replace(" ", "_")}
-                  </span>
-                  <div className="h-[1px] w-4 bg-gradient-to-l from-transparent to-[#4D90FF]/50"></div>
+              <div className="mt-4 text-[#F6F1E2]/90 relative">
+                <div className="absolute left-0 top-0 w-[2px] h-full bg-gradient-to-b from-[#FFD587]/50 via-[#FF4D52]/30 to-[#9D2F6A]/30"></div>
+                <p className="pl-4 text-lg font-['Blinker']">{selectedEvent.description}</p>
+              </div>
+
+              {/* Footer decoration */}
+              <div className="mt-6 text-right">
+                <div className="inline-block">
+                  <div className="flex items-center justify-end gap-2">
+                    <span className="text-[#FFD587]/50 text-xs font-['Blinker']">
+                      {selectedEvent.day.replace(" ", "_")}
+                    </span>
+                    <div className="h-[1px] w-4 bg-gradient-to-l from-transparent to-[#FFD587]/50"></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -250,15 +282,17 @@ const NightEvents = () => {
         </motion.div>
       </AnimatePresence>
 
-      {/* Tech grid decoration */}
+      {/* Blueprint grid decoration matching team page */}
       <div
-        className="absolute bottom-0 right-0 w-1/3 h-24 opacity-10 pointer-events-none"
+        className="absolute bottom-0 right-0 w-1/3 h-24 opacity-5 pointer-events-none"
         style={{
-          backgroundSize: "20px 20px",
           backgroundImage: `
-              linear-gradient(to right, rgba(77, 144, 255, 0.3) 1px, transparent 1px),
-              linear-gradient(to bottom, rgba(77, 144, 255, 0.3) 1px, transparent 1px)
-            `,
+            linear-gradient(rgba(255,213,133,0.4) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,213,133,0.4) 1px, transparent 1px),
+            linear-gradient(rgba(145,42,105,0.2) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(145,42,105,0.2) 1px, transparent 1px)
+          `,
+          backgroundSize: '20px 20px, 20px 20px, 40px 40px, 40px 40px'
         }}
       ></div>
     </div>
