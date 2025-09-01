@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 
 
 export default function EventsPage() {
-  // redirect("/hackquest");
+  redirect("/hackquest");
 
   return (
     <RouteLayout>
