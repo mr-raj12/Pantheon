@@ -33,8 +33,7 @@ export async function POST(req) {
         { status: 403 }
       );
     }
-    console.log("Leader verified:", leader.userId);
-
+   
     // check membership of target user
     const member = await prisma.teamMember.findUnique({
       where: { userId_teamId: { userId, teamId } },
@@ -65,9 +64,8 @@ export async function POST(req) {
       { status: 200 }
     );
   } catch (err) {
-    console.error("Error removing member:", err);
     return NextResponse.json(
-      { error: "Internal server error" },
+      { error: "Internal server error", details: err },
       { status: 500 }
     );
   }

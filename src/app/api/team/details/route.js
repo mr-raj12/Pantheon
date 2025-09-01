@@ -74,9 +74,8 @@ export async function POST(req) {
       { status: 200 }
     );
   } catch (err) {
-    console.error("Error fetching team:", err);
     return NextResponse.json(
-      { error: "Internal server error" },
+      { error: "Internal server error", details: err },
       { status: 500 }
     );
   }

@@ -22,7 +22,6 @@ export const byUserTeam = async ( payload: any): Promise<any> => {
       return { team: null };
     }
 
-    console.log("Team details:", response.data);
     return response.data;
   } catch (error: any) {
     if (error.response?.status === 401) {

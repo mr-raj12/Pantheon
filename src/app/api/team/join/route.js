@@ -35,7 +35,7 @@ export async function POST(req) {
     }
 
     // enforce max team size
-    const MAX_TEAM_SIZE = 5;
+    const MAX_TEAM_SIZE = 8;
     if (team.members.length >= MAX_TEAM_SIZE) {
       return NextResponse.json(
         { error: `Team is already full. Max ${MAX_TEAM_SIZE} members allowed` },
@@ -68,9 +68,8 @@ export async function POST(req) {
       { status: 200 }
     );
   } catch (err) {
-    console.error("Error joining team:", err);
     return NextResponse.json(
-      { error: "Internal server error" },
+      { error: "Internal server error", details: err },
       { status: 500 }
     );
   }
