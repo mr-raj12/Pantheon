@@ -54,7 +54,12 @@ export async function POST(req) {
       },
       include: {
         user: true,
-        team: { include: { members: true, events: { include: { event: true } } } },
+        team: { 
+          include: { 
+            members: { include: { user: true } }, 
+            events: { include: { event: true } } 
+          } 
+        },
       },
     });
 

@@ -41,6 +41,7 @@ export async function POST(req) {
     // normalize members output
     const members = membership.team.members.map((m) => ({
       id: m.id,
+      userId: m.userId,
       contact: m.contact,
       role: m.role,
       isLeader: m.role === "LEADER",
@@ -54,7 +55,6 @@ export async function POST(req) {
       { status: 200 }
     );
   } catch (err) {
-    console.error("Get my team error:", err);
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }

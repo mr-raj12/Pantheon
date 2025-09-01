@@ -26,6 +26,7 @@ export default function TeamPage() {
   const [copied, setCopied] = useState(false)
   const [showTermsPopup, setShowTermsPopup] = useState(false)
   const [acceptedTerms, setAcceptedTerms] = useState(false)
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
   
   // Form states
   const [teamName, setTeamName] = useState('')
@@ -50,11 +51,8 @@ export default function TeamPage() {
       return;
     }
     setIsInitialLoad(true);
-    toast.loading("Checking team status...");
     try {
-      console.log("Fetching team data for user:", session.user.id);
       const teamData = await byUserTeam({ userId: session.user.id });
-      console.log("Received team data:", teamData);
       setUserTeam(teamData?.team);
       toast.dismiss();
       // Only show success toast if user has a team
@@ -64,7 +62,6 @@ export default function TeamPage() {
         toast.success("Ready to create or join a team!");
       }
     } catch (error) {
-      console.error("Error fetching user team:", error);
       toast.dismiss();
       toast.error("Failed to fetch team details.");
     } finally {
@@ -76,11 +73,37 @@ export default function TeamPage() {
     fetchUserTeam();
   }, [session?.user?.id]);
 
+  // Validation functions to minimize DB calls
+  const validateTeamName = (teamName: string): string | null => {
+    if (!teamName.trim()) return "Team name is required.";
+    if (teamName.trim().length < 3) return "Team name must be at least 3 characters long.";
+    if (teamName.trim().length > 50) return "Team name must be less than 50 characters.";
+    if (!/^[a-zA-Z0-9\s\-_]+$/.test(teamName.trim())) return "Team name can only contain letters, numbers, spaces, hyphens, and underscores.";
+    return null;
+  };
+
+  const validateTeamCode = (teamCode: string): string | null => {
+    if (!teamCode.trim()) return "Team ID is required.";
+    // Team codes are 6-character UUIDs (alphanumeric)
+    if (!/^[a-zA-Z0-9]{6}$/.test(teamCode.trim())) return "Team ID must be exactly 6 alphanumeric characters.";
+    return null;
+  };
+
+  const validateMobile = (mobile: string): string | null => {
+    if (!mobile.trim()) return "Mobile number is required.";
+    // Indian mobile number format: 10 digits starting with 6-9
+    if (!/^[6-9]\d{9}$/.test(mobile.trim())) return "Please enter a valid 10-digit Indian mobile number.";
+    return null;
+  };
+
   const handleCreateTeam = async (data: { teamName: string; leaderMobile: string }) => {
     if (!userId) return toast.error("You must be logged in to create a team.");
-    if (!data.teamName.trim() || !data.leaderMobile.trim()) {
-      return toast.error("Team name and leader mobile are required.");
-    }
+    
+    const teamNameError = validateTeamName(data.teamName);
+    if (teamNameError) return toast.error(teamNameError);
+    
+    const mobileError = validateMobile(data.leaderMobile);
+    if (mobileError) return toast.error(mobileError);
 
     setIsLoading(true);
     toast.loading("Creating your team...");
@@ -93,7 +116,6 @@ export default function TeamPage() {
       };
 
       const resp = await createTeam(newTeam);
-      console.log(resp);
 
       toast.dismiss();
       toast.success("🎉 Team created successfully! Welcome to Pantheon!");
@@ -103,7 +125,6 @@ export default function TeamPage() {
       }, 500);
       
     } catch (error: any) {
-      console.error("Error creating team:", error);
       toast.dismiss();
       toast.error(error?.message || "Failed to create team.");
     } finally {
@@ -113,9 +134,12 @@ export default function TeamPage() {
 
   const handleJoinTeam = async (data: { teamId: string; memberMobile: string }) => {
     if (!userId) return toast.error("You must be logged in to join a team.");
-    if (!data.teamId.trim() || !data.memberMobile.trim()) {
-      return toast.error("Team ID and mobile number are required.");
-    }
+    
+    const teamCodeError = validateTeamCode(data.teamId);
+    if (teamCodeError) return toast.error(teamCodeError);
+    
+    const mobileError = validateMobile(data.memberMobile);
+    if (mobileError) return toast.error(mobileError);
 
     setIsLoading(true);
     toast.loading("Joining team...");
@@ -128,7 +152,6 @@ export default function TeamPage() {
       };
 
       const resp = await joinTeam(joinNewTeam);
-      console.log(resp);
 
       toast.dismiss();
       toast.success("🚀 Successfully joined the team!");
@@ -139,7 +162,6 @@ export default function TeamPage() {
       }, 500);
       
     } catch (error: any) {
-      console.error("Error joining team:", error);
       toast.dismiss();
       toast.error(error?.message || "Failed to join team.");
     } finally {
@@ -159,7 +181,6 @@ export default function TeamPage() {
         requesterId: userId,
       });
 
-      console.log(resp);
       toast.dismiss();
       toast.success("Member removed successfully!");
       
@@ -167,7 +188,6 @@ export default function TeamPage() {
       setUserTeam(updatedTeamData?.team);
       
     } catch (error: any) {
-      console.error("Error removing member:", error);
       toast.dismiss();
       toast.error(error?.message || "Failed to remove member.");
     } finally {
@@ -178,8 +198,13 @@ export default function TeamPage() {
   const handleDeleteTeam = async () => {
     if (!userId) return toast.error("Login required.");
     if (!userTeam?.id) return toast.error("No team found to delete.");
-    if (!confirm("Are you sure you want to delete the team?")) return;
+    
+    // Show custom confirmation modal instead of browser confirm
+    setShowDeleteConfirm(true);
+  };
 
+  const confirmDeleteTeam = async () => {
+    setShowDeleteConfirm(false);
     setTeamActionLoading('delete');
     toast.loading("Deleting team...");
     try {
@@ -188,7 +213,6 @@ export default function TeamPage() {
         requesterId: userId,
       });
 
-      console.log(resp);
       toast.dismiss();
       toast.success("Team deleted successfully!");
       
@@ -198,7 +222,6 @@ export default function TeamPage() {
       }, 500);
       
     } catch (error: any) {
-      console.error("Error deleting team:", error);
       toast.dismiss();
       toast.error(error?.message || "Failed to delete team.");
     } finally {
@@ -215,11 +238,9 @@ export default function TeamPage() {
     try {
       const resp = await leaveTeam({ userId });
       if (resp.error) {
-        console.error("Error leaving team:", resp.error);
         toast.dismiss();
         return toast.error(resp.error.message || "Failed to leave team.");
       }
-      console.log(resp);
 
       toast.dismiss();
       toast.success("Left team successfully!");
@@ -230,7 +251,6 @@ export default function TeamPage() {
       }, 500);
       
     } catch (error: any) {
-      console.error("Error leaving team:", error);
       toast.dismiss();
       toast.error(error?.message || "Failed to leave team.");
     } finally {
@@ -251,7 +271,6 @@ export default function TeamPage() {
         newLeaderId,
       });
 
-      console.log(resp);
       toast.dismiss();
       toast.success("Leadership transferred successfully!");
       
@@ -259,7 +278,6 @@ export default function TeamPage() {
       setUserTeam(updatedTeamData?.team);
       
     } catch (error: any) {
-      console.error("Error transferring leadership:", error);
       toast.dismiss();
       toast.error(error?.message || "Failed to transfer leadership.");
     } finally {
@@ -511,6 +529,49 @@ export default function TeamPage() {
             </div>
           </div>
         )}
+
+        {/* Delete Team Confirmation Modal */}
+        {showDeleteConfirm && (
+          <div className="fixed inset-0 flex items-center justify-center bg-black/70 z-[2000]">
+            <div className="bg-slate-900 text-slate-200 rounded-lg shadow-lg w-[90%] max-w-md p-6 relative">
+              {/* Close Button */}
+              <button
+                onClick={() => setShowDeleteConfirm(false)}
+                className="absolute top-2 right-2 text-slate-400 hover:text-white text-lg"
+              >
+                ✕
+              </button>
+
+              <h2 className="text-lg font-bold mb-4 text-red-400">Delete Team</h2>
+              <p className="text-sm mb-4">
+                Are you sure you want to delete your team? All team data will be permanently removed.
+              </p>
+
+              {userTeam?.members?.length > 1 && (
+                <p className="text-yellow-400 text-sm mb-4">
+                  ⚠️ Remove all members first or transfer leadership before deleting.
+                </p>
+              )}
+
+              {/* Action Buttons */}
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setShowDeleteConfirm(false)}
+                  className="flex-1 py-2 rounded-md font-semibold transition bg-slate-700 text-slate-200 hover:bg-slate-600"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={confirmDeleteTeam}
+                  disabled={teamActionLoading === 'delete'}
+                  className="flex-1 py-2 rounded-md font-semibold transition bg-red-600 text-white hover:bg-red-700 disabled:bg-slate-700 disabled:text-slate-500 disabled:cursor-not-allowed"
+                >
+                  {teamActionLoading === 'delete' ? 'Deleting...' : 'Delete Team'}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </RouteLayout>
   )
@@ -538,7 +599,8 @@ function TeamDetailsSection({
   copyTeamCode: () => void;
   copied: boolean;
 }) {
-  const isLeader = team?.leaderId === userId;
+  const currentUserMember = userId ? team?.members?.find((member: any) => member.userId === userId) : null;
+  const isLeader = currentUserMember?.role === 'LEADER';
   
   return (
     <motion.div
@@ -549,8 +611,7 @@ function TeamDetailsSection({
       {/* Team Header */}
       <div className="text-center border-b border-[#FFD587]/20 pb-6">
         <div className="flex items-center justify-center gap-4 mb-4">
-          <Crown className="w-8 h-8 text-[#FFD587]" />
-          <h2 className="text-3xl font-['BlinkerB'] text-transparent bg-clip-text"
+          <h1 className="text-4xl font-['BlinkerB'] text-transparent bg-clip-text"
             style={{
               background: 'radial-gradient(circle at center, #FFD587 0%, #9D2F6A 100%)',
               WebkitBackgroundClip: 'text',
@@ -558,7 +619,7 @@ function TeamDetailsSection({
             }}
           >
             {team?.name || "UNNAMED SQUAD"}
-          </h2>
+          </h1>
         </div>
         <div className="flex items-center justify-center gap-2 text-[#F6F1E2]/60 font-mono">
           <span>Team ID:</span>
@@ -584,7 +645,13 @@ function TeamDetailsSection({
         </h3>
         
         <div className="grid gap-3">
-          {team?.members?.map((member: any, index: number) => (
+          {team?.members?.sort((a: any, b: any) => {
+            // Leader always comes first
+            if (a.role === 'LEADER' && b.role !== 'LEADER') return -1;
+            if (b.role === 'LEADER' && a.role !== 'LEADER') return 1;
+            // For non-leaders, maintain original order
+            return 0;
+          })?.map((member: any, index: number) => (
             <motion.div
               key={member.id}
               initial={{ opacity: 0, x: -20 }}
@@ -593,27 +660,29 @@ function TeamDetailsSection({
               className="flex items-center justify-between p-4 border border-[#FFD587]/10 rounded-lg backdrop-blur-sm hover:border-[#FFD587]/30 transition-all duration-300"
               style={{
                 background: 'radial-gradient(circle at center, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%)',
-                boxShadow: member.id === team?.leaderId ? '0 0 20px rgba(255,213,133,0.1)' : 'none'
+                boxShadow: member.role === 'LEADER' ? '0 0 20px rgba(255,213,133,0.1)' : 'none'
               }}
             >
               <div className="flex items-center gap-3">
-                {member.id === team?.leaderId && (
+                {member.role === 'LEADER' && (
                   <Crown className="w-5 h-5 text-[#FFD587] animate-pulse" />
                 )}
                 <div>
-                  <p className="font-semibold text-[#F6F1E2] font-['Blinker']">{member.name}</p>
+                  <p className="font-semibold text-[#F6F1E2] font-['Blinker']">
+                    {member.user?.name || member.memberName}
+                  </p>
                   <p className="text-sm text-[#F6F1E2]/60 font-mono">{member.contact}</p>
-                  {member.id === team?.leaderId && (
+                  {member.role === 'LEADER' && (
                     <span className="text-xs text-[#FFD587] font-['Blinker'] font-bold">TEAM LEADER</span>
                   )}
                 </div>
               </div>
               
-              {isLeader && member.id !== userId && (
+              {isLeader && member.userId !== userId && (
                 <div className="flex gap-2">
                   <motion.button
-                    onClick={() => onMakeLeader(member.id)}
-                    disabled={teamActionLoading === `transfer-${member.id}`}
+                    onClick={() => onMakeLeader(member.userId)}
+                    disabled={teamActionLoading === `transfer-${member.userId}`}
                     className="p-2 text-[#FFD587] hover:bg-[#FFD587]/10 rounded-lg transition-colors disabled:opacity-50 border border-[#FFD587]/20"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -622,8 +691,8 @@ function TeamDetailsSection({
                     <Crown className="w-4 h-4" />
                   </motion.button>
                   <motion.button
-                    onClick={() => onRemoveMember(team.id, member.id)}
-                    disabled={teamActionLoading === `remove-${member.id}`}
+                    onClick={() => onRemoveMember(team.id, member.userId)}
+                    disabled={teamActionLoading === `remove-${member.userId}`}
                     className="p-2 text-red-400 hover:bg-red-400/10 rounded-lg transition-colors disabled:opacity-50 border border-red-400/20"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}

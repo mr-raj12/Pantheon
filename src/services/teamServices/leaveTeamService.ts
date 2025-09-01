@@ -13,11 +13,8 @@ export const leaveTeam = async ( payload: any): Promise<any> => {
       }
     );
 
-    console.log("Response:", response.data);
     return response.data;
   } catch (error: any) {
-    console.error("Failed to leave team:", error);
-
     if (error.response?.status === 401) {
       throw new Error("Unauthorized - Please login again");
     }

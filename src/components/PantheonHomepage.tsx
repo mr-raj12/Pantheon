@@ -355,7 +355,6 @@ export default function PantheonHomepage({ className = '' }: PantheonHomepagePro
     };
 
     } catch (error) {
-      console.error('GSAP Animation Error:', error);
       setError('Animation failed to load');
     }
   }, [isLoading, error]);
