@@ -64,8 +64,8 @@ const Timeline: React.FC = () => {
             style={{
               left: `${(index * 15) % 85}%`,
               top: `${(index * 20) % 80}%`,
-              width: '200px',
-              height: '150px',
+              width: '300px',
+              height: '250px',
               backgroundImage: `url(${image})`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
@@ -105,7 +105,7 @@ const Timeline: React.FC = () => {
       {/* Original Airplane Animation Iframe */}
       <div className="relative z-10">
         <iframe
-          src="/timeline-aeroplane/index.html"
+          src="/event-timeline/index.html"
           className="w-full h-screen border-0"
           title="Pantheon Timeline - Airplane Animation"
           loading="lazy"
