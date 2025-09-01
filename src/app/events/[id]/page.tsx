@@ -156,333 +156,382 @@ export default function EventDetailPage() {
 
   return (
     <RouteLayout>
-      <ScrollProgress /> {/* Scroll progress indicator */}
+      <ScrollProgress />
       <div
         ref={containerRef}
-        className="min-h-screen bg-gradient-to-br from-[#101625] via-[#1B1828] to-[#111117] text-[#F6F1E2] p-6 flex justify-center py-20 relative overflow-hidden"
-      >
-        {/* Tech grid overlay */}
-        <div
-          className="absolute inset-0 opacity-[0.03] pointer-events-none"
-          style={{
-            backgroundSize: "30px 30px",
-            backgroundImage: `
-            linear-gradient(to right, rgba(77, 144, 255, 0.1) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(77, 144, 255, 0.1) 1px, transparent 1px)
+        className="min-h-screen relative overflow-hidden text-[#F6F1E2] p-6 flex justify-center py-20"
+        style={{
+          background: `
+            radial-gradient(circle at 20% 30%, 
+              rgba(255,213,133,0.12) 0%, 
+              rgba(247,77,82,0.08) 35%, 
+              rgba(145,42,105,0.1) 70%, 
+              rgba(32,31,66,1) 100%)
           `,
+        }}
+      >
+        {/* Pantheon Background Logo */}
+        <div 
+          className="absolute inset-0 opacity-5 bg-no-repeat bg-center"
+          style={{
+            backgroundImage: "url('/pantheon/pantheon_Emblem_White.png')",
+            backgroundSize: "800px",
           }}
         />
-
-        {/* Circuit paths */}
-        <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden opacity-20">
-          <div className="absolute top-[15%] right-[5%] w-[200px] h-[1px] bg-gradient-to-r from-transparent via-[#4D90FF] to-transparent"></div>
-          <div className="absolute top-[25%] left-[10%] w-[1px] h-[150px] bg-gradient-to-b from-transparent via-[#4D90FF] to-transparent"></div>
-          <div className="absolute bottom-[20%] right-[15%] w-[100px] h-[1px] bg-gradient-to-r from-transparent via-[#9D2F6A] to-transparent"></div>
+        
+        {/* Blueprint Grid Overlay */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="w-full h-full" style={{
+            backgroundImage: `
+              linear-gradient(rgba(255,213,133,0.4) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(255,213,133,0.4) 1px, transparent 1px),
+              linear-gradient(rgba(145,42,105,0.2) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(145,42,105,0.2) 1px, transparent 1px)
+            `,
+            backgroundSize: '60px 60px, 60px 60px, 120px 120px, 120px 120px'
+          }} />
         </div>
+
+        {/* Floating Orbs */}
+        <motion.div
+          className="absolute top-20 left-[10%] w-32 h-32 rounded-full blur-xl opacity-30"
+          style={{
+            background: 'radial-gradient(circle, #FFD587 0%, transparent 70%)'
+          }}
+          animate={{
+            y: [-20, 20, -20],
+            x: [-10, 10, -10],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+        <motion.div
+          className="absolute top-40 right-[15%] w-24 h-24 rounded-full blur-xl opacity-25"
+          style={{
+            background: 'radial-gradient(circle, #9D2F6A 0%, transparent 70%)'
+          }}
+          animate={{
+            y: [20, -20, 20],
+            x: [10, -10, 10],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 1
+          }}
+        />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="max-w-4xl w-full bg-[#0C111E]/80 backdrop-blur-xl p-8 rounded-2xl border border-[#4D90FF]/20 flex flex-col gap-8 relative"
+          className="max-w-4xl w-full relative backdrop-blur-xl bg-black/30 border border-[#FFD587]/20 rounded-2xl overflow-hidden shadow-2xl"
+          style={{
+            boxShadow: `
+              0 0 60px rgba(255,213,133,0.1),
+              0 0 120px rgba(145,42,105,0.05),
+              inset 0 1px 0 rgba(255,213,133,0.1)
+            `,
+          }}
         >
-          {/* Tech frame corners */}
-          <div className="absolute top-0 left-0 w-[20px] h-[1px] bg-[#4D90FF]/70"></div>
-          <div className="absolute top-0 left-0 h-[20px] w-[1px] bg-[#4D90FF]/70"></div>
-          <div className="absolute bottom-0 right-0 w-[20px] h-[1px] bg-[#4D90FF]/70"></div>
-          <div className="absolute bottom-0 right-0 h-[20px] w-[1px] bg-[#4D90FF]/70"></div>
+          {/* Corner Decorations */}
+          <div className="absolute top-4 left-4 w-8 h-8 border-l-2 border-t-2 border-[#FFD587]/60" />
+          <div className="absolute top-4 right-4 w-8 h-8 border-r-2 border-t-2 border-[#9D2F6A]/60" />
+          <div className="absolute bottom-4 left-4 w-8 h-8 border-l-2 border-b-2 border-[#FFD587]/60" />
+          <div className="absolute bottom-4 right-4 w-8 h-8 border-r-2 border-b-2 border-[#9D2F6A]/60" />
 
-          {/* Close Button */}
-          <motion.div
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            className="self-end p-2 cursor-pointer text-[#4D90FF] hover:text-[#4D90FF]/80 transition-colors"
-            onClick={() => router.push("/events")}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-6 h-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          </motion.div>
-
-          {/* Tech-themed header */}
-          <div className="mb-4 relative">
-            <div className="inline-block">
-              <div className="flex items-center justify-start gap-2 mb-1">
-                <div className="h-[1px] w-6 bg-gradient-to-r from-transparent to-[#4D90FF]"></div>
-                <span className="text-[#4D90FF] text-sm font-mono tracking-wider">
-                  EVENT_DETAILS
-                </span>
-              </div>
-            </div>
-
-            <div
-              ref={circuitLineRef}
-              className="h-[1px] bg-gradient-to-r from-[#4D90FF] via-[#9D2F6A] to-[#4D90FF]/20 w-full mb-6 mt-1"
-            ></div>
-          </div>
-
-          {/* Upper Side */}
-          <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
-            {/* Left: Image */}
+          <div className="p-8 flex flex-col gap-8">
+            {/* Close Button */}
             <motion.div
-              ref={imageRef}
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="relative w-80 h-96 rounded-xl overflow-hidden border border-[#4D90FF]/20 group bg-[#080D16]"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              className="self-end p-2 cursor-pointer text-[#FFD587] hover:text-[#FFD587]/80 transition-colors"
+              onClick={() => router.push("/events")}
             >
-              <Image
-                src={event.imgURL}
-                alt={event.name}
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#101625] via-transparent opacity-60" />
-
-              {/* Tech frame */}
-              <div className="absolute top-0 left-0 w-[15px] h-[1px] bg-[#4D90FF]/70"></div>
-              <div className="absolute top-0 left-0 h-[15px] w-[1px] bg-[#4D90FF]/70"></div>
-              <div className="absolute bottom-0 right-0 w-[15px] h-[1px] bg-[#4D90FF]/70"></div>
-              <div className="absolute bottom-0 right-0 h-[15px] w-[1px] bg-[#4D90FF]/70"></div>
-            </motion.div>
-
-            {/* Right: Content */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="flex-1 space-y-6"
-            >
-              <div>
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="h-[1px] w-12 bg-gradient-to-r from-[#4D90FF] to-transparent"></div>
-                  <span className="text-[#4D90FF]/70 text-xs font-mono">
-                    #{event.id}
-                  </span>
-                </div>
-                <h1 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#4D90FF] to-[#9D2F6A]">
-                  {event.name}
-                </h1>
-              </div>
-
-              <div className="grid gap-4 text-[#F6F1E2]/70">
-                <div className="flex items-center gap-3 bg-[#080D16]/80 p-3 rounded-lg backdrop-blur-sm border border-[#4D90FF]/10">
-                  <Calendar className="w-5 h-5 text-[#4D90FF]" />
-                  <span className="font-mono">
-                    Club: <span className="text-[#F6F1E2]">{event.club}</span>
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 bg-[#080D16]/80 p-3 rounded-lg backdrop-blur-sm border border-[#4D90FF]/10">
-                  <Star className="w-5 h-5 text-[#4D90FF]" />
-                  <span className="font-mono">
-                    Category:{" "}
-                    <span className="text-[#F6F1E2]">{event.category}</span>
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 bg-[#080D16]/80 p-3 rounded-lg backdrop-blur-sm border border-[#4D90FF]/10">
-                  <MapPin className="w-5 h-5 text-[#4D90FF]" />
-                  <span className="font-mono">
-                    Venue: <span className="text-[#F6F1E2]">{event.venue}</span>
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 bg-[#080D16]/80 p-3 rounded-lg backdrop-blur-sm border border-[#4D90FF]/10">
-                  <Clock className="w-5 h-5 text-[#4D90FF]" />
-                  <span className="font-mono">
-                    Time: <span className="text-[#F6F1E2]">{event.time}</span>
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 bg-[#080D16]/80 p-3 rounded-lg backdrop-blur-sm border border-[#4D90FF]/10">
-                  <Cpu className="w-5 h-5 text-[#4D90FF]" />
-                  <span className="font-mono">
-                    Day: <span className="text-[#F6F1E2]">{event.day}</span>
-                  </span>
-                </div>
-              </div>
-
-              {/* Register Button */}
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="w-full px-6 py-4 bg-gradient-to-r from-[#4D90FF] to-[#9D2F6A] text-[#F6F1E2] font-mono tracking-wide rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-[#4D90FF]/20 border border-[#4D90FF]/20 mt-4"
-                onClick={() => {
-                  // Handle registration logic here
-                }}
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-6 h-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
               >
-                {"// REGISTER_NOW"}
-              </motion.button>
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
             </motion.div>
-          </div>
 
-          {/* Bottom Side */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="space-y-10"
-          >
-            {/* Prize */}
-            {event.prize && (
-              <div className="p-6 rounded-xl bg-gradient-to-br from-[#4D90FF]/5 to-transparent border border-[#4D90FF]/20 relative">
-                <div className="absolute top-0 left-0 w-[15px] h-[1px] bg-[#4D90FF]/70"></div>
-                <div className="absolute top-0 left-0 h-[15px] w-[1px] bg-[#4D90FF]/70"></div>
-
-                <div className="flex items-center gap-2 mb-3">
-                  <Award className="w-5 h-5 text-[#4D90FF]" />
-                  <h3 className="text-2xl font-mono text-[#4D90FF]">
-                    Prize Pool
-                  </h3>
+            {/* Header */}
+            <div className="mb-4 relative">
+              <div className="inline-block">
+                <div className="flex items-center justify-start gap-2 mb-1">
+                  <div className="h-[1px] w-6 bg-gradient-to-r from-transparent to-[#FFD587]"></div>
+                  <span className="text-[#FFD587] text-sm font-['Blinker'] tracking-wider">
+                    EVENT DETAILS
+                  </span>
                 </div>
-                <p className="text-xl text-[#F6F1E2]/70 ml-7">{event.prize}</p>
               </div>
-            )}
 
-            {/* Description */}
-            <div className="p-6 rounded-xl bg-[#080D16]/80 backdrop-blur-sm border border-[#4D90FF]/10 relative">
-              <div className="absolute top-0 left-0 w-[15px] h-[1px] bg-[#4D90FF]/70"></div>
-              <div className="absolute top-0 left-0 h-[15px] w-[1px] bg-[#4D90FF]/70"></div>
-
-              <div className="flex items-center gap-2 mb-4">
-                <Code className="w-5 h-5 text-[#4D90FF]" />
-                <h3 className="text-2xl font-mono text-[#4D90FF]">
-                  About the Event
-                </h3>
-              </div>
-              <div className="relative">
-                <div className="absolute left-0 top-0 w-[2px] h-full bg-gradient-to-b from-[#4D90FF]/50 via-[#9D2F6A]/30 to-transparent"></div>
-                <p className="text-lg text-[#F6F1E2]/90 whitespace-pre-line leading-relaxed ml-7">
-                  {event.description}
-                </p>
-              </div>
+              <div
+                ref={circuitLineRef}
+                className="h-[1px] bg-gradient-to-r from-[#FFD587] via-[#FF4D52] to-[#9D2F6A]/50 w-full mb-6 mt-1"
+              ></div>
             </div>
 
-            {/* Rules */}
-            {event.rules && event.rules.length > 0 && (
-              <div className="p-6 rounded-xl bg-[#080D16]/80 backdrop-blur-sm border border-[#4D90FF]/10 relative">
-                <div className="absolute top-0 left-0 w-[15px] h-[1px] bg-[#4D90FF]/70"></div>
-                <div className="absolute top-0 left-0 h-[15px] w-[1px] bg-[#4D90FF]/70"></div>
+            {/* Upper Side */}
+            <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
+              {/* Left: Image */}
+              <motion.div
+                ref={imageRef}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="relative w-80 h-96 rounded-xl overflow-hidden border border-[#FFD587]/20 group bg-black/40"
+              >
+                <Image
+                  src={event.imgURL}
+                  alt={event.name}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-60" />
+
+                {/* Corner decorations for image */}
+                <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-[#FFD587]/60" />
+                <div className="absolute top-2 right-2 w-4 h-4 border-r-2 border-t-2 border-[#9D2F6A]/60" />
+                <div className="absolute bottom-2 left-2 w-4 h-4 border-l-2 border-b-2 border-[#FFD587]/60" />
+                <div className="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-[#9D2F6A]/60" />
+              </motion.div>
+
+              {/* Right: Content */}
+              <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="flex-1 space-y-6"
+              >
+                <div>
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="h-[1px] w-12 bg-gradient-to-r from-[#FFD587] to-transparent"></div>
+                  </div>
+                  <h1 
+                    className="text-3xl md:text-4xl font-['pricedown'] text-transparent bg-clip-text tracking-wider"
+                    style={{
+                      background: 'linear-gradient(135deg, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)',
+                      WebkitBackgroundClip: 'text',
+                      backgroundClip: 'text'
+                    }}
+                  >
+                    {event.name}
+                  </h1>
+                </div>
+
+                <div className="grid gap-4 text-[#F6F1E2]/70">
+                  <div className="flex items-center gap-3 bg-black/40 p-3 rounded-lg backdrop-blur-sm border border-[#FFD587]/10">
+                    <Calendar className="w-5 h-5 text-[#FFD587]" />
+                    <span className="font-['Blinker']">
+                      Club: <span className="text-[#F6F1E2]">{event.club}</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-3 bg-black/40 p-3 rounded-lg backdrop-blur-sm border border-[#FFD587]/10">
+                    <Star className="w-5 h-5 text-[#FFD587]" />
+                    <span className="font-['Blinker']">
+                      Category:{" "}
+                      <span className="text-[#F6F1E2]">{event.category}</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-3 bg-black/40 p-3 rounded-lg backdrop-blur-sm border border-[#FFD587]/10">
+                    <MapPin className="w-5 h-5 text-[#FFD587]" />
+                    <span className="font-['Blinker']">
+                      Venue: <span className="text-[#F6F1E2]">{event.venue}</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-3 bg-black/40 p-3 rounded-lg backdrop-blur-sm border border-[#FFD587]/10">
+                    <Clock className="w-5 h-5 text-[#FFD587]" />
+                    <span className="font-['Blinker']">
+                      Time: <span className="text-[#F6F1E2]">{event.time}</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-3 bg-black/40 p-3 rounded-lg backdrop-blur-sm border border-[#FFD587]/10">
+                    <Cpu className="w-5 h-5 text-[#FFD587]" />
+                    <span className="font-['Blinker']">
+                      Day: <span className="text-[#F6F1E2]">{event.day}</span>
+                    </span>
+                  </div>
+                </div>
+
+                {/* Register Button */}
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full px-6 py-4 font-['Blinker'] tracking-wide rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-[#FFD587]/20 border border-[#FFD587]/20 mt-4 text-[#F6F1E2]"
+                  style={{
+                    background: 'linear-gradient(135deg, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)',
+                  }}
+                  onClick={() => {
+                    // Handle registration logic here
+                  }}
+                >
+                  REGISTER NOW
+                </motion.button>
+              </motion.div>
+            </div>
+
+            {/* Bottom Side */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="space-y-10"
+            >
+              {/* Prize */}
+              {event.prize && (
+                <div className="p-6 rounded-xl bg-black/40 backdrop-blur-sm border border-[#FFD587]/20 relative">
+                  <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-[#FFD587]/60" />
+                  <div className="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-[#9D2F6A]/60" />
+
+                  <div className="flex items-center gap-2 mb-3">
+                    <Award className="w-5 h-5 text-[#FFD587]" />
+                    <h3 className="text-2xl font-['Blinker'] text-[#FFD587]">
+                      Prize Pool
+                    </h3>
+                  </div>
+                  <p className="text-xl text-[#F6F1E2]/70 font-['Blinker'] ml-7">{event.prize}</p>
+                </div>
+              )}
+
+              {/* Description */}
+              <div className="p-6 rounded-xl bg-black/40 backdrop-blur-sm border border-[#FFD587]/10 relative">
+                <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-[#FFD587]/60" />
+                <div className="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-[#9D2F6A]/60" />
 
                 <div className="flex items-center gap-2 mb-4">
-                  <Terminal className="w-5 h-5 text-[#4D90FF]" />
-                  <h3 className="text-2xl font-mono text-[#4D90FF]">
-                    {"// RULES_AND_REGULATIONS"}
+                  <Code className="w-5 h-5 text-[#FFD587]" />
+                  <h3 className="text-2xl font-['Blinker'] text-[#FFD587]">
+                    About the Event
                   </h3>
                 </div>
-
-                <ul className="list-none space-y-4 ml-2">
-                  {event.rules.map((rule: string, index: number) => (
-                    <motion.li
-                      key={index}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.1 }}
-                      className="flex items-start gap-4 text-lg text-[#F6F1E2]/90"
-                    >
-                      <span className="text-[#4D90FF] font-mono w-6 text-right">
-                        {(index + 1).toString().padStart(2, "0")}.
-                      </span>
-                      <span>{rule}</span>
-                    </motion.li>
-                  ))}
-                </ul>
+                <div className="relative">
+                  <div className="absolute left-0 top-0 w-[2px] h-full bg-gradient-to-b from-[#FFD587]/50 via-[#FF4D52]/30 to-[#9D2F6A]/30"></div>
+                  <p className="text-lg text-[#F6F1E2]/90 font-['Blinker'] whitespace-pre-line leading-relaxed ml-7">
+                    {event.description}
+                  </p>
+                </div>
               </div>
-            )}
 
-            {/* Judgement Criteria */}
-            {event.judgement_criteria &&
-              event.judgement_criteria.length > 0 && (
-                <div className="p-6 rounded-xl bg-[#080D16]/80 backdrop-blur-sm border border-[#4D90FF]/10 relative">
-                  <div className="absolute top-0 left-0 w-[15px] h-[1px] bg-[#4D90FF]/70"></div>
-                  <div className="absolute top-0 left-0 h-[15px] w-[1px] bg-[#4D90FF]/70"></div>
+              {/* Rules */}
+              {event.rules && event.rules.length > 0 && (
+                <div className="p-6 rounded-xl bg-black/40 backdrop-blur-sm border border-[#FFD587]/10 relative">
+                  <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-[#FFD587]/60" />
+                  <div className="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-[#9D2F6A]/60" />
 
                   <div className="flex items-center gap-2 mb-4">
-                    <Award className="w-5 h-5 text-[#4D90FF]" />
-                    <h3 className="text-2xl font-mono text-[#4D90FF]">
-                      {"// JUDGEMENT_CRITERIA"}
+                    <Terminal className="w-5 h-5 text-[#FFD587]" />
+                    <h3 className="text-2xl font-['Blinker'] text-[#FFD587]">
+                      Rules and Regulations
                     </h3>
                   </div>
 
                   <ul className="list-none space-y-4 ml-2">
-                    {event.judgement_criteria.map(
-                      (criteria: string, index: number) => (
-                        <motion.li
-                          key={index}
-                          initial={{ opacity: 0, x: -20 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: index * 0.1 }}
-                          className="flex items-start gap-4 text-lg text-[#F6F1E2]/90"
-                        >
-                          <span className="text-[#4D90FF] font-mono w-6 text-right">
-                            {(index + 1).toString().padStart(2, "0")}.
-                          </span>
-                          <span>{criteria}</span>
-                        </motion.li>
-                      )
-                    )}
+                    {event.rules.map((rule: string, index: number) => (
+                      <motion.li
+                        key={index}
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: index * 0.1 }}
+                        className="flex items-start gap-4 text-lg text-[#F6F1E2]/90 font-['Blinker']"
+                      >
+                        <span className="text-[#FFD587] font-['Blinker'] w-6 text-right">
+                          {(index + 1).toString().padStart(2, "0")}.
+                        </span>
+                        <span>{rule}</span>
+                      </motion.li>
+                    ))}
                   </ul>
                 </div>
               )}
 
-            {/* Contact Information */}
-            {event.contact && event.contact.length > 0 && (
-              <div className="p-6 rounded-xl bg-[#080D16]/80 backdrop-blur-sm border border-[#4D90FF]/10 relative">
-                <div className="absolute top-0 left-0 w-[15px] h-[1px] bg-[#4D90FF]/70"></div>
-                <div className="absolute top-0 left-0 h-[15px] w-[1px] bg-[#4D90FF]/70"></div>
+              {/* Judgement Criteria */}
+              {event.judgement_criteria &&
+                event.judgement_criteria.length > 0 && (
+                  <div className="p-6 rounded-xl bg-black/40 backdrop-blur-sm border border-[#FFD587]/10 relative">
+                    <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-[#FFD587]/60" />
+                    <div className="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-[#9D2F6A]/60" />
 
-                <div className="flex items-center gap-2 mb-4">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="w-5 h-5 text-[#4D90FF]"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                    />
-                  </svg>
-                  <h3 className="text-2xl font-mono text-[#4D90FF]">
-                    {"// CONTACT_INFO"}
-                  </h3>
-                </div>
+                    <div className="flex items-center gap-2 mb-4">
+                      <Award className="w-5 h-5 text-[#FFD587]" />
+                      <h3 className="text-2xl font-['Blinker'] text-[#FFD587]">
+                        Judgement Criteria
+                      </h3>
+                    </div>
 
-                <ul className="space-y-3 ml-7">
-                  {event.contact.map((contact: string, index: number) => (
-                    <motion.li
-                      key={index}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.1 }}
-                      className="text-lg text-[#F6F1E2]/90 font-mono"
+                    <ul className="list-none space-y-4 ml-2">
+                      {event.judgement_criteria.map(
+                        (criteria: string, index: number) => (
+                          <motion.li
+                            key={index}
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: index * 0.1 }}
+                            className="flex items-start gap-4 text-lg text-[#F6F1E2]/90 font-['Blinker']"
+                          >
+                            <span className="text-[#FFD587] font-['Blinker'] w-6 text-right">
+                              {(index + 1).toString().padStart(2, "0")}.
+                            </span>
+                            <span>{criteria}</span>
+                          </motion.li>
+                        )
+                      )}
+                    </ul>
+                  </div>
+                )}
+
+              {/* Contact Information */}
+              {event.contact && event.contact.length > 0 && (
+                <div className="p-6 rounded-xl bg-black/40 backdrop-blur-sm border border-[#FFD587]/10 relative">
+                  <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-[#FFD587]/60" />
+                  <div className="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-[#9D2F6A]/60" />
+
+                  <div className="flex items-center gap-2 mb-4">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="w-5 h-5 text-[#FFD587]"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
                     >
-                      {contact}
-                    </motion.li>
-                  ))}
-                </ul>
-              </div>
-            )}
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                      />
+                    </svg>
+                    <h3 className="text-2xl font-['Blinker'] text-[#FFD587]">
+                      Contact Information
+                    </h3>
+                  </div>
 
-            {/* Tech grid decoration */}
-            <div
-              className="absolute bottom-6 right-6 w-1/4 h-24 opacity-10 pointer-events-none"
-              style={{
-                backgroundSize: "20px 20px",
-                backgroundImage: `
-                linear-gradient(to right, rgba(77, 144, 255, 0.3) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(77, 144, 255, 0.3) 1px, transparent 1px)
-              `,
-              }}
-            ></div>
-          </motion.div>
+                  <ul className="space-y-3 ml-7">
+                    {event.contact.map((contact: string, index: number) => (
+                      <motion.li
+                        key={index}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: index * 0.1 }}
+                        className="text-lg text-[#F6F1E2]/90 font-['Blinker']"
+                      >
+                        {contact}
+                      </motion.li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </motion.div>
+          </div>
         </motion.div>
       </div>
     </RouteLayout>
