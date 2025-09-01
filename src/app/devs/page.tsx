@@ -5,9 +5,6 @@ import Navigation from "@/components/Navigation/Navigation";
 import Footer from "@/components/Homepage/Footer";
 import { GraduationCap, Star, Linkedin, Instagram } from "lucide-react";
 import { useState, useEffect } from "react";
-import RouteLayout from "@/components/Layout/RouteLayout";
-import ComingSoonPageWithImage from "@/components/ComingSoon/ComingSoonPageWithImage";
-
 
 interface DevCardProps {
   image: string;
@@ -23,21 +20,14 @@ const Dev = [
   {
     image: "/galleryDevs/harsh.jpg",
     name: "Harsh Reddy",
-    description: "Tech Lead",
+    description: "Tech lead K22",
     instagram: "https://instagram.com/harsh03.bat",
     linkedin: "https://linkedin.com/in/harsh-reddy-2697b4317/",
   },
   {
-    image: "/galleryDevs/satyam.jpeg",
-    name: "Satyam Kumar",
-    description: "Tech team K23",
-    instagram: "https://www.instagram.com/kr_satyam01",
-    linkedin: "https://linkedin.com/in/satyam-kumar-34b9a2314/",
-  },
-  {
     image: "/galleryDevs/mrityunjay.webp",
     name: "Mrityunjay Raj",
-    description: "Tech team K23",
+    description: "Tech lead K23",
     instagram: "https://instagram.com/notmrityunjay/",
     linkedin: "https://linkedin.com/in/mrityunjay-raj-75808b1b6/",
   },
@@ -49,18 +39,25 @@ const Dev = [
     linkedin: "https://linkedin.com/in/rishavk1208/",
   },
   {
-    image: "/galleryDevs/vaibhav.jpeg",
-    name: "Vaibhav Singh",
-    description: "Tech team K23",
-    instagram: "https://instagram.com/vaibhavanand.singh",
-    linkedin: "https://linkedin.com/in/vaibhav-anand-singh-412604299/",
-  },
-  {
     image: "/galleryDevs/sarthak.jpeg",
     name: "Sarthak",
     description: "Tech team K23",
     instagram: "https://instagram.com/its_s.a.r.t.h.a.k/",
     linkedin: "https://linkedin.com/in/sarthak-shreshtha/",
+  },
+  {
+    image: "/galleryDevs/satyam.jpeg",
+    name: "Satyam Kumar",
+    description: "Tech team K23",
+    instagram: "https://www.instagram.com/kr_satyam01",
+    linkedin: "https://linkedin.com/in/satyam-kumar-34b9a2314/",
+  },
+  {
+    image: "/galleryDevs/vaibhav.jpeg",
+    name: "Vaibhav Singh",
+    description: "Tech team K23",
+    instagram: "https://instagram.com/vaibhavanand.singh",
+    linkedin: "https://linkedin.com/in/vaibhav-anand-singh-412604299/",
   },
   {
     image: "/galleryDevs/shaswat.webp",
@@ -134,7 +131,7 @@ function DevCard({
         <div
           className={`relative flex items-center justify-center transition-transform duration-300 ease-out ${
             isMobileHovered ? "-translate-y-6" : "translate-y-0"
-          } md:group-hover:-translate-y-6 md:translate-y-0`}
+          } md:group-hover:-translate-y-8 md:translate-y-0`}
         >
           <img
             src={rectangle}
@@ -284,18 +281,36 @@ export default function DevPage() {
       </div>
 
       {/* CARDS */}
-      <div className="flex flex-wrap justify-center gap-6 sm:gap-8 md:gap-10 lg:gap-8 xl:gap-6 mx-4 sm:mx-8 md:mx-12 lg:mx-16 xl:mx-20 mt-8 sm:mt-10 md:mt-12 mb-6 sm:mb-8 relative z-10">
-        {Dev.map((dev, idx) => (
-          <motion.div
-            key={idx}
-            className="w-[18rem] sm:w-[17rem] md:w-[18rem] lg:w-[17rem] xl:w-[16rem]"
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.1, duration: 0.6 }}
-          >
-            <DevCard {...dev} />
-          </motion.div>
-        ))}
+      <div className="mx-4 sm:mx-8 md:mx-12 lg:mx-16 xl:mx-20 mt-8 sm:mt-10 md:mt-12 mb-6 sm:mb-8 relative z-10">
+        {/* First 2 cards in center for desktop, normal flex for mobile */}
+        <div className="flex flex-wrap justify-center gap-6 sm:gap-8 md:gap-10 lg:gap-8 xl:gap-6 md:mb-8 lg:mb-10">
+          {Dev.slice(0, 2).map((dev, idx) => (
+            <motion.div
+              key={idx}
+              className="w-[18rem] sm:w-[17rem] md:w-[18rem] lg:w-[17rem] xl:w-[16rem]"
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.1, duration: 0.6 }}
+            >
+              <DevCard {...dev} />
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Remaining cards in regular flex-wrap layout */}
+        <div className="flex flex-wrap justify-center gap-6 sm:gap-8 md:gap-10 lg:gap-8 xl:gap-6">
+          {Dev.slice(2).map((dev, idx) => (
+            <motion.div
+              key={idx + 2}
+              className="w-[18rem] sm:w-[17rem] md:w-[18rem] lg:w-[17rem] xl:w-[16rem]"
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: (idx + 2) * 0.1, duration: 0.6 }}
+            >
+              <DevCard {...dev} />
+            </motion.div>
+          ))}
+        </div>
       </div>
 
       {/* Animations */}
