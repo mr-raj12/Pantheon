@@ -131,9 +131,8 @@ export async function POST(req) {
       { status: 200 }
     );
   } catch (err) {
-    console.error("Transfer leadership error:", err);
     return NextResponse.json(
-      { error: "Internal server error" },
+      { error: "Internal server error", details: err },
       { status: 500 }
     );
   }

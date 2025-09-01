@@ -29,7 +29,7 @@ export async function POST(req) {
     let teamCode;
     let exists = true;
     do {
-      teamCode = uuidv4().slice(0, 6); // e.g. "a1b2c3"
+      teamCode = uuidv4().slice(0, 6).toUpperCase(); // e.g. "A1B2C3"
       const team = await prisma.team.findUnique({ where: { teamCode } });
       exists = !!team;
     } while (exists);
@@ -59,9 +59,8 @@ export async function POST(req) {
       { status: 201 }
     );
   } catch (err) {
-    console.error("Error creating team:", err);
     return NextResponse.json(
-      { error: "Internal server error" },
+      { error: "Internal server error", details: err.message },
       { status: 500 }
     );
   }

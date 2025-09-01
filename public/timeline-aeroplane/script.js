@@ -52,7 +52,7 @@ class Scene
   if (typeof DrawSVGPlugin !== 'undefined') {
     gsap.registerPlugin(DrawSVGPlugin);
   } else {
-    console.warn('DrawSVGPlugin not available - continuing without it');
+     console.warn('DrawSVGPlugin not available - continuing without it');
   }
   
   // Only use drawSVG if plugin is available
@@ -77,7 +77,7 @@ class Scene
   }
 
   var manager = new THREE.LoadingManager(onModelLoaded);
-  manager.onProgress = (item, loaded, total) => console.log(item, loaded, total);
+  // manager.onProgress = (item, loaded, total) => console.log(item, loaded, total);
 
   var loader = new THREE.OBJLoader(manager);
   loader.load('https://assets.codepen.io/557388/1405+Plane_1.obj', function (obj) {object = obj;});
