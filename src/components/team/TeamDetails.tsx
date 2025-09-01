@@ -48,11 +48,8 @@ export default function TeamDetails({
 }: TeamDetailsProps) {
   const [copiedCode, setCopiedCode] = useState(false)
   const currentUser = team.members.find(m => m.user.id === userId)
-  console.log(currentUser);
   const isLeader = currentUser?.isLeader;
   const maxMembers = 8
-
-  console.log(team);
 
   const copyTeamCode = async () => {
     await navigator.clipboard.writeText(team.teamCode)
