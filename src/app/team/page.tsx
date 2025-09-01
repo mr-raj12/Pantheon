@@ -1144,7 +1144,7 @@ function PantheonTeamRules() {
     {
       icon: Calendar,
       title: 'Non-BIT Students',
-      description: 'Non-BIT students can only participate in day events. BIT webmail users have automatic verification.',
+      description: 'Non-BIT students can only participate in day events.',
       color: '#FFD587'
     }
   ];
@@ -1288,13 +1288,13 @@ function PantheonContactSection() {
     {
       icon: Phone,
       title: 'Mrityunjay Raj',
-      value: '+91 7667993009',
+      value: '+91 9304584358',
       color: '#FFD587'
     },
     {
       icon: Mail,
       title: 'Email',
-      value: 'teams@pantheon.com',
+      value: 'team@pantheon.com',
       color: '#FF4D52'
     },
   ];
