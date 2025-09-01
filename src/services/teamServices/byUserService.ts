@@ -19,15 +19,12 @@ export const byUserTeam = async ( payload: any): Promise<any> => {
 
     // If 404, user is not part of any team
     if (response.status === 404) {
-      console.log("User is not part of any team");
       return { team: null };
     }
 
     console.log("Team details:", response.data);
     return response.data;
   } catch (error: any) {
-    console.error("Failed to fetch team details:", error);
-
     if (error.response?.status === 401) {
       throw new Error("Unauthorized - Please login again");
     }

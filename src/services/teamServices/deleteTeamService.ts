@@ -13,11 +13,8 @@ export const deleteTeam = async ( payload: any): Promise<any> => {
       }
     );
 
-    console.log("Team Deleted:", response.data);
     return response.data;
   } catch (error: any) {
-    console.error("Failed to delete team:", error);
-
     if (error.response?.status === 401) {
       throw new Error("Unauthorized - Please login again");
     }
