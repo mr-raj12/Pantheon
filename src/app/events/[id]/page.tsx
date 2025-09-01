@@ -291,13 +291,14 @@ export default function EventDetailPage() {
                 ref={imageRef}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="relative w-80 h-96 rounded-xl overflow-hidden border border-[#FFD587]/20 group bg-black/40"
+                className="relative w-96 h-96 rounded-xl overflow-hidden border border-[#FFD587]/20 group bg-black/40"
               >
                 <Image
                   src={event.imgURL}
                   alt={event.name}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  width={400}
+                  height={400}
+                  className="object-contain transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-60" />
 
