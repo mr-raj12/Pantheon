@@ -181,8 +181,8 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
             <Image
               src="/pantheon/pantheon_Emblem_White.png"
               alt="Pantheon logo"
-              width={40}
-              height={40}
+              width={50}
+              height={50}
             />
           </Link>
         ) : (
