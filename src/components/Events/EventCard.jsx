@@ -22,35 +22,34 @@ export default function EventCard({ event, index, className, ...props }) {
       }}
     >
       {/* Corner Decorations matching team page */}
-      <div className="absolute top-4 left-4 w-8 h-8 border-l-2 border-t-2 border-[#FFD587]/60" />
-      <div className="absolute top-4 right-4 w-8 h-8 border-r-2 border-t-2 border-[#9D2F6A]/60" />
-      <div className="absolute bottom-4 left-4 w-8 h-8 border-l-2 border-b-2 border-[#FFD587]/60" />
-      <div className="absolute bottom-4 right-4 w-8 h-8 border-r-2 border-b-2 border-[#9D2F6A]/60" />
+        <div className="absolute top-4 left-4 w-8 h-8 border-l-2 border-t-2 border-[#FFD587]/60" />
+        <div className="absolute top-4 right-4 w-8 h-8 border-r-2 border-t-2 border-[#9D2F6A]/60" />
+        <div className="absolute bottom-4 left-4 w-8 h-8 border-l-2 border-b-2 border-[#FFD587]/60" />
+        <div className="absolute bottom-4 right-4 w-8 h-8 border-r-2 border-b-2 border-[#9D2F6A]/60" />
 
-      <GlowingEffect
-        color="#FFD587"
-        blur={0}
-        borderWidth={30}
-        spread={80}
-        glow={true}
-        disabled={false}
-        proximity={64}
-        inactiveZone={0.01}
-      />
-      
-      <Link href={`/events/${event.id}`} className="h-full flex flex-col">
-        <div className="relative aspect-[4/5] overflow-hidden bg-black/40 m-2 rounded-lg">
-          <Image
-            src={event.imgURL}
-            alt={event.name}
-            width={400}
-            height={500}
-            className="object-cover w-full h-full transform group-hover:scale-110 transition-transform duration-500 object-top"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-300" />
+        <GlowingEffect
+          color="#FFD587"
+          blur={0}
+          borderWidth={30}
+          spread={80}
+          glow={true}
+          disabled={false}
+          proximity={64}
+          inactiveZone={0.01}
+        />
+        
+        <Link href={`/events/${event.id}`} className="h-full flex flex-col">
+          <div className="relative overflow-hidden bg-black/40 m-2 rounded-lg flex items-center justify-center">
+            <Image
+          src={event.imgURL}
+          alt={event.name}
+          width={400}
+          height={500}
+          className="object-contain w-full h-full transform group-hover:scale-110 transition-transform duration-500 object-top"
+          loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-300" />
 
-          {/* Blueprint grid overlay matching team page */}
           <div 
             className="absolute inset-0 opacity-5 pointer-events-none"
             style={{
@@ -65,7 +64,7 @@ export default function EventCard({ event, index, className, ...props }) {
           />
         </div>
 
-        <div className="p-6 space-y-4 flex-grow flex flex-col">
+        <div className="p-4 space-y-4 flex-grow flex flex-col">
           <div className="flex flex-wrap gap-2">
             <span className="px-3 py-1 text-xs font-['Blinker'] tracking-wider rounded bg-[#FFD587]/10 border border-[#FFD587]/20 text-[#FFD587]">
               DAY {event.day}
