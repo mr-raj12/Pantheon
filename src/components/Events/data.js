@@ -182,8 +182,8 @@ export const Eventsday = [
   contact: ["Lucky Kumar: 7544063758"],
   venue: "Room No. 236 & 231",
   time: "Round 1: 12:30 PM - 2:30 PM",
-  min: 1,
-  max: 3, 
+  min: 2,
+  max: 4, 
   day: 1
 }
 ,
