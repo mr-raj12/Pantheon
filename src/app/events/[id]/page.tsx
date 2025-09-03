@@ -25,7 +25,7 @@ import EventRegistrationModal from "@/components/Events/EventRegistrationModal";
 import { checkRegistrationStatus } from "@/services/eventServices/registerEventService";
 import { byUserTeam } from "@/services/teamServices/byUserService";
 
-// Define proper types for the event and user
+// EVENT TYPE
 interface EventType {
   id: number;
   name: string;
@@ -44,6 +44,7 @@ interface EventType {
   min?: number;
   max?: number;
 }
+
 export default function EventDetailPage() {
   const lenisRef = useRef<Lenis | null>(null);
   const { id } = useParams();
@@ -59,37 +60,27 @@ export default function EventDetailPage() {
   const imageRef = useRef<HTMLDivElement>(null);
   const circuitLineRef = useRef<HTMLDivElement>(null);
 
-  // Initialize Lenis for smooth scrolling
+  // Lenis for smooth scrolling
   useEffect(() => {
-    // Initialize Lenis smooth scrolling
     if (typeof window !== "undefined") {
       const lenis = new Lenis({
         duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Exponential ease-out
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         wheelMultiplier: 1,
         touchMultiplier: 2,
         smoothWheel: true,
       });
-
-      // Store lenis instance in ref for later use
       lenisRef.current = lenis;
-
-      // Integrate with GSAP's ticker for better performance
       gsap.ticker.add((time) => {
         lenis.raf(time * 1000);
       });
-
-      // Handle resize events
       const onResize = () => {
         setTimeout(() => {
           lenis.resize();
         }, 150);
       };
-
       window.addEventListener("resize", onResize);
-
       return () => {
-        // Cleanup
         gsap.ticker.remove((time) => {
           lenis.raf(time * 1000);
         });
@@ -99,23 +90,18 @@ export default function EventDetailPage() {
     }
   }, []);
 
-  // Tech-themed animation effects
+  // Circuit/Glow Animations
   useEffect(() => {
     if (!event) return;
-
     const container = containerRef.current;
     const image = imageRef.current;
     const circuitLine = circuitLineRef.current;
-
     if (container && image && circuitLine) {
-      // Animate circuit line
       gsap.fromTo(
         circuitLine,
         { width: "0%" },
         { width: "100%", duration: 2, ease: "power3.inOut" }
       );
-
-      // Subtle glow animation for the image
       gsap.to(image, {
         boxShadow:
           "0 0 25px rgba(77, 144, 255, 0.7), 0 0 40px rgba(157, 47, 106, 0.3)",
@@ -125,7 +111,6 @@ export default function EventDetailPage() {
         ease: "sine.inOut",
       });
     }
-
     return () => {
       if (container) gsap.killTweensOf(container);
       if (image) gsap.killTweensOf(image);
@@ -133,10 +118,11 @@ export default function EventDetailPage() {
     };
   }, [event]);
 
+  // Set Event from id
   useEffect(() => {
     if (id) {
       const parsedId = Array.isArray(id)
-        ? parseInt(id[0])
+        ? parseInt(id)
         : parseInt(id as string);
       const foundEvent = Eventsday.find((event) => event.id === parsedId);
       setEvent((foundEvent as EventType) || null);
@@ -178,9 +164,7 @@ export default function EventDetailPage() {
       <div className="min-h-screen bg-gradient-to-br from-[#101625] via-[#1B1828] to-[#111117] text-[#F6F1E2] p-6 flex justify-center items-center">
         <div className="bg-[#0C111E]/80 backdrop-blur-xl p-8 rounded-lg border border-[#4D90FF]/30 text-center">
           <Terminal className="w-12 h-12 mb-4 mx-auto text-[#4D90FF]" />
-          <h2 className="text-xl font-mono text-[#4D90FF]">
-            {"// EVENT_NOT_FOUND"}
-          </h2>
+          <h2 className="text-xl font-mono text-[#4D90FF]">// EVENT_NOT_FOUND</h2>
           <p className="mt-2 text-[#F6F1E2]/70">
             The requested event could not be located
           </p>
@@ -195,6 +179,7 @@ export default function EventDetailPage() {
     );
   }
 
+  // Main Detail UI
   return (
     <RouteLayout>
       <ScrollProgress />
@@ -596,6 +581,19 @@ export default function EventDetailPage() {
             </motion.div>
           </div>
         </motion.div>
+
+        {/* Registration Modal (Responsive) */}
+        <EventRegistrationModal
+          isOpen={showRegistrationModal}
+          onClose={() => setShowRegistrationModal(false)}
+          onRegistrationSuccess={() => setIsRegistered(true)}
+          event={{
+            id: event.id,
+            name: event.name,
+            min: event.min,
+            max: event.max
+          }}
+        />
       </div>
 
       {/* Registration Modal */}

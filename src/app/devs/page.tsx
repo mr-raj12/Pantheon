@@ -75,7 +75,7 @@ const Dev = [
   },
   {
     image: "/galleryDevs/kishan.jpg",
-    name: "Kishan",
+    name: "Kishan Agarwal",
     description: "Tech team K24",
     instagram: "https://instagram.com",
     linkedin: "https://linkedin.com/in/kishan-agarwal028/",
