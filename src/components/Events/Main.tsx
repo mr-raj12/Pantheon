@@ -223,6 +223,7 @@ export default function EventsPage() {
 
   return (
     <div 
+      suppressHydrationWarning
       className="min-h-screen relative overflow-hidden text-[#F6F1E2]"
       style={{
         background: `
@@ -449,13 +450,13 @@ export default function EventsPage() {
                         <SelectContent className="bg-black/90 border-[#FFD587]/20 text-[#F6F1E2] font-['Blinker']">
                           <SelectItem value="All Categories">All Categories</SelectItem>
                           <SelectItem value="Flagship">Flagship</SelectItem>
-                          <SelectItem value="Formal">Formal</SelectItem>
-                          <SelectItem value="Informal">Informal</SelectItem>
+                          <SelectItem value="FORMAL">Formal</SelectItem>
+                          <SelectItem value="INFORMAL">Informal</SelectItem>
                         </SelectContent>
                       </Select>
 
                       {/* Club Selector */}
-                      <Select value={selectedClub} onValueChange={setSelectedClub}>
+                      {/* <Select value={selectedClub} onValueChange={setSelectedClub}>
                         <SelectTrigger className="w-48 bg-black/40 border-[#FFD587]/20 hover:border-[#FFD587]/50 transition-all duration-300 rounded-lg text-[#F6F1E2] font-['Blinker']">
                           <SelectValue placeholder="Select Club" />
                         </SelectTrigger>
@@ -467,7 +468,7 @@ export default function EventsPage() {
                             </SelectItem>
                           ))}
                         </SelectContent>
-                      </Select>
+                      </Select> */}
                     </div>
                   </div>
                 </div>
