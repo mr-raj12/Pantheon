@@ -24,35 +24,35 @@ export default function AdminPage() {
 
 
   useEffect(() => {
-  if (status === "loading") return; // wait until session loads
+    if (status === "loading") return; // wait until session loads
 
-  const userEmail = session?.user?.email?.toLowerCase();
+    const userEmail = session?.user?.email?.toLowerCase();
 
-  // Check if userEmail exists in Heads list (master access)
-  const isHead = Heads.some(head => head.email.toLowerCase() === userEmail);
+    // Check if userEmail exists in Heads list (master access)
+    const isHead = Heads.some(head => head.email.toLowerCase() === userEmail);
 
-  if (isHead) {
-    // User is a head; allow access to all clubs
-    setVerifiedPOC(pocList);
-  } else {
-    // User is not head; filter clubs where userEmail is in emails
-    const verifiedclubs = pocList.filter(club =>
-      club.emails.some(e => e.email.toLowerCase() === userEmail)
-    );
+    if (isHead) {
+      // User is a head; allow access to all clubs
+      setVerifiedPOC(pocList);
+    } else {
+      // User is not head; filter clubs where userEmail is in emails
+      const verifiedclubs = pocList.filter(club =>
+        club.emails.some(e => e.email.toLowerCase() === userEmail)
+      );
 
-    if (verifiedclubs.length === 0) {
-      // No clubs found for user email, redirect unauthorized
-      redirect("/asdgasdg");
-      return;
+      if (verifiedclubs.length === 0) {
+        // No clubs found for user email, redirect unauthorized
+        redirect("/asdgasdg");
+        return;
+      }
+
+      setVerifiedPOC(verifiedclubs);
     }
 
-    setVerifiedPOC(verifiedclubs);
-  }
+    // Optional: You may log for debugging
+    console.log("verifiedPOC", verifiedPOC);
 
-  // Optional: You may log for debugging
-  console.log("verifiedPOC", verifiedPOC);
-
-}, [session, status]);
+  }, [session, status]);
 
 
   // Tech-themed animation effects
@@ -83,77 +83,77 @@ export default function AdminPage() {
 
 
   const handleSubmit = async () => {
-  setIsLoading(true);
+    setIsLoading(true);
 
-  const userEmail = session?.user?.email?.toLowerCase();
-  
-  // Check if the userEmail is in Heads (full access)
-  const isHead = Heads.some(head => head.email.toLowerCase() === userEmail);
+    const userEmail = session?.user?.email?.toLowerCase();
 
-  let isAuthorized = false;
+    // Check if the userEmail is in Heads (full access)
+    const isHead = Heads.some(head => head.email.toLowerCase() === userEmail);
 
-  if (isHead) {
-    // Heads have access to all events
-    isAuthorized = true;
-  } else {
-    // Normal POCs are authorized only if they have their email in club and selectedEvent
-    isAuthorized = pocList.some(club =>
-      club.emails?.some(e => e.email.toLowerCase() === userEmail) &&
-      club.events.some(event => event.eventName === selectedEvent)
-    );
-  }
+    let isAuthorized = false;
 
-  if (!isAuthorized) {
-    setIsLoading(false);
-    alert("You are not authorized to access this page.");
-    return;
-  }
-
-  if (!selectedClub || !selectedEvent) {
-    setIsLoading(false);
-    alert("Please fill all fields correctly.");
-    return;
-  }
-
-  const club = pocList.find(c => c.clubName === selectedClub);
-  if (!club) {
-    setIsLoading(false);
-    alert("Club not found");
-    return;
-  }
-
-  const eventDetails = club.events.find(e => e.eventName === selectedEvent);
-  if (!eventDetails) {
-    setIsLoading(false);
-    alert("Event not found");
-    return;
-  }
-
-  console.log(eventDetails);
-
-  setTimeout(() => {
-    const club = pocList.find(c => c.clubName === selectedClub);
-    const event = club?.events.find(e => e.eventName === selectedEvent);
-    if (event) {
-      console.log("Event ID:", event.id);
+    if (isHead) {
+      // Heads have access to all events
+      isAuthorized = true;
+    } else {
+      // Normal POCs are authorized only if they have their email in club and selectedEvent
+      isAuthorized = pocList.some(club =>
+        club.emails?.some(e => e.email.toLowerCase() === userEmail) &&
+        club.events.some(event => event.eventName === selectedEvent)
+      );
     }
 
-    fetch(`/api/admin/events/${event?.id}/registrations`)
-      .then(res => res.json())
-      .then(data => {
-        setResponseData(data);
-        console.log("Fetched Data:", data);
-      })
-      .catch(err => {
-        alert("Failed to fetch event registrations.");
-        setResponseData(null);
-      });
+    if (!isAuthorized) {
+      setIsLoading(false);
+      alert("You are not authorized to access this page.");
+      return;
+    }
 
-    setResponseData(null);
-    setIsDataFetched(true);
-    setIsLoading(false);
-  }, 2000);
-};
+    if (!selectedClub || !selectedEvent) {
+      setIsLoading(false);
+      alert("Please fill all fields correctly.");
+      return;
+    }
+
+    const club = pocList.find(c => c.clubName === selectedClub);
+    if (!club) {
+      setIsLoading(false);
+      alert("Club not found");
+      return;
+    }
+
+    const eventDetails = club.events.find(e => e.eventName === selectedEvent);
+    if (!eventDetails) {
+      setIsLoading(false);
+      alert("Event not found");
+      return;
+    }
+
+    console.log(eventDetails);
+
+    setTimeout(() => {
+      const club = pocList.find(c => c.clubName === selectedClub);
+      const event = club?.events.find(e => e.eventName === selectedEvent);
+      if (event) {
+        console.log("Event ID:", event.id);
+      }
+
+      fetch(`/api/admin/events/${event?.id}/registrations`)
+        .then(res => res.json())
+        .then(data => {
+          setResponseData(data);
+          console.log("Fetched Data:", data);
+        })
+        .catch(err => {
+          alert("Failed to fetch event registrations.");
+          setResponseData(null);
+        });
+
+      setResponseData(null);
+      setIsDataFetched(true);
+      setIsLoading(false);
+    }, 2000);
+  };
 
 
   const displayTeamMembers = (uuid) => {
@@ -417,103 +417,104 @@ export default function AdminPage() {
   };
 
   const EventDashboard = ({ responseData }) => {
-    const teamsRegistered = responseData.teams?.map((team) => ({
-      _id: team.id,
-      teamName: team.name,
-      teamCode: team.teamCode,
-      members: team.members, // full list of members
-    }));
+  const teamsRegistered = responseData.teams?.map((team) => ({
+    _id: team.id,
+    teamName: team.name,
+    teamCode: team.teamCode,
+    members: team.members, // full list of members
+  }));
 
-    return (
-      <div className="bg-white/10 backdrop-blur-xl p-8 rounded-2xl border border-[#FFD587]/20 relative">
-        {/* Back Button */}
-        <div className="absolute top-4 left-4">
-          <button
-            onClick={() => window.location.reload()}
-            className="flex items-center space-x-2 text-[#FFD587] hover:text-[#FFD587]/80 transition duration-300"
-          >
-            <ArrowLeft className="w-6 h-6" />
-            <span className='text-lg font-semibold font-["Blinker"]'>Back</span>
+  return (
+    <div className="bg-white/10 backdrop-blur-xl p-8 rounded-2xl border border-[#FFD587]/20 relative max-w-full overflow-x-auto">
+      {/* Back Button */}
+      <div className="absolute top-4 left-4">
+        <button
+          onClick={() => window.location.reload()}
+          className="flex items-center space-x-2 text-[#FFD587] hover:text-[#FFD587]/80 transition duration-300"
+        >
+          <ArrowLeft className="w-6 h-6" />
+          <span className="text-lg font-semibold font-['Blinker']">Back</span>
+        </button>
+      </div>
+
+      {/* Event Title */}
+      <h1 className="text-3xl sm:text-5xl md:text-7xl text-center font-bold tracking-wide mb-10 font-['PriceDown']">
+        <span
+          className="bg-clip-text text-transparent"
+          style={{
+            background:
+              "radial-gradient(circle at center, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)",
+            WebkitBackgroundClip: "text",
+            backgroundClip: "text",
+          }}
+        >
+          {responseData.event?.name}
+        </span>
+      </h1>
+
+      {/* Teams Registered */}
+      <div className="backdrop-blur-sm p-4 sm:p-8 rounded-2xl border border-[#FFD587]/20 mb-8 text-center bg-black/30 max-w-full overflow-x-auto">
+        <div className="flex flex-col sm:flex-row justify-between items-center mb-4 gap-4 sm:gap-0">
+          <h2 className="text-xl sm:text-3xl font-bold text-[#FFD587] font-['Blinker']">
+            Total Registered Teams:{" "}
+            <span className="text-white">{teamsRegistered?.length || 0}</span>
+          </h2>
+          <button className="flex items-center space-x-2 bg-[#FFD587]/20 hover:bg-[#FFD587]/30 px-4 py-2 rounded-xl transition-all duration-300 text-[#FFD587]">
+            <Download className="w-4 h-4" />
+            <span>Export</span>
           </button>
         </div>
 
-        {/* Event Title */}
-        <h1 className='text-5xl md:text-7xl text-center font-bold tracking-wide mb-10 font-["PriceDown"]'>
-          <span
-            className="bg-clip-text text-transparent"
-            style={{
-              background:
-                "radial-gradient(circle at center, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)",
-              WebkitBackgroundClip: "text",
-              backgroundClip: "text",
-            }}
-          >
-            {responseData.event?.name}
-          </span>
-        </h1>
-
-        {/* Teams Registered */}
-        <div className="backdrop-blur-sm p-8 rounded-2xl border border-[#FFD587]/20 mb-8 text-center bg-black/30">
-          <div className="flex justify-between items-center mb-4">
-            <h2 className='text-3xl font-bold text-[#FFD587] font-["Blinker"]'>
-              Total Registered Teams:{" "}
-              <span className="text-white">{teamsRegistered?.length || 0}</span>
-            </h2>
-            <button className="flex items-center space-x-2 bg-[#FFD587]/20 hover:bg-[#FFD587]/30 px-4 py-2 rounded-xl transition-all duration-300 text-[#FFD587]">
-              <Download className="w-4 h-4" />
-              <span>Export</span>
-            </button>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse border border-[#FFD587]/20 text-[#F6F1E2]">
-              <thead>
-                <tr className="bg-gradient-to-r from-[#FFD587]/20 to-[#9D2F6A]/20 border border-[#FFD587]/20 text-[#FFD587]">
-                  <th className='px-4 py-3 font-["Blinker"]'>#</th>
-                  <th className='px-4 py-3 font-["Blinker"]'>Team Name</th>
-                  <th className='px-4 py-3 font-["Blinker"]'>Members</th>
-                </tr>
-              </thead>
-              <tbody>
-                {teamsRegistered?.map((team, index) => (
-                  <motion.tr
-                    key={team._id}
-                    className="border border-[#FFD587]/20 hover:bg-white/10 transition-colors duration-300"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <td className="px-4 py-3 text-white/70">{index + 1}</td>
-                    <td className="px-4 py-3 font-medium text-[#FFD587]">
-                      {team.teamName}
-                    </td>
-                    <td className="px-4 py-3 text-white/70 text-left">
-                      <ul className="space-y-1">
-                        {team.members.map((member) => (
-                          <li
-                            key={member.id}
-                            className="flex justify-between border-b border-[#FFD587]/10 pb-1"
+        <div className="overflow-x-auto">
+          <table className="min-w-full border-collapse border border-[#FFD587]/20 text-[#F6F1E2] text-sm sm:text-base">
+            <thead>
+              <tr className="bg-gradient-to-r from-[#FFD587]/20 to-[#9D2F6A]/20 border border-[#FFD587]/20 text-[#FFD587]">
+                <th className="px-2 sm:px-4 py-2 font-['Blinker'] w-12">#</th>
+                <th className="px-2 sm:px-4 py-2 font-['Blinker'] text-left">Team Name</th>
+                <th className="px-2 sm:px-4 py-2 font-['Blinker'] text-left">Members</th>
+              </tr>
+            </thead>
+            <tbody>
+              {teamsRegistered?.map((team, index) => (
+                <motion.tr
+                  key={team._id}
+                  className="border border-[#FFD587]/20 hover:bg-white/10 transition-colors duration-300"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                >
+                  <td className="px-2 sm:px-4 py-2 text-white/70 text-center">{index + 1}</td>
+                  <td className="px-2 sm:px-4 py-2 font-medium text-[#FFD587] whitespace-nowrap">
+                    {team.teamName}
+                  </td>
+                  <td className="px-2 sm:px-4 py-2 text-white/70 text-left">
+                    <ul className="space-y-1">
+                      {team.members.map((member) => (
+                        <li
+                          key={member.id}
+                          className="flex flex-col sm:flex-row justify-between border-b border-[#FFD587]/10 pb-1"
+                        >
+                          <span>👤 {member.memberName}</span>
+                          <a
+                            href={`tel:${member.contact}`}
+                            className="hover:text-[#FFD587] transition-colors break-all"
                           >
-                            <span>👤 {member.memberName}</span>
-                            <a
-                              href={`tel:${member.contact}`}
-                              className="hover:text-[#FFD587] transition-colors"
-                            >
-                              {member.contact}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </td>
-                  </motion.tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                            {member.contact}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </td>
+                </motion.tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
-    );
-  };
+    </div>
+  );
+};
+
 
 
   return (
