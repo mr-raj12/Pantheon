@@ -6,7 +6,7 @@ export async function GET(
   { params }: { params: { id: string } }
 ) {
   try {
-    const { id: eventId } = params;
+    const { id: eventId } = await params;
     const { searchParams } = new URL(req.url);
     const teamCode = searchParams.get("teamCode");
 
