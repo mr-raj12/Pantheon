@@ -645,6 +645,35 @@ export const Eventsday = [
     "min": 1,
     "max": 3,
     "day": 2
+  },
+  {
+    "id": 27,
+    "imgURL": "https://res.cloudinary.com/djs2cpfmg/image/upload/v1756921127/MurderMystery_xra59q.jpg",
+    "name": "Murder Mystery",
+    "club": "Leo",
+    "category": "FORMAL",
+    "prize": "120, 100, 80",
+    "theme": "Mystery Solving",
+    "description": "Brace yourselves for the return of \"Murder Mystery 2024,\" the most anticipated event of the year, hosted by the Leo Club! After last year's massive success, this thrilling contest is back, now even more captivating and mysterious. Teams of 3-4 detectives will work together to solve complex riddles, traverse hidden locations, and uncover the final mystery. With unexpected twists and intense moments, it's your chance to rise as Pantheon's ultimate detective. Seize this opportunity to claim the title of master sleuth. \"Murder Mystery 2024\" is waiting for you—are you ready to solve the mystery?",
+    "rules": [
+      "Teams must consist of 3-4 members, with one team leader responsible for communication.",
+      "Participants must present their ID cards for verification before the event begins.",
+      "Ensure you thoroughly read the rule book and comply with all event regulations.",
+      "Maintain fair play and sportsmanship throughout the event.",
+      "Participants should show respect to the event organizers and wait patiently for their turn to receive clues, which will be provided on a first-come, first-serve basis.",
+      "In case of any disputes or issues, the decision of the Leo Club will be final and must be accepted by all participants."
+    ],
+    "judgement_criteria": [
+      "Teams will be evaluated based on their ability to solve complex riddles and uncover the final mystery.",
+      "Time taken to complete the mystery and accuracy of solutions will be considered.",
+      "Teamwork and detective skills will be assessed throughout the event."
+    ],
+    "contact": ["Hera Siddique: 9162178573", "Umang Srivastava: 7645878981"],
+    "venue": "Mehak",
+    "time": "9:00 AM - 3:00 PM",
+    "min": 3,
+    "max": 4,
+    "day": 1
   }
 
 ]
