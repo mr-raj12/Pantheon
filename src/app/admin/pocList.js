@@ -1,221 +1,134 @@
 export const pocList = [
   {
-    "clubName": "IEEE",
-    "emails": [
-      {
-        "email": "btech10305.23@bitmesra.ac.in"
-      }
-    ],
-    "events": [
-      {
-        "eventName": "Tech Innovators Summit",
-        "id": 101
-      },
-      {
-        "eventName": "AI & Robotics Workshop",
-        "id": 102
-      }
+    clubName: "Robolution",
+    emails: [{ email: "sarthakshreshtha345@gmail.com" }],
+    events: [
+      { eventName: "Droid Trooper", id: 1 },
+      { eventName: "Zipline - The Autonomous Rope Traverse Challenge", id: 10 }
     ]
   },
   {
-    "clubName": "SDS",
-    "emails": [
-      {
-        "email": "sarthakshreshtha345@gmail.com"
-      }
-    ],
-    "events": [
-      {
-        "eventName": "Data Science Hackathon",
-        "id": 201
-      },
-      {
-        "eventName": "Big Data Lecture Series",
-        "id": 202
-      }
+    clubName: "ACM",
+    emails: [{ email: "sarthakshreshtha345@gmail.com" }],
+    events: [
+      { eventName: "Codezilla", id: 2 }
     ]
   },
   {
-    "clubName": "IET",
-    "emails": [
-      {
-        "email": "sarthakshreshtha345@gmail.com"
-      }
-    ],
-    "events": [
-      {
-        "eventName": "Electronics Expo",
-        "id": 301
-      },
-      {
-        "eventName": "IoT Development Bootcamp",
-        "id": 302
-      }
+    clubName: "IEI CIVIL",
+    emails: [{ email: "sarthakshreshtha345@gmail.com" }],
+    events: [
+      { eventName: "Cube De Cemento", id: 3 }
     ]
   },
   {
-    "clubName": "IETE",
-    "emails": [
-      {
-        "email": "sarthakshreshtha345@gmail.com"
-      }
-    ],
-    "events": [
-      {
-        "eventName": "Communication Tech Symposium",
-        "id": 401
-      },
-      {
-        "eventName": "Wireless Tech Seminar",
-        "id": 402
-      }
+    clubName: "Leo",
+    emails: [{ email: "sarthakshreshtha345@gmail.com" }],
+    events: [
+      { eventName: "Mr. & Miss Pantheon", id: 4 },
+      { eventName: "Murder Mystery", id: 27 }
     ]
   },
   {
-    "clubName": "Robolution",
-    "emails": [
-      {
-        "email": "sarthakshreshtha345@gmail.com"
-      }
-    ],
-    "events": [
-      {
-        "eventName": "Robotics Challenge",
-        "id": 501
-      },
-      {
-        "eventName": "Battle Bots Competition",
-        "id": 502
-      }
+    clubName: "UNESQUO",
+    emails: [{ email: "sarthakshreshtha345@gmail.com" }],
+    events: [
+      { eventName: "Pantheon Quiz", id: 5 }
     ]
   },
   {
-    "clubName": "Aveon",
-    "emails": [
-      {
-        "email": "sarthakshreshtha345@gmail.com"
-      }
-    ],
-    "events": [
-      {
-        "eventName": "Software Dev Workshop",
-        "id": 601
-      },
-      {
-        "eventName": "Game Development Jam",
-        "id": 602
-      }
+    clubName: "EEESOC",
+    emails: [{ email: "sarthakshreshtha345@gmail.com" }],
+    events: [
+      { eventName: "Bot Soccer", id: 6 }
     ]
   },
   {
-    "clubName": "Srijan",
-    "emails": [
-      {
-        "email": "sarthakshreshtha345@gmail.com"
-      }
-    ],
-    "events": [
-      {
-        "eventName": "Tech Treasure Hunt",
-        "id": 701
-      },
-      {
-        "eventName": "Coding Marathon",
-        "id": 702
-      }
+    clubName: "IET",
+    emails: [{ email: "sarthakshreshtha345@gmail.com" }],
+    events: [
+      { eventName: "Blind Coding", id: 7 }
     ]
   },
   {
-    "clubName": "Dhwani",
-    "emails": [
-      {
-        "email": "sarthakshreshtha345@gmail.com"
-      }
-    ],
-    "events": [
-      {
-        "eventName": "Music Tech Fest",
-        "id": 801
-      },
-      {
-        "eventName": "Sound Engineering Workshop",
-        "id": 802
-      }
+    clubName: "CIVIL ENGINEERING SOCIETY",
+    emails: [{ email: "sarthakshreshtha345@gmail.com" }],
+    events: [
+      { eventName: "Plane Crash", id: 8 }
     ]
   },
   {
-    "clubName": "ECESoc",
-    "emails": [
-      {
-        "email": "sarthakshreshtha345@gmail.com"
-      }
-    ],
-    "events": [
-      {
-        "eventName": "Circuit Design Contest",
-        "id": 901
-      },
-      {
-        "eventName": "Electrical Safety Workshop",
-        "id": 902
-      }
+    clubName: "Rotaract",
+    emails: [{ email: "sarthakshreshtha345@gmail.com" }],
+    events: [
+      { eventName: "Among Us", id: 9 }
     ]
   },
   {
-    "clubName": "EEESoc",
-    "emails": [
-      {
-        "email": "sarthakshreshtha345@gmail.com"
-      }
-    ],
-    "events": [
-      {
-        "eventName": "Energy Tech Symposium",
-        "id": 1001
-      },
-      {
-        "eventName": "Power Systems Workshop",
-        "id": 1002
-      }
+    clubName: "IEEE",
+    emails: [{ email: "sarthakshreshtha345@gmail.com" }],
+    events: [
+      { eventName: "Capture The Flag (CTF)", id: 18 }
     ]
   },
   {
-    "clubName": "Events Team",
-    "emails": [
-      {
-        "email": "sarthakshreshtha345@gmail.com"
-      }
-    ],
-    "events": [
-      {
-        "eventName": "Annual Fest Planning",
-        "id": 1101
-      },
-      {
-        "eventName": "Guest Lecture Series",
-        "id": 1102
-      }
+    clubName: "Team Srijan",
+    emails: [{ email: "sarthakshreshtha345@gmail.com" }],
+    events: [
+      { eventName: "Mind on Stage", id: 19 }
     ]
   },
   {
-    "clubName": "ACM",
-    "emails": [
-      {
-        "email": "sarthakshreshtha345@gmail.com"
-      }
-    ],
-    "events": [
-      {
-        "eventName": "Programming Contest",
-        "id": 1201
-      },
-      {
-        "eventName": "Algorithm Workshop",
-        "id": 1202
-      }
+    clubName: "EPAC",
+    emails: [{ email: "sarthakshreshtha345@gmail.com" }],
+    events: [
+      { eventName: "Jungle Joust", id: 20 }
+    ]
+  },
+  {
+    clubName: "Finance",
+    emails: [{ email: "sarthakshreshtha345@gmail.com" }],
+    events: [
+      { eventName: "Trail of Deception", id: 21 }
+    ]
+  },
+  {
+    clubName: "BIOTS",
+    emails: [{ email: "sarthakshreshtha345@gmail.com" }],
+    events: [
+      { eventName: "WIKI WARS", id: 22 }
+    ]
+  },
+  {
+    clubName: "Dhwani - Music Club",
+    emails: [{ email: "" }],
+    events: [
+      { eventName: "LyriCraft", id: 23 }
+    ]
+  },
+  {
+    clubName: "SDS",
+    emails: [{ email: "sarthakshreshtha345@gmail.com" }],
+    events: [
+      { eventName: "Talking prompt", id: 24 }
+    ]
+  },
+  {
+    clubName: "180 DEGREES CONSULTING",
+    emails: [{ email: "sarthakshreshtha345@gmail.com" }],
+    events: [
+      { eventName: "RENDER REPLICAS", id: 25 }
+    ]
+  },
+  {
+    clubName: "ECESOC (ECE Society)",
+    emails: [{ email: "sarthakshreshtha345@gmail.com" }],
+    events: [
+      { eventName: "ByteBattles", id: 26 }
     ]
   }
 ]
+
 
 
 export const Heads = [
