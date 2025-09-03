@@ -19,6 +19,7 @@ import {
 import RouteLayout from "@/components/Layout/RouteLayout";
 import Lenis from "lenis";
 import { ScrollProgress } from "@/components/magicui/scroll-progress";
+import EventRegistrationModal from "@/components/Events/EventRegistrationModal";
 
 // Define proper types for the event and user
 interface EventType {
@@ -36,11 +37,14 @@ interface EventType {
   judgement_criteria?: string[];
   contact?: string[];
   theme?: string;
+  min?: number;
+  max?: number;
 }
 export default function EventDetailPage() {
   const lenisRef = useRef<Lenis | null>(null);
   const { id } = useParams();
   const [event, setEvent] = useState<EventType | null>(null);
+  const [showRegistrationModal, setShowRegistrationModal] = useState(false);
   const router = useRouter();
 
   // Refs for animations
@@ -373,9 +377,7 @@ export default function EventDetailPage() {
                   style={{
                     background: 'linear-gradient(135deg, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)',
                   }}
-                  onClick={() => {
-                    // Handle registration logic here
-                  }}
+                  onClick={() => setShowRegistrationModal(true)}
                 >
                   REGISTER NOW
                 </motion.button>
@@ -535,6 +537,18 @@ export default function EventDetailPage() {
           </div>
         </motion.div>
       </div>
+
+      {/* Registration Modal */}
+      <EventRegistrationModal
+        isOpen={showRegistrationModal}
+        onClose={() => setShowRegistrationModal(false)}
+        event={{ 
+          id: event.id, 
+          name: event.name,
+          min: event.min,
+          max: event.max
+        }}
+      />
     </RouteLayout>
   );
 }

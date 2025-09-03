@@ -34,6 +34,8 @@ export const Eventsday = [
   contact: ["Gaurav Kumar: 7632910105", "Ashutosh: 9981183324"],
   venue: "IC ARENA",
   time: "Round 1: 9 AM - 11:30 AM, Round 2: 12 PM - 3 PM",
+  min: 1,
+  max: 4,
   day: 1
 }
 ,
@@ -63,6 +65,8 @@ export const Eventsday = [
   contact: ["Hritabash Ray: 88372 61279", "Varun Gupta: 87558 9490"],
   venue: "Round 1: Classroom - 207, 209 & 204 | Round 2: RnD Lab 5, 7",
   time: "Round 1: 10:00 AM - 11:00 AM, Round 2: 11:30 AM - 1:30 PM",
+  min: 1,
+  max: 2,
   day: 2
 }
 ,
@@ -90,6 +94,8 @@ export const Eventsday = [
   contact: ["Rishabh choudhary: 7903831772", "Richik: 9430372857"],
   venue: "Round 1: LH1 | Round 2: Concrete Lab, Civil Department (Room No: 232 & 233)",
   time: "Round 1: 11:00 AM - 1:00 PM, Round 2: 1:30 PM - 3:30 PM",
+  min: 1,
+  max: 1,
   day: 2
 }
 ,
@@ -116,6 +122,8 @@ export const Eventsday = [
   contact: [" Hera Siddique : 9162178573", "Umang Srivastava : 7645878981"],
   venue: "CAT HALL / GP Birla Auditorium",
   time: "Round 1: Online, Round 2: Pre-ramp, Round 3: 11 AM - 3:00 PM",
+  min: 1,
+  max: 2,
   day: 2
 }
 ,
@@ -144,6 +152,8 @@ export const Eventsday = [
   contact: [" Abhinav Kumar: 7320821977", "Divyansh: 6377488810"],
   venue: "Prelims & Finals: CAT Hall (Venue ID: 230)",
   time: "To be announced",
+  min: 2,
+  max: 4,
   day: 2
 }
 ,
@@ -172,6 +182,8 @@ export const Eventsday = [
   contact: ["Lucky Kumar: 7544063758"],
   venue: "Room No. 236 & 231",
   time: "Round 1: 12:30 PM - 2:30 PM",
+  min: 1,
+  max: 2, 
   day: 1
 }
 ,
