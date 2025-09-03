@@ -8,7 +8,15 @@ import { motion } from "framer-motion";
 import gsap from "gsap";
 import { useSession } from "next-auth/react";
 import {
-  MapPin, Clock, Calendar, Star, Code, Cpu, Award, Terminal, CheckCircle,
+  MapPin,
+  Clock,
+  Calendar,
+  Star,
+  Code,
+  Cpu,
+  Award,
+  Terminal,
+  CheckCircle,
 } from "lucide-react";
 import RouteLayout from "@/components/Layout/RouteLayout";
 import Lenis from "lenis";
@@ -121,13 +129,14 @@ export default function EventDetailPage() {
     }
   }, [id]);
 
-  // Registration status
+  // Check registration status when event and session are available
   useEffect(() => {
     const checkIfRegistered = async () => {
       if (!event || !session?.user?.id) {
         setIsRegistered(false);
         return;
       }
+      
       setCheckingRegistration(true);
       try {
         const teamResponse = await byUserTeam({ userId: session.user.id });
@@ -146,10 +155,10 @@ export default function EventDetailPage() {
         setCheckingRegistration(false);
       }
     };
+
     checkIfRegistered();
   }, [event, session?.user?.id]);
 
-  // Not Found Section
   if (!event) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-[#101625] via-[#1B1828] to-[#111117] text-[#F6F1E2] p-6 flex justify-center items-center">
@@ -176,7 +185,7 @@ export default function EventDetailPage() {
       <ScrollProgress />
       <div
         ref={containerRef}
-        className="min-h-screen relative overflow-hidden text-[#F6F1E2] px-2 sm:px-6 flex justify-center py-10 sm:py-20 "
+        className="min-h-screen relative overflow-hidden text-[#F6F1E2] p-6 flex justify-center py-20"
         style={{
           background: `
             radial-gradient(circle at 20% 30%, 
@@ -187,17 +196,17 @@ export default function EventDetailPage() {
           `,
         }}
       >
-        {/* Pantheon Logo */}
-        <div
-          className="absolute inset-0 opacity-5 bg-no-repeat bg-center pointer-events-none"
+        {/* Pantheon Background Logo */}
+        <div 
+          className="absolute inset-0 opacity-5 bg-no-repeat bg-center"
           style={{
             backgroundImage: "url('/pantheon/pantheon_Emblem_White.png')",
             backgroundSize: "800px",
           }}
         />
-
-        {/* Blueprint Grid */}
-        <div className="absolute inset-0 opacity-10 pointer-events-none">
+        
+        {/* Blueprint Grid Overlay */}
+        <div className="absolute inset-0 opacity-10">
           <div className="w-full h-full" style={{
             backgroundImage: `
               linear-gradient(rgba(255,213,133,0.4) 1px, transparent 1px),
@@ -209,35 +218,43 @@ export default function EventDetailPage() {
           }} />
         </div>
 
-        {/* Floating Orbs (decorative) */}
-        <motion.div className="absolute top-20 left-[10%] w-32 h-32 rounded-full blur-xl opacity-30 pointer-events-none"
+        {/* Floating Orbs */}
+        <motion.div
+          className="absolute top-20 left-[10%] w-32 h-32 rounded-full blur-xl opacity-30"
           style={{
             background: 'radial-gradient(circle, #FFD587 0%, transparent 70%)'
           }}
           animate={{
-            y: [-20, 20, -20], x: [-10, 10, -10]
+            y: [-20, 20, -20],
+            x: [-10, 10, -10],
           }}
           transition={{
-            duration: 8, repeat: Infinity, ease: "easeInOut"
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut"
           }}
         />
-        <motion.div className="absolute top-40 right-[15%] w-24 h-24 rounded-full blur-xl opacity-25 pointer-events-none"
+        <motion.div
+          className="absolute top-40 right-[15%] w-24 h-24 rounded-full blur-xl opacity-25"
           style={{
             background: 'radial-gradient(circle, #9D2F6A 0%, transparent 70%)'
           }}
           animate={{
-            y: [20, -20, 20], x: [10, -10, 10]
+            y: [20, -20, 20],
+            x: [10, -10, 10],
           }}
           transition={{
-            duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 1
           }}
         />
 
-        {/* Event Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="max-w-4xl w-full relative backdrop-blur-xl bg-black/30 border border-[#FFD587]/20 rounded-2xl overflow-hidden shadow-2xl mt-16 md:mt-10 lg:mt-0 "
+          className="max-w-4xl w-full relative backdrop-blur-xl bg-black/30 border border-[#FFD587]/20 rounded-2xl overflow-hidden shadow-2xl"
           style={{
             boxShadow: `
               0 0 60px rgba(255,213,133,0.1),
@@ -246,13 +263,13 @@ export default function EventDetailPage() {
             `,
           }}
         >
-          {/* Card Corners (Decor) */}
+          {/* Corner Decorations */}
           <div className="absolute top-4 left-4 w-8 h-8 border-l-2 border-t-2 border-[#FFD587]/60" />
           <div className="absolute top-4 right-4 w-8 h-8 border-r-2 border-t-2 border-[#9D2F6A]/60" />
           <div className="absolute bottom-4 left-4 w-8 h-8 border-l-2 border-b-2 border-[#FFD587]/60" />
           <div className="absolute bottom-4 right-4 w-8 h-8 border-r-2 border-b-2 border-[#9D2F6A]/60" />
 
-          <div className="p-4 md:p-8 flex flex-col gap-0 md:gap-8">
+          <div className="p-8 flex flex-col gap-8">
             {/* Close Button */}
             <motion.div
               whileHover={{ scale: 1.1 }}
@@ -260,10 +277,19 @@ export default function EventDetailPage() {
               className="self-end p-2 cursor-pointer text-[#FFD587] hover:text-[#FFD587]/80 transition-colors"
               onClick={() => router.push("/events")}
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none"
-                viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round"
-                  strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-6 h-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
               </svg>
             </motion.div>
 
@@ -277,46 +303,50 @@ export default function EventDetailPage() {
                   </span>
                 </div>
               </div>
-              <div ref={circuitLineRef}
-                className="h-[1px] bg-gradient-to-r from-[#FFD587] via-[#FF4D52] to-[#9D2F6A]/50 w-full mb-6 mt-1" />
+
+              <div
+                ref={circuitLineRef}
+                className="h-[1px] bg-gradient-to-r from-[#FFD587] via-[#FF4D52] to-[#9D2F6A]/50 w-full mb-6 mt-1"
+              ></div>
             </div>
 
-            {/* Upper: Image + Info */}
-            <div className="flex flex-col md:flex-row items-center md:items-start gap-8 w-full">
-              {/* Image */}
+            {/* Upper Side */}
+            <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
+              {/* Left: Image */}
               <motion.div
                 ref={imageRef}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="relative w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg aspect-square rounded-xl overflow-hidden border border-[#FFD587]/20 group bg-black/40"
+                className="relative w-96 h-96 rounded-xl overflow-hidden border border-[#FFD587]/20 group bg-black/40"
               >
                 <Image
                   src={event.imgURL}
                   alt={event.name}
                   width={400}
                   height={400}
-                  className="object-contain w-full h-full transition-transform duration-500"
+                  className="object-contain transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent opacity-60" />
-                {/* Image Corners */}
+
+                {/* Corner decorations for image */}
                 <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-[#FFD587]/60" />
                 <div className="absolute top-2 right-2 w-4 h-4 border-r-2 border-t-2 border-[#9D2F6A]/60" />
                 <div className="absolute bottom-2 left-2 w-4 h-4 border-l-2 border-b-2 border-[#FFD587]/60" />
                 <div className="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-[#9D2F6A]/60" />
               </motion.div>
 
-              {/* Info */}
+              {/* Right: Content */}
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="flex-1 space-y-6 w-full max-w-xl"
+                className="flex-1 space-y-6"
               >
                 <div>
                   <div className="flex items-center gap-2 mb-2">
                     <div className="h-[1px] w-12 bg-gradient-to-r from-[#FFD587] to-transparent"></div>
                   </div>
-                  <h1
-                    className="text-2xl sm:text-3xl md:text-4xl font-['pricedown'] text-transparent bg-clip-text tracking-wider break-words"
+                  <h1 
+                    className="text-3xl md:text-4xl font-['pricedown'] text-transparent bg-clip-text tracking-wider"
                     style={{
                       background: 'linear-gradient(135deg, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)',
                       WebkitBackgroundClip: 'text',
@@ -327,8 +357,7 @@ export default function EventDetailPage() {
                   </h1>
                 </div>
 
-                {/* Info Grid: Responsive */}
-                <div className="grid gap-4 text-[#F6F1E2]/70 grid-cols-1 sm:grid-cols-2">
+                <div className="grid gap-4 text-[#F6F1E2]/70">
                   <div className="flex items-center gap-3 bg-black/40 p-3 rounded-lg backdrop-blur-sm border border-[#FFD587]/10">
                     <Calendar className="w-5 h-5 text-[#FFD587]" />
                     <span className="font-['Blinker']">
@@ -338,7 +367,8 @@ export default function EventDetailPage() {
                   <div className="flex items-center gap-3 bg-black/40 p-3 rounded-lg backdrop-blur-sm border border-[#FFD587]/10">
                     <Star className="w-5 h-5 text-[#FFD587]" />
                     <span className="font-['Blinker']">
-                      Category: <span className="text-[#F6F1E2]">{event.category}</span>
+                      Category:{" "}
+                      <span className="text-[#F6F1E2]">{event.category}</span>
                     </span>
                   </div>
                   <div className="flex items-center gap-3 bg-black/40 p-3 rounded-lg backdrop-blur-sm border border-[#FFD587]/10">
@@ -365,12 +395,13 @@ export default function EventDetailPage() {
                 <motion.button
                   whileHover={{ scale: isRegistered ? 1 : 1.02 }}
                   whileTap={{ scale: isRegistered ? 1 : 0.98 }}
-                  className={`w-full px-4 py-3 text-base sm:text-lg md:text-xl font-['Blinker'] tracking-wide rounded-lg transition-all duration-300 border mt-4 text-[#F6F1E2] flex items-center justify-center gap-2 ${isRegistered
-                    ? 'bg-green-600/80 border-green-400/30 cursor-default'
-                    : 'hover:shadow-lg hover:shadow-[#FFD587]/20 border-[#FFD587]/20 cursor-pointer'
-                    }`}
+                  className={`w-full px-6 py-4 font-['Blinker'] tracking-wide rounded-lg transition-all duration-300 border mt-4 text-[#F6F1E2] flex items-center justify-center gap-2 ${
+                    isRegistered 
+                      ? 'bg-green-600/80 border-green-400/30 cursor-default' 
+                      : 'hover:shadow-lg hover:shadow-[#FFD587]/20 border-[#FFD587]/20 cursor-pointer'
+                  }`}
                   style={{
-                    background: isRegistered
+                    background: isRegistered 
                       ? 'linear-gradient(135deg, #10B981 0%, #059669 50%, #047857 100%)'
                       : 'linear-gradient(135deg, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)',
                   }}
@@ -397,17 +428,19 @@ export default function EventDetailPage() {
                 </motion.button>
               </motion.div>
             </div>
-            {/* Bottom Details */}
+
+            {/* Bottom Side */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="space-y-8 md:space-y-10"
+              className="space-y-10"
             >
               {/* Prize */}
               {event.prize && (
-                <div className="p-4 md:p-6 rounded-xl bg-black/40 backdrop-blur-sm border border-[#FFD587]/20 relative">
+                <div className="p-6 rounded-xl bg-black/40 backdrop-blur-sm border border-[#FFD587]/20 relative">
                   <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-[#FFD587]/60" />
                   <div className="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-[#9D2F6A]/60" />
+
                   <div className="flex items-center gap-2 mb-3">
                     <Award className="w-5 h-5 text-[#FFD587]" />
                     <h3 className="text-2xl font-['Blinker'] text-[#FFD587]">
@@ -419,9 +452,10 @@ export default function EventDetailPage() {
               )}
 
               {/* Description */}
-              <div className="p-4 md:p-6 rounded-xl bg-black/40 backdrop-blur-sm border border-[#FFD587]/10 relative">
+              <div className="p-6 rounded-xl bg-black/40 backdrop-blur-sm border border-[#FFD587]/10 relative">
                 <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-[#FFD587]/60" />
                 <div className="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-[#9D2F6A]/60" />
+
                 <div className="flex items-center gap-2 mb-4">
                   <Code className="w-5 h-5 text-[#FFD587]" />
                   <h3 className="text-2xl font-['Blinker'] text-[#FFD587]">
@@ -438,15 +472,17 @@ export default function EventDetailPage() {
 
               {/* Rules */}
               {event.rules && event.rules.length > 0 && (
-                <div className="p-4 md:p-6 rounded-xl bg-black/40 backdrop-blur-sm border border-[#FFD587]/10 relative">
+                <div className="p-6 rounded-xl bg-black/40 backdrop-blur-sm border border-[#FFD587]/10 relative">
                   <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-[#FFD587]/60" />
                   <div className="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-[#9D2F6A]/60" />
+
                   <div className="flex items-center gap-2 mb-4">
                     <Terminal className="w-5 h-5 text-[#FFD587]" />
                     <h3 className="text-2xl font-['Blinker'] text-[#FFD587]">
                       Rules and Regulations
                     </h3>
                   </div>
+
                   <ul className="list-none space-y-4 ml-2">
                     {event.rules.map((rule: string, index: number) => (
                       <motion.li
@@ -467,40 +503,46 @@ export default function EventDetailPage() {
               )}
 
               {/* Judgement Criteria */}
-              {event.judgement_criteria && event.judgement_criteria.length > 0 && (
-                <div className="p-4 md:p-6 rounded-xl bg-black/40 backdrop-blur-sm border border-[#FFD587]/10 relative">
-                  <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-[#FFD587]/60" />
-                  <div className="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-[#9D2F6A]/60" />
-                  <div className="flex items-center gap-2 mb-4">
-                    <Award className="w-5 h-5 text-[#FFD587]" />
-                    <h3 className="text-2xl font-['Blinker'] text-[#FFD587]">
-                      Judgement Criteria
-                    </h3>
-                  </div>
-                  <ul className="list-none space-y-4 ml-2">
-                    {event.judgement_criteria.map((c: string, i: number) => (
-                      <motion.li
-                        key={i}
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: i * 0.1 }}
-                        className="flex items-start gap-4 text-lg text-[#F6F1E2]/90 font-['Blinker']"
-                      >
-                        <span className="text-[#FFD587] font-['Blinker'] w-6 text-right">
-                          {(i + 1).toString().padStart(2, "0")}.
-                        </span>
-                        <span>{c}</span>
-                      </motion.li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+              {event.judgement_criteria &&
+                event.judgement_criteria.length > 0 && (
+                  <div className="p-6 rounded-xl bg-black/40 backdrop-blur-sm border border-[#FFD587]/10 relative">
+                    <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-[#FFD587]/60" />
+                    <div className="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-[#9D2F6A]/60" />
 
-              {/* Contact Info */}
+                    <div className="flex items-center gap-2 mb-4">
+                      <Award className="w-5 h-5 text-[#FFD587]" />
+                      <h3 className="text-2xl font-['Blinker'] text-[#FFD587]">
+                        Judgement Criteria
+                      </h3>
+                    </div>
+
+                    <ul className="list-none space-y-4 ml-2">
+                      {event.judgement_criteria.map(
+                        (criteria: string, index: number) => (
+                          <motion.li
+                            key={index}
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: index * 0.1 }}
+                            className="flex items-start gap-4 text-lg text-[#F6F1E2]/90 font-['Blinker']"
+                          >
+                            <span className="text-[#FFD587] font-['Blinker'] w-6 text-right">
+                              {(index + 1).toString().padStart(2, "0")}.
+                            </span>
+                            <span>{criteria}</span>
+                          </motion.li>
+                        )
+                      )}
+                    </ul>
+                  </div>
+                )}
+
+              {/* Contact Information */}
               {event.contact && event.contact.length > 0 && (
-                <div className="p-4 md:p-6 rounded-xl bg-black/40 backdrop-blur-sm border border-[#FFD587]/10 relative">
+                <div className="p-6 rounded-xl bg-black/40 backdrop-blur-sm border border-[#FFD587]/10 relative">
                   <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-[#FFD587]/60" />
                   <div className="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-[#9D2F6A]/60" />
+
                   <div className="flex items-center gap-2 mb-4">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -520,13 +562,14 @@ export default function EventDetailPage() {
                       Contact Information
                     </h3>
                   </div>
+
                   <ul className="space-y-3 ml-7">
-                    {event.contact.map((contact: string, idx: number) => (
+                    {event.contact.map((contact: string, index: number) => (
                       <motion.li
-                        key={idx}
+                        key={index}
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: idx * 0.1 }}
+                        transition={{ delay: index * 0.1 }}
                         className="text-lg text-[#F6F1E2]/90 font-['Blinker']"
                       >
                         {contact}
@@ -552,6 +595,19 @@ export default function EventDetailPage() {
           }}
         />
       </div>
+
+      {/* Registration Modal */}
+      <EventRegistrationModal
+        isOpen={showRegistrationModal}
+        onClose={() => setShowRegistrationModal(false)}
+        onRegistrationSuccess={() => setIsRegistered(true)}
+        event={{ 
+          id: event.id, 
+          name: event.name,
+          min: event.min,
+          max: event.max
+        }}
+      />
     </RouteLayout>
   );
 }
