@@ -3,10 +3,10 @@ import { prisma } from "@/lib/prisma"; // adjust path
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { eventId: string } }
+  { params }: { params: { id: string } }
 ) {
   try {
-    const { eventId } = params;
+    const { id: eventId } = params;
     const { searchParams } = new URL(req.url);
     const teamCode = searchParams.get("teamCode");
 
@@ -33,7 +33,6 @@ export async function GET(
         teamId_eventId: { teamId: team.id, eventId },
       },
       include: {
-        event: { select: { id: true, name: true } },
         members: {
           include: {
             teamMember: {
@@ -56,8 +55,8 @@ export async function GET(
       registered: true,
       data: {
         team,
-        event: registration.event,
-        members: registration.members.map((m) => ({
+        eventId: registration.eventId,
+        members: registration.members.map((m:any) => ({
           id: m.teamMember.id,
           memberName: m.teamMember.memberName,
           role: m.teamMember.role,

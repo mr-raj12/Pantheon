@@ -20,6 +20,19 @@ export const createTeam = async ( payload: any): Promise<any> => {
       throw new Error("Unauthorized - Please login again");
     }
 
-    throw new Error(error.response?.data?.message || "Failed to create post");
+    if (error.response?.status === 400) {
+      throw new Error(error.response?.data?.error || "Invalid team data provided");
+    }
+
+    if (error.response?.status >= 500) {
+      throw new Error("Server error. Please try again later.");
+    }
+
+    // For network errors or other issues
+    if (!error.response) {
+      throw new Error("Network error. Please check your connection and try again.");
+    }
+
+    throw new Error(error.response?.data?.error || error.response?.data?.message || "Failed to create team");
   }
 };
