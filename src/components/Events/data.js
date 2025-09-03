@@ -115,6 +115,7 @@ export const Eventsday = [
     description:
       "Step into the spotlight at Pantheon's grand techfest, where the Leo Club proudly presents 'Mr. and Miss Pantheon.' This pageant extravaganza is a dazzling showcase of charisma, talent, and intellect, featuring rounds that put participants' personalities, talents, and wits to the test. The evening culminates in a mesmerizing Ramp Walk and a thrilling Questioning Round by our esteemed panel, all leading to the crowning of the next Mr. and Miss Pantheon. Join us for an unforgettable night of glamour and brilliance, where stars are born, and legends are crowned!",
     rules: [
+      "'Mandatory registration is required to participate in this event on the club\'s website: https://www.leoclubbitmesra.in/events '",
       "The participants shortlisted for further rounds need to be present for all the training rounds. In case of absence, they shall be disqualified.",
       "The participants are expected to conduct themselves in a dignified way during the panel rounds.",
       "The final round will be judged by the jury and their decision would be final and abiding.",
@@ -545,7 +546,7 @@ export const Eventsday = [
   {
     id: 21,
     imgURL:
-      "https://res.cloudinary.com/testifywebdev/image/upload/v1756896504/FC_Club_pantheon_pkxkji.jpg",
+      "https://res.cloudinary.com/djs2cpfmg/image/upload/v1756924597/FINANCE_3_behxop.png",
     name: "Trail of Deception",
     club: "Finance",
     category: "INFORMAL",
