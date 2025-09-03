@@ -484,11 +484,11 @@ export const Eventsday = [
       "Round 2 features the top three finalists in custom squad matches."
     ],
     "judgement_criteria": [],
-    "contact": ["Shivam - 9470356441"],
-    "venue": "NCC",
+    "contact": ["Hameed - 8125903554"],
+    "venue": "233A,234",
     "time": "Round 1- 11.30 AM - 12:30 PM, Round 2 - 12.30 PM - 2:30 PM",
-    "min": 1,
-    "max": 2,
+    "min": 4,
+    "max": 4,
     "day": 2
   },
   {
