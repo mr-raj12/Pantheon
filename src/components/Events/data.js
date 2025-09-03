@@ -659,7 +659,7 @@ export const Eventsday = [
     imgURL:
       "https://res.cloudinary.com/testifywebdev/image/upload/v1756896506/render_replicas_tusshh.png",
     name: "RENDER REPLICAS",
-    club: "180 DEGREES CONSULTING",
+    club: "SDS",
     category: "FORMAL",
     prize: "120,100,80.",
     theme: "AI Art",
@@ -672,7 +672,7 @@ export const Eventsday = [
       "A true test of imagination, precision, and AI mastery.",
     ],
     contact: ["Amar: 7782951149"],
-    venue: "LH 2",
+    venue: "LH 1",
     time: "11:00 AM -3:00 PM",
     min: 1,
     max: 2,
