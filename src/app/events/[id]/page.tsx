@@ -6,6 +6,7 @@ import { Eventsday } from "@/components/Events/data";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import gsap from "gsap";
+import { useSession } from "next-auth/react";
 import {
   MapPin,
   Clock,
@@ -15,11 +16,14 @@ import {
   Cpu,
   Award,
   Terminal,
+  CheckCircle,
 } from "lucide-react";
 import RouteLayout from "@/components/Layout/RouteLayout";
 import Lenis from "lenis";
 import { ScrollProgress } from "@/components/magicui/scroll-progress";
 import EventRegistrationModal from "@/components/Events/EventRegistrationModal";
+import { checkRegistrationStatus } from "@/services/eventServices/registerEventService";
+import { byUserTeam } from "@/services/teamServices/byUserService";
 
 // Define proper types for the event and user
 interface EventType {
@@ -45,7 +49,10 @@ export default function EventDetailPage() {
   const { id } = useParams();
   const [event, setEvent] = useState<EventType | null>(null);
   const [showRegistrationModal, setShowRegistrationModal] = useState(false);
+  const [isRegistered, setIsRegistered] = useState(false);
+  const [checkingRegistration, setCheckingRegistration] = useState(false);
   const router = useRouter();
+  const { data: session } = useSession();
 
   // Refs for animations
   const containerRef = useRef<HTMLDivElement>(null);
@@ -135,6 +142,36 @@ export default function EventDetailPage() {
       setEvent((foundEvent as EventType) || null);
     }
   }, [id]);
+
+  // Check registration status when event and session are available
+  useEffect(() => {
+    const checkIfRegistered = async () => {
+      if (!event || !session?.user?.id) {
+        setIsRegistered(false);
+        return;
+      }
+      
+      setCheckingRegistration(true);
+      try {
+        const teamResponse = await byUserTeam({ userId: session.user.id });
+        if (teamResponse.team) {
+          const status = await checkRegistrationStatus(
+            event.id.toString(),
+            teamResponse.team.teamCode
+          );
+          setIsRegistered(status.registered);
+        } else {
+          setIsRegistered(false);
+        }
+      } catch (err) {
+        setIsRegistered(false);
+      } finally {
+        setCheckingRegistration(false);
+      }
+    };
+
+    checkIfRegistered();
+  }, [event, session?.user?.id]);
 
   if (!event) {
     return (
@@ -371,15 +408,38 @@ export default function EventDetailPage() {
 
                 {/* Register Button */}
                 <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="w-full px-6 py-4 font-['Blinker'] tracking-wide rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-[#FFD587]/20 border border-[#FFD587]/20 mt-4 text-[#F6F1E2]"
+                  whileHover={{ scale: isRegistered ? 1 : 1.02 }}
+                  whileTap={{ scale: isRegistered ? 1 : 0.98 }}
+                  className={`w-full px-6 py-4 font-['Blinker'] tracking-wide rounded-lg transition-all duration-300 border mt-4 text-[#F6F1E2] flex items-center justify-center gap-2 ${
+                    isRegistered 
+                      ? 'bg-green-600/80 border-green-400/30 cursor-default' 
+                      : 'hover:shadow-lg hover:shadow-[#FFD587]/20 border-[#FFD587]/20 cursor-pointer'
+                  }`}
                   style={{
-                    background: 'linear-gradient(135deg, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)',
+                    background: isRegistered 
+                      ? 'linear-gradient(135deg, #10B981 0%, #059669 50%, #047857 100%)'
+                      : 'linear-gradient(135deg, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)',
                   }}
-                  onClick={() => setShowRegistrationModal(true)}
+                  onClick={() => {
+                    if (!isRegistered) {
+                      setShowRegistrationModal(true);
+                    }
+                  }}
+                  disabled={checkingRegistration}
                 >
-                  REGISTER NOW
+                  {checkingRegistration ? (
+                    <>
+                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                      CHECKING...
+                    </>
+                  ) : isRegistered ? (
+                    <>
+                      <CheckCircle className="w-5 h-5" />
+                      ALREADY REGISTERED
+                    </>
+                  ) : (
+                    'REGISTER NOW'
+                  )}
                 </motion.button>
               </motion.div>
             </div>
@@ -542,6 +602,7 @@ export default function EventDetailPage() {
       <EventRegistrationModal
         isOpen={showRegistrationModal}
         onClose={() => setShowRegistrationModal(false)}
+        onRegistrationSuccess={() => setIsRegistered(true)}
         event={{ 
           id: event.id, 
           name: event.name,

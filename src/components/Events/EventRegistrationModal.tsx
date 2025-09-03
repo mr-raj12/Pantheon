@@ -20,6 +20,7 @@ import { Eventsday } from "@/components/Events/data";
 interface EventRegistrationModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onRegistrationSuccess?: () => void;
   event: {
     id: number;
     name: string;
@@ -53,6 +54,7 @@ interface Team {
 export default function EventRegistrationModal({
   isOpen,
   onClose,
+  onRegistrationSuccess,
   event,
 }: EventRegistrationModalProps) {
   const { data: session } = useSession();
@@ -110,9 +112,7 @@ export default function EventRegistrationModal({
       
       if (response.team) {
         setTeam(response.team);
-        // Pre-select minimum required members or all if less than minimum
-        const membersToSelect = response.team.members.slice(0, Math.min(maxMembers, response.team.members.length));
-        setSelectedMembers(membersToSelect.map((member: TeamMember) => member.id));
+        setSelectedMembers([]);
       } else {
         toast.error("You need to create or join a team first to register for events.");
       }
@@ -136,21 +136,14 @@ export default function EventRegistrationModal({
         setIsRegistered(status.registered);
       }
     } catch (err) {
-      // Silent fail for registration check
-      console.error("Failed to check registration status:", err);
     }
   };
 
   const handleMemberToggle = (memberId: string) => {
     setSelectedMembers(prev => {
       if (prev.includes(memberId)) {
-        // Allow deselection only if we have more than minimum
-        if (prev.length > minMembers) {
-          return prev.filter(id => id !== memberId);
-        } else {
-          toast.error(`You must select at least ${minMembers} member(s) for this event`);
-          return prev;
-        }
+        // Always allow deselection
+        return prev.filter(id => id !== memberId);
       } else {
         // Allow selection only if we haven't reached maximum
         if (prev.length < maxMembers) {
@@ -194,6 +187,11 @@ export default function EventRegistrationModal({
       toast.dismiss();
       toast.success("Successfully registered for the event!");
       setIsRegistered(true);
+      
+      // Call the callback to update parent component
+      if (onRegistrationSuccess) {
+        onRegistrationSuccess();
+      }
       
       // Close modal after success
       setTimeout(() => {
@@ -384,9 +382,9 @@ export default function EventRegistrationModal({
                   >
                     {team.members.map((member) => {
                       const isSelected = selectedMembers.includes(member.id);
-                      const canDeselect = selectedMembers.length > minMembers;
                       const canSelect = selectedMembers.length < maxMembers;
-                      const isDisabled = (isSelected && !canDeselect) || (!isSelected && !canSelect);
+                      // Always allow deselection, only prevent selection if at max
+                      const isDisabled = !isSelected && !canSelect;
                       
                       return (
                         <motion.div
