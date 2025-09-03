@@ -1,5 +1,5 @@
 "use client";
-import { useParams } from "next/navigation";
+import { redirect, useParams } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { Eventsday } from "@/components/Events/data";
@@ -408,6 +408,9 @@ export default function EventDetailPage() {
                   onClick={() => {
                     if (!isRegistered) {
                       setShowRegistrationModal(true);
+                      if (event.id === 27 || event.id === 4) {
+                        redirect("https://www.leoclubbitmesra.in/events");
+                      }
                     }
                   }}
                   disabled={checkingRegistration}
