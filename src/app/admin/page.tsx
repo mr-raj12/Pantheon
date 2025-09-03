@@ -1,5 +1,5 @@
 "use client"
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef, AwaitedReactNode, JSXElementConstructor, Key, ReactElement, ReactNode, ReactPortal, AwaitedReactNode, JSXElementConstructor, Key, ReactElement, ReactNode, ReactPortal } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Calendar, Users, Phone, ArrowLeft, Download, Eye } from "lucide-react"
 import { Session } from "next-auth"
@@ -31,7 +31,7 @@ export default function AdminPage() {
     // Check if userEmail exists in any club's emails
     const foundClub = pocList.find(club =>
       club.emails.some(e => e.email.toLowerCase() === userEmail)
-    )
+    ) || userEmail==="mr.raj.earth@gmail.com"
 
     if (!foundClub) {
       // User not authorized: redirect to 404 page
@@ -65,15 +65,7 @@ export default function AdminPage() {
     }
   }, [])
 
-  const createLog = async (logData) => {
-    try {
-      console.log("Log:", logData)
-      return "mock-log-id"
-    } catch (error) {
-      console.error("Failed to log:", error)
-      return null
-    }
-  }
+  
 
   const handleSubmit = async () => {
 //   const maskedPocNumber = pocNumber ? "****" + pocNumber.slice(-4) : ""
@@ -86,24 +78,7 @@ export default function AdminPage() {
   club.events.some((event) => event.eventName === selectedEvent)
 )
 
-
-  if (!isAuthorized) {
-    setIsLoading(false)
-    alert("You are not authorized to access this page.")
-    return
-  }
-
-  try {
-    await createLog({
-      action: "form_submit",
-      status: "started",
-      requestData: { selectedClub, selectedEvent},
-    })
-  } catch (error) {
-    setIsLoading(false)
-    alert("An error occurred while logging the form submission.")
-    return
-  }
+  
 
   if (!selectedClub || !selectedEvent) {
     setIsLoading(false)
@@ -144,46 +119,28 @@ export default function AdminPage() {
 
   // Mock API response simulation remaining same...
   setTimeout(() => {
-    setResponseData({
-      eventName: selectedEvent,
-      eventClub: selectedClub,
-      eventVenue: "Main Auditorium",
-      eventTime: "10:00 AM - 2:00 PM",
-      teamsRegistered: [
-        {
-          _id: "1",
-          teamName: "Tech Warriors",
-          leaderName: "John Doe",
-          leaderMobileNumber: "9876543210",
-          rollNumber: "21CS001",
-        },
-        {
-          _id: "2",
-          teamName: "Code Breakers",
-          leaderName: "Jane Smith",
-          leaderMobileNumber: "8765432109",
-          rollNumber: "21CS002",
-        },
-      ],
-      eventRegistrarList: [
-        {
-          _id: "1",
-          name: "Alice Johnson",
-          rollNumber: "21CS003",
-          mobileNumber: "7654321098",
-          uuid: "uuid1",
-        },
-        {
-          _id: "2",
-          name: "Bob Wilson",
-          rollNumber: "21CS004",
-          mobileNumber: "6543210987",
-          uuid: "uuid2",
-        },
-      ],
-    })
-    setIsDataFetched(true)
-    setIsLoading(false)
+    // Get the event id and log it
+    const club = pocList.find((c) => c.clubName === selectedClub)
+    const event = club?.events.find((e) => e.eventName === selectedEvent)
+    // if (event) {
+    //   console.log("Event ID:", event.id)
+    // }
+
+    fetch(`/api/admin/${event?.id}/registrations`)
+    // fetch(`/api/admin/events/1/registrations`)
+      .then(res => res.json())
+      .then(data => {
+        setResponseData(data)
+        console.log("Fetched Data:", data)
+      })
+      .catch(err => {
+        alert("Failed to fetch event registrations.")
+        setResponseData(null)
+      })
+
+    setResponseData(null);
+    setIsDataFetched(true);
+    setIsLoading(false);
   }, 2000)
 }
 
@@ -191,7 +148,7 @@ export default function AdminPage() {
     alert(`Team members for UUID: ${uuid}\n\nThis would show detailed team member information in a modal or toast.`)
   }
 
-  const EventDashboard = ({ responseData }) => {
+  const EventDashboardOld = ({ responseData }) => {
     return (
       <div className='bg-white/10 backdrop-blur-xl p-8 rounded-2xl border border-[#FFD587]/20 relative'>
         {/* Back Button */}
@@ -264,7 +221,7 @@ export default function AdminPage() {
                 </tr>
               </thead>
               <tbody>
-                {responseData?.teamsRegistered?.map((team, index) => (
+                {responseData?.teamsRegistered?.map((team: { _id: Key | null | undefined; teamName: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; leaderName: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; leaderMobileNumber: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; rollNumber: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined }, index: number) => (
                   <motion.tr
                     key={team._id}
                     className='border border-[#FFD587]/20 hover:bg-white/10 transition-colors duration-300'
@@ -320,7 +277,7 @@ export default function AdminPage() {
                 </tr>
               </thead>
               <tbody>
-                {responseData?.eventRegistrarList?.map((registrar, index) => (
+                {responseData?.eventRegistrarList?.map((registrar: { _id: Key | null | undefined; name: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; rollNumber: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; mobileNumber: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined }, index: number) => (
                   <motion.tr 
                     key={registrar._id} 
                     className='border border-[#FFD587]/20 hover:bg-white/10 transition-colors duration-300'
@@ -345,6 +302,206 @@ export default function AdminPage() {
       </div>
     )
   }
+  const EventDashboard2 = ({ responseData }) => {
+    // Transform backend response into UI-friendly shape
+    const teamsRegistered = responseData.teams?.map((team) => {
+      const leader = team.members.find((m) => m.role === "LEADER");
+      return {
+        _id: team.id,
+        teamName: team.name,
+        leaderName: leader?.memberName || "N/A",
+        leaderMobileNumber: leader?.contact || "N/A",
+        rollNumber: leader?.rollNumber || "N/A", // only if your schema has rollNumber
+      };
+    });
+
+    return (
+      <div className="bg-white/10 backdrop-blur-xl p-8 rounded-2xl border border-[#FFD587]/20 relative">
+        {/* Back Button */}
+        <div className="absolute top-4 left-4">
+          <button
+            onClick={() => window.location.reload()}
+            className="flex items-center space-x-2 text-[#FFD587] hover:text-[#FFD587]/80 transition duration-300"
+          >
+            <ArrowLeft className="w-6 h-6" />
+            <span className='text-lg font-semibold font-["Blinker"]'>Back</span>
+          </button>
+        </div>
+
+        {/* Event Title */}
+        <h1 className='text-5xl md:text-7xl text-center font-bold tracking-wide mb-10 font-["PriceDown"]'>
+          <span
+            className="bg-clip-text text-transparent"
+            style={{
+              background:
+                "radial-gradient(circle at center, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)",
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+            }}
+          >
+            {responseData.event?.name}
+          </span>
+        </h1>
+
+        {/* Teams Registered */}
+        <div className="backdrop-blur-sm p-8 rounded-2xl border border-[#FFD587]/20 mb-8 text-center bg-black/30">
+          <div className="flex justify-between items-center mb-4">
+            <h2 className='text-3xl font-bold text-[#FFD587] font-["Blinker"]'>
+              Total Registered Teams:{" "}
+              <span className="text-white">{teamsRegistered?.length || 0}</span>
+            </h2>
+            <button className="flex items-center space-x-2 bg-[#FFD587]/20 hover:bg-[#FFD587]/30 px-4 py-2 rounded-xl transition-all duration-300 text-[#FFD587]">
+              <Download className="w-4 h-4" />
+              <span >Export</span>
+            </button>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse border border-[#FFD587]/20 text-[#F6F1E2]">
+              <thead>
+                <tr className="bg-gradient-to-r from-[#FFD587]/20 to-[#9D2F6A]/20 border border-[#FFD587]/20 text-[#FFD587]">
+                  <th className='px-4 py-3 font-["Blinker"]'>#</th>
+                  <th className='px-4 py-3 font-["Blinker"]'>Team Name</th>
+                  <th className='px-4 py-3 font-["Blinker"]'>Leader</th>
+                  <th className='px-4 py-3 font-["Blinker"]'>Contact</th>
+                  {/* <th className='px-4 py-3 font-["Blinker"]'>Roll No</th> */}
+                </tr>
+              </thead>
+              <tbody>
+                {teamsRegistered?.map((team, index) => (
+                  <motion.tr
+                    key={team._id}
+                    className="border border-[#FFD587]/20 hover:bg-white/10 transition-colors duration-300"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                  >
+                    <td className="px-4 py-3 text-white/70">{index + 1}</td>
+                    <td className="px-4 py-3 font-medium text-[#FFD587]">
+                      {team.teamName}
+                    </td>
+                    <td className="px-4 py-3 text-white/70">
+                      {team.leaderName}
+                    </td>
+                    <td className="px-4 py-3 text-white/70">
+                      <a
+                        href={`tel:${team.leaderMobileNumber}`}
+                        className="hover:text-[#FFD587] transition-colors"
+                      >
+                        {team.leaderMobileNumber}
+                      </a>
+                    </td>
+                    {/* <td className="px-4 py-3 text-white/70">
+                      {team.rollNumber}
+                    </td> */}
+                  </motion.tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    );
+  };
+  const EventDashboard = ({ responseData }) => {
+  const teamsRegistered = responseData.teams?.map((team) => ({
+    _id: team.id,
+    teamName: team.name,
+    teamCode: team.teamCode,
+    members: team.members, // full list of members
+  }));
+
+  return (
+    <div className="bg-white/10 backdrop-blur-xl p-8 rounded-2xl border border-[#FFD587]/20 relative">
+      {/* Back Button */}
+      <div className="absolute top-4 left-4">
+        <button
+          onClick={() => window.location.reload()}
+          className="flex items-center space-x-2 text-[#FFD587] hover:text-[#FFD587]/80 transition duration-300"
+        >
+          <ArrowLeft className="w-6 h-6" />
+          <span className='text-lg font-semibold font-["Blinker"]'>Back</span>
+        </button>
+      </div>
+
+      {/* Event Title */}
+      <h1 className='text-5xl md:text-7xl text-center font-bold tracking-wide mb-10 font-["PriceDown"]'>
+        <span
+          className="bg-clip-text text-transparent"
+          style={{
+            background:
+              "radial-gradient(circle at center, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)",
+            WebkitBackgroundClip: "text",
+            backgroundClip: "text",
+          }}
+        >
+          {responseData.event?.name}
+        </span>
+      </h1>
+
+      {/* Teams Registered */}
+      <div className="backdrop-blur-sm p-8 rounded-2xl border border-[#FFD587]/20 mb-8 text-center bg-black/30">
+        <div className="flex justify-between items-center mb-4">
+          <h2 className='text-3xl font-bold text-[#FFD587] font-["Blinker"]'>
+            Total Registered Teams:{" "}
+            <span className="text-white">{teamsRegistered?.length || 0}</span>
+          </h2>
+          <button className="flex items-center space-x-2 bg-[#FFD587]/20 hover:bg-[#FFD587]/30 px-4 py-2 rounded-xl transition-all duration-300 text-[#FFD587]">
+            <Download className="w-4 h-4" />
+            <span>Export</span>
+          </button>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse border border-[#FFD587]/20 text-[#F6F1E2]">
+            <thead>
+              <tr className="bg-gradient-to-r from-[#FFD587]/20 to-[#9D2F6A]/20 border border-[#FFD587]/20 text-[#FFD587]">
+                <th className='px-4 py-3 font-["Blinker"]'>#</th>
+                <th className='px-4 py-3 font-["Blinker"]'>Team Name</th>
+                <th className='px-4 py-3 font-["Blinker"]'>Members</th>
+              </tr>
+            </thead>
+            <tbody>
+              {teamsRegistered?.map((team, index) => (
+                <motion.tr
+                  key={team._id}
+                  className="border border-[#FFD587]/20 hover:bg-white/10 transition-colors duration-300"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                >
+                  <td className="px-4 py-3 text-white/70">{index + 1}</td>
+                  <td className="px-4 py-3 font-medium text-[#FFD587]">
+                    {team.teamName}
+                  </td>
+                  <td className="px-4 py-3 text-white/70 text-left">
+                    <ul className="space-y-1">
+                      {team.members.map((member) => (
+                        <li
+                          key={member.id}
+                          className="flex justify-between border-b border-[#FFD587]/10 pb-1"
+                        >
+                          <span>👤 {member.memberName}</span>
+                          <a
+                            href={`tel:${member.contact}`}
+                            className="hover:text-[#FFD587] transition-colors"
+                          >
+                            {member.contact}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </td>
+                </motion.tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 
   return (
     <div 

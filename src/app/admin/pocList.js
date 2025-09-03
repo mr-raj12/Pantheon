@@ -220,10 +220,12 @@ export const pocList = [
 
 export const Heads = [
   {
-    events: [
-      {
-        poc: [{ phone: "5432109876" }]
-      }
-    ]
+    email: "sarthakshreshtha345@gmail.com"
+  },
+  {
+    email: "btech10305.23@bitmesra.ac.in"
+  },
+  {
+    email: "mr.raj.earth@gmail.com"
   }
 ]
