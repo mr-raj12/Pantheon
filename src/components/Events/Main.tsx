@@ -246,7 +246,8 @@ export default function EventsPage() {
       
       {/* Blueprint Grid Overlay */}
       <div className="absolute inset-0 opacity-10">
-        <div className="w-full h-full" style={{
+        <div className="w-full h-full" 
+        style={{
           backgroundImage: `
             linear-gradient(rgba(255,213,133,0.4) 1px, transparent 1px),
             linear-gradient(90deg, rgba(255,213,133,0.4) 1px, transparent 1px),
@@ -254,7 +255,8 @@ export default function EventsPage() {
             linear-gradient(90deg, rgba(145,42,105,0.2) 1px, transparent 1px)
           `,
           backgroundSize: '60px 60px, 60px 60px, 120px 120px, 120px 120px'
-        }} />
+        }} 
+        />
       </div>
 
       {/* Floating Orbs */}

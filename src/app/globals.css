@@ -28,6 +28,17 @@
   font-weight: bolder;
   font-style: normal;
 }
+
+html, body {
+  background-color: #121212 !important; /* dark background */
+  color: #F6F1E2 !important;           /* light text */
+  min-height: 100%;
+  margin: 0;
+}
+
+:root {
+  color-scheme: dark; /* tells browser to render scrollbars, inputs, etc. in dark mode */
+}
 html {
   scroll-behavior: smooth;
 }
