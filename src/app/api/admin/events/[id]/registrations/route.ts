@@ -10,7 +10,7 @@ export async function GET(
   { params }: { params: { id: string } }
 ) {
   try {
-    const { id: eventId } = params;
+    const { id: eventId } = await params;
 
     // ✅ Optional: Protect with authentication/role check
     // const session = await getServerSession(authOptions);
