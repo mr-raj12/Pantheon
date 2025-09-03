@@ -201,7 +201,7 @@ const NightEvents = () => {
         {eventButtons}
       </div>
 
-      <AnimatePresence mode="wait">
+      {/* <AnimatePresence mode="wait">
         <motion.div
           key={selectedEvent.day}
           initial="hidden"
@@ -217,7 +217,7 @@ const NightEvents = () => {
             `,
           }}
         >
-          {/* Corner Decorations */}
+          {/* Corner Decorations */}{/*
           <div className="absolute top-4 left-4 w-8 h-8 border-l-2 border-t-2 border-[#FFD587]/60" />
           <div className="absolute top-4 right-4 w-8 h-8 border-r-2 border-t-2 border-[#9D2F6A]/60" />
           <div className="absolute bottom-4 left-4 w-8 h-8 border-l-2 border-b-2 border-[#FFD587]/60" />
@@ -228,7 +228,7 @@ const NightEvents = () => {
               ref={imageContainerRef}
               className="w-full md:w-1/2 bg-black/40 p-2 rounded-lg relative overflow-hidden"
             >
-              {/* Image corner decorations */}
+              {/* Image corner decorations */}{/*
               <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-[#FFD587]/60" />
               <div className="absolute top-2 right-2 w-4 h-4 border-r-2 border-t-2 border-[#9D2F6A]/60" />
               <div className="absolute bottom-2 left-2 w-4 h-4 border-l-2 border-b-2 border-[#FFD587]/60" />
@@ -266,7 +266,7 @@ const NightEvents = () => {
                 <p className="pl-4 text-lg font-['Blinker']">{selectedEvent.description}</p>
               </div>
 
-              {/* Footer decoration */}
+              {/* Footer decoration */}{/*
               <div className="mt-6 text-right">
                 <div className="inline-block">
                   <div className="flex items-center justify-end gap-2">
@@ -280,7 +280,7 @@ const NightEvents = () => {
             </div>
           </div>
         </motion.div>
-      </AnimatePresence>
+      </AnimatePresence> */}
 
       {/* Blueprint grid decoration matching team page */}
       <div
