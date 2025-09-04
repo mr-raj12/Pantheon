@@ -743,6 +743,35 @@ export const Eventsday = [
     max: 4,
     day: 1,
   },
+  {
+    id: 28,
+    imgURL: "https://res.cloudinary.com/testifywebdev/image/upload/v1756991549/2_20250904_102107_0001_tdfir1.png",
+    name: "Workshop On Data Analytics",
+    club: "180 DEGREES CONSULTING",
+    category: "FORMAL",
+    prize: "120, 100, 80",
+    theme: "Historical Strategy",
+    description: "Step into the shoes of a historical strategist! Participants will be transported to a randomly assigned historical era—be it the Roman Empire, Mughal Age, or Industrial Revolution—and will act as consultants to the ruler of that time. Their mission: to formulate innovative strategies to enhance the empire's trade, economy, and military strength using their knowledge of modern-day advancements while ensuring historical accuracy.",
+    rules: [
+      "Adherence to Historical Context: Proposals must align with the era's technological and societal constraints. Unfounded or anachronistic advancements (e.g., airplanes in the Mughal Era) will lead to penalties.",
+      "Originality & Creativity: Copying from historical case studies without innovation will be penalized. Teams must devise unique and practical solutions.",
+      "Presentation Guidelines: Each team gets 5 minutes to present their strategy, followed by a 5-minute Q&A. Visual aids (charts, diagrams) are encouraged but must be prepared within the event timeframe.",
+      "Time Management: Exceeding the allocated time for each stage will result in point deductions."
+    ],
+       judgement_criteria: [
+      "Historical accuracy and context adherence",
+      "Innovation and creativity in strategic solutions",
+      "Presentation quality and clarity",
+      "Practical applicability within historical constraints"
+    ],
+    contact: ["Amar: 7782951149"],
+    venue: "LH 2",
+    time: "11:00 AM- 3:00 PM",
+    min: 2,
+    max: 4,
+    day: 3,
+  },
+
 ];
 
 export const Eventsnight = [
