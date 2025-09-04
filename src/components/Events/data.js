@@ -192,7 +192,7 @@ export const Eventsday = [
     venue: "Seminar Hall 2 (R&D)",
     // time: "Round 1: 12:30 PM - 2:30 PM",
     time: "Round 1: 10:00 AM (5th Sept), Round 2 10:00 AM (6th Sept)",
-    min: 2,
+    min: 1,
     max: 4,
     day: 1,
   },
