@@ -50,7 +50,7 @@ export default function AdminPage() {
     }
 
     // Optional: You may log for debugging
-    console.log("verifiedPOC", verifiedPOC);
+    // console.log("verifiedPOC", verifiedPOC);
 
   }, [session, status]);
 
@@ -170,20 +170,20 @@ export default function AdminPage() {
       return;
     }
 
-    console.log(eventDetails);
+    // console.log(eventDetails);
 
     setTimeout(() => {
       const club = pocList.find(c => c.clubName === selectedClub);
       const event = club?.events.find(e => e.eventName === selectedEvent);
-      if (event) {
-        console.log("Event ID:", event.id);
+      if (!event) {
+        // console.log("Event not found!");
       }
 
       fetch(`/api/admin/events/${event?.id}/registrations`)
         .then(res => res.json())
         .then(data => {
           setResponseData(data);
-          console.log("Fetched Data:", data);
+          // console.log("Fetched Data:", data);
         })
         .catch(err => {
           alert("Failed to fetch event registrations.");

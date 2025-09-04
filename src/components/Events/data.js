@@ -473,7 +473,7 @@ export const Eventsday = [
     name: "Capture The Flag (CTF)",
     club: "IEEE",
     category: "FORMAL",
-    prize: "120,100,80.",
+    prize: "120,100,80",
     theme: "Cybersecurity",
     description:
       "Cicada, organized by IEEE BIT Mesra, is a 36-hour Capture the Flag (CTF) competition designed to test cybersecurity skills. It promotes problem-solving, teamwork, and ethical hacking while fostering fair play and technical excellence.",
@@ -484,7 +484,7 @@ export const Eventsday = [
     judgement_criteria: [],
     contact: ["Achintya: 7482809956"],
     venue: "Remote, from hostel rooms",
-    time: "9:00 AM- 9:00 PM Next Day (36 hrs)",
+    time: "12:00 AM, 6th Sept - 12:00 PM, 7th Sept (36 hrs)",
     min: 2,
     max: 4,
     day: 2,
