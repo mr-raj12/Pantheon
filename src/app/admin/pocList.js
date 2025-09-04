@@ -35,7 +35,7 @@ export const pocList = [
   },
   {
     clubName: "Leo",
-    emails: ["hera.sid31@gmail.com"], // No Leo event/POC/GenSec found for "Mr. & Miss Pantheon" or "Murder Mystery"
+    emails: [{email: "hera.sid31@gmail.com"}], // No Leo event/POC/GenSec found for "Mr. & Miss Pantheon" or "Murder Mystery"
     events: [
       { eventName: "Mr. & Miss Pantheon", id: 4 },
       { eventName: "Murder Mystery", id: 27 }
@@ -193,9 +193,9 @@ export const pocList = [
 
 
 export const Heads = [
-  {
-    email: "sarthakshreshtha345@gmail.com"
-  },
+  // {
+  //   email: "sarthakshreshtha345@gmail.com"
+  // },
   {
     email: "btech10305.23@bitmesra.ac.in"
   },
