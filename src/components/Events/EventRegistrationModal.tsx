@@ -230,7 +230,6 @@ export default function EventRegistrationModal({
           exit={{ scale: 0.9, opacity: 0 }}
           onClick={(e) => e.stopPropagation()}
           onWheel={(e) => e.stopPropagation()}
-          onTouchMove={(e) => e.stopPropagation()}
           className="w-full max-w-2xl max-h-[90vh] flex flex-col bg-gradient-to-br from-[#101625] via-[#1B1828] to-[#111117] rounded-2xl border border-[#FFD587]/20 shadow-2xl overflow-hidden"
           style={{
             boxShadow: `
@@ -276,8 +275,10 @@ export default function EventRegistrationModal({
           <div 
             className="flex-1 overflow-y-auto p-6" 
             onWheel={(e) => e.stopPropagation()}
-            onTouchMove={(e) => e.stopPropagation()}
-            style={{ WebkitOverflowScrolling: 'touch' }}
+            style={{ 
+              WebkitOverflowScrolling: 'touch',
+              scrollBehavior: 'smooth'
+            }}
           >
             {!session?.user ? (
               <div className="text-center py-8">
@@ -375,12 +376,14 @@ export default function EventRegistrationModal({
                   </div>
                   
                   <div 
-                    className="space-y-3 max-h-60 overflow-y-auto" 
+                    className="max-h-60 overflow-y-auto overflow-x-hidden" 
                     onWheel={(e) => e.stopPropagation()}
-                    onTouchMove={(e) => e.stopPropagation()}
-                    style={{ WebkitOverflowScrolling: 'touch' }}
+                    style={{ 
+                      WebkitOverflowScrolling: 'touch',
+                      scrollBehavior: 'smooth'
+                    }}
                   >
-                    {team.members.map((member) => {
+                    {team.members.map((member, index) => {
                       const isSelected = selectedMembers.includes(member.id);
                       const canSelect = selectedMembers.length < maxMembers;
                       // Always allow deselection, only prevent selection if at max
@@ -390,6 +393,8 @@ export default function EventRegistrationModal({
                         <motion.div
                           key={member.id}
                           className={`p-4 rounded-lg border-2 transition-all duration-300 ${
+                            index > 0 ? 'mt-3' : ''
+                          } ${
                             isDisabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"
                           } ${
                             isSelected
