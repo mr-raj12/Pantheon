@@ -118,9 +118,6 @@ export const pocList = [
     "clubName": "EEESoc",
     "emails": [
       {
-        "email": "sk4saurav@gmail.com"
-      },
-      {
         "email": "btech10863.23@bitmeara.ac.in"
       },
       {
@@ -485,7 +482,7 @@ export const pocList = [
         "email": "vir24112004@gmail.com"
       },
       {
-        "email": "vir24112004@gmail.com"
+        "email": "sk4saurav@gmail.com"
       },
       {
         "email": "parvchaturvedi2005@gmail.com"
