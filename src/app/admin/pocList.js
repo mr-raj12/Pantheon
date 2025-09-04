@@ -35,7 +35,7 @@ export const pocList = [
   },
   {
     clubName: "Leo",
-    emails: [], // No Leo event/POC/GenSec found for "Mr. & Miss Pantheon" or "Murder Mystery"
+    emails: ["hera.sid31@gmail.com"], // No Leo event/POC/GenSec found for "Mr. & Miss Pantheon" or "Murder Mystery"
     events: [
       { eventName: "Mr. & Miss Pantheon", id: 4 },
       { eventName: "Murder Mystery", id: 27 }
