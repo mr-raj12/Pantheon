@@ -261,7 +261,8 @@ export const Eventsday = [
     description:
       "Based on the online game Among Us, the game is not completely close to the basic plot of among us. It goes like this. One member from each team will be given a number from 1 to 10. All 10 members will go together to do common tasks and each group will have three imposters. Imposter needs to disrupt the task that everyone is doing and eliminate the players.",
     rules: [
-      "Team size: 1",
+      "Team size: 4",
+      "There will be offline elimination round",
       "In case of excessive participation there will be an elimination round as well.",
       "In case the elimination round takes place it will be of 30 minutes and in online mode.",
       "All the participants will be given some tasks (3-4) which are to be completed.",
@@ -275,8 +276,8 @@ export const Eventsday = [
     contact: ["Debjyoti : 93418 22684", "Aashish : 92628 15123"],
     venue: "Round 1 - Online & Round 2 - Shorbagh-1",
     time: "Round 1- 11:30 AM to 12PM, Round 2- 1:30 PM to 3:30 PM",
-    min: 1,
-    max: 1,
+    min: 3,
+    max: 4,
     day: 2,
   },
   {
@@ -468,7 +469,7 @@ export const Eventsday = [
   {
     id: 18,
     imgURL:
-      "https://res.cloudinary.com/testifywebdev/image/upload/v1756896503/Event_Template_Pantheon_3_osjuaj.png",
+      "https://res.cloudinary.com/djs2cpfmg/image/upload/v1756976394/Event_Template_Pantheon_qxnmgz.png",
     name: "Capture The Flag (CTF)",
     club: "IEEE",
     category: "FORMAL",
