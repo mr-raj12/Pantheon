@@ -433,7 +433,7 @@ export const pocList = [
         "email": "mahendernayak0824@gmail.com"
       },
       {
-        "email": "mahendernayak0824@gmail.com"
+        "email": "asmkg55555@gmail.com"
       },
       {
         "email": "asmkg55555@gmail.com"
@@ -441,8 +441,12 @@ export const pocList = [
     ],
     "events": [
       {
-        "eventName": "ValoVerse & Athletech",
-        "id": null
+        "eventName": "ValoVerse",
+        "id": 11
+      },
+      {
+        "eventName": "Athletech",
+        "id": 12
       }
     ]
   },

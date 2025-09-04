@@ -409,7 +409,7 @@ export const Eventsday = [
     prize: "120,100,80.",
     theme: "Journalism",
     description:
-      "The Press Conference. The News and Publication Society presents Beyond the Screen: The Press Conference, an exciting and immersive event where participants will step into the shoes of journalists covering a high stakes press conference in a fictional world. Fictional Worlds to Explore: 1. Friends – Dive into Ross and Rachel’s legendary “We were on a break” debate. 2. Taarak Mehta Ka Ooltah Chashmah – Interact with the Gokuldham Society members and uncover their daily dilemmas. 3. Money Heist – Challenge The Professor and his crew on their master heist strategies.",
+      "The Press Conference. The News and Publication Society presents Beyond the Screen: The Press Conference, an exciting and immersive event where participants will step into the shoes of journalists covering a high stakes press conference in a fictional world. Fictional Worlds to Explore: 1. Friends – Dive into Ross and Rachel’s legendary “We were on a break” debate. 2. Taarak Mehta Ka Ooltah Chashmah – Interact with the Gokuldham Society members and uncover their daily dilemmas. 3. Money Heist – Challenge The Professor and his crew on their master heist strategies.Belief has consequences, and in this The Literary Society x N.A.P.S exclusive, we pry at the ethics beneath your charm. You'll either break the story, or you'll become it.The only question is: can we tech your word for it?",
     rules: [
       "The event is open to all interested participants, either as individuals or in teams.",
       "Participants must register before the deadline.",
