@@ -673,7 +673,7 @@ export const Eventsday = [
       "Creativity in prompt formulation and usage",
       "A true test of imagination, precision, and AI mastery.",
     ],
-    contact: ["Amar: 7782951149"],
+    contact: ["Vaibhav: 6207488820"],
     venue: "LH 1",
     time: "11:00 AM -3:00 PM",
     min: 1,
@@ -722,7 +722,7 @@ export const Eventsday = [
     prize: "120, 100, 80",
     theme: "Mystery Solving",
     description:
-      'Brace yourselves for the return of "Murder Mystery 2024," the most anticipated event of the year, hosted by the Leo Club! After last year\'s massive success, this thrilling contest is back, now even more captivating and mysterious. Teams of 3-4 detectives will work together to solve complex riddles, traverse hidden locations, and uncover the final mystery. With unexpected twists and intense moments, it\'s your chance to rise as Pantheon\'s ultimate detective. Seize this opportunity to claim the title of master sleuth. "Murder Mystery 2024" is waiting for you—are you ready to solve the mystery?',
+      'Brace yourselves for the return of "Murder Mystery 2025," the most anticipated event of the year, hosted by the Leo Club! After last year\'s massive success, this thrilling contest is back, now even more captivating and mysterious. Teams of 3-4 detectives will work together to solve complex riddles, traverse hidden locations, and uncover the final mystery. With unexpected twists and intense moments, it\'s your chance to rise as Pantheon\'s ultimate detective. Seize this opportunity to claim the title of master sleuth. "Murder Mystery 2025" is waiting for you—are you ready to solve the mystery?',
     rules: [
       "Teams must consist of 3-4 members, with one team leader responsible for communication.",
       "Participants must present their ID cards for verification before the event begins.",
