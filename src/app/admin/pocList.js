@@ -6,7 +6,7 @@ export const pocList = [
         "email": "sahuashutosh8105@gmail.com"
       },
       {
-        "email": "sahuashutosh8105@gmail.com"
+        "email": "kumargauravk007@gmail.com"
       },
       {
         "email": "ayushofficial2407@gmail.com"
@@ -549,6 +549,9 @@ export const pocList = [
 ]
 
 export const Heads = [
+  {
+    email: "btech10377.23@bitmesra.ac.in",
+  },
   {
     email: "sarthakshreshtha345@gmail.com",
   },
