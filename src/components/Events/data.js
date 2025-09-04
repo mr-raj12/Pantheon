@@ -276,7 +276,7 @@ export const Eventsday = [
     contact: ["Debjyoti : 93418 22684", "Aashish : 92628 15123"],
     venue: "Round 1 - Online & Round 2 - Shorbagh-1",
     time: "Round 1- 11:30 AM to 12PM, Round 2- 1:30 PM to 3:30 PM",
-    min: 3,
+    min: 4,
     max: 4,
     day: 2,
   },
