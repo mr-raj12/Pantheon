@@ -63,7 +63,7 @@ export default function EventRegistrationModal({
   const [loading, setLoading] = useState(false);
   const [registering, setRegistering] = useState(false);
   const [isRegistered, setIsRegistered] = useState(false);
-  
+
   // Get event details from data
   const eventDetails = Eventsday.find(e => e.id === event.id);
   const minMembers = eventDetails?.min || 1;
@@ -73,14 +73,14 @@ export default function EventRegistrationModal({
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
-      
+
       // Prevent touchmove on body for mobile
       const preventTouchMove = (e: TouchEvent) => {
         e.preventDefault();
       };
-      
+
       document.addEventListener('touchmove', preventTouchMove, { passive: false });
-      
+
       return () => {
         document.body.style.overflow = 'unset';
         document.removeEventListener('touchmove', preventTouchMove);
@@ -104,12 +104,12 @@ export default function EventRegistrationModal({
 
   const fetchTeamData = async () => {
     if (!session?.user?.id) return;
-    
+
     setLoading(true);
-    
+
     try {
       const response = await byUserTeam({ userId: session.user.id });
-      
+
       if (response.team) {
         setTeam(response.team);
         setSelectedMembers([]);
@@ -125,7 +125,7 @@ export default function EventRegistrationModal({
 
   const checkIfRegistered = async () => {
     if (!session?.user?.id) return;
-    
+
     try {
       const teamResponse = await byUserTeam({ userId: session.user.id });
       if (teamResponse.team) {
@@ -187,17 +187,17 @@ export default function EventRegistrationModal({
       toast.dismiss();
       toast.success("Successfully registered for the event!");
       setIsRegistered(true);
-      
+
       // Call the callback to update parent component
       if (onRegistrationSuccess) {
         onRegistrationSuccess();
       }
-      
+
       // Close modal after success
       setTimeout(() => {
         onClose();
       }, 2000);
-      
+
     } catch (err: any) {
       toast.dismiss();
       toast.error(err.message || "Failed to register for event");
@@ -244,22 +244,22 @@ export default function EventRegistrationModal({
             {/* Corner Decorations */}
             <div className="absolute top-4 left-4 w-6 h-6 border-l-2 border-t-2 border-[#FFD587]/60" />
             <div className="absolute top-4 right-4 w-6 h-6 border-r-2 border-t-2 border-[#9D2F6A]/60" />
-            
+
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-2xl font-['pricedown'] text-transparent bg-clip-text tracking-wider"
-                    style={{
-                      background: 'linear-gradient(135deg, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)',
-                      WebkitBackgroundClip: 'text',
-                      backgroundClip: 'text'
-                    }}>
+                  style={{
+                    background: 'linear-gradient(135deg, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)',
+                    WebkitBackgroundClip: 'text',
+                    backgroundClip: 'text'
+                  }}>
                   Event Registration
                 </h2>
                 <p className="text-[#F6F1E2]/70 font-['Blinker'] mt-1">
                   Register your team for <span className="text-[#FFD587]">{event.name}</span>
                 </p>
               </div>
-              
+
               <motion.button
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
@@ -272,10 +272,10 @@ export default function EventRegistrationModal({
           </div>
 
           {/* Scrollable Content */}
-          <div 
-            className="flex-1 overflow-y-auto p-6" 
+          <div
+            className="flex-1 overflow-y-auto p-6"
             onWheel={(e) => e.stopPropagation()}
-            style={{ 
+            style={{
               WebkitOverflowScrolling: 'touch',
               scrollBehavior: 'smooth'
             }}
@@ -374,33 +374,59 @@ export default function EventRegistrationModal({
                       Select Members to Register ({minMembers}-{maxMembers} required)
                     </h3>
                   </div>
-                  
-                  <div 
-                    className="max-h-60 overflow-y-auto overflow-x-hidden" 
+
+                  <div
+                    className="max-h-60 overflow-y-auto overflow-x-hidden"
                     onWheel={(e) => e.stopPropagation()}
-                    style={{ 
-                      WebkitOverflowScrolling: 'touch',
-                      scrollBehavior: 'smooth'
+                    style={{
+                      WebkitOverflowScrolling: "touch",
+                      scrollBehavior: "smooth",
                     }}
                   >
                     {team.members.map((member, index) => {
                       const isSelected = selectedMembers.includes(member.id);
                       const canSelect = selectedMembers.length < maxMembers;
-                      // Always allow deselection, only prevent selection if at max
                       const isDisabled = !isSelected && !canSelect;
-                      
+
+                      // Refs to track touch positions, stored per member instance via useRef or closure
+                      let touchStartX = 0;
+                      let touchStartY = 0;
+                      let touchMoved = false;
+                      const TAP_THRESHOLD = 10;
+
+                      const onTouchStart = (e) => {
+                        const touch = e.touches[0];
+                        touchStartX = touch.clientX;
+                        touchStartY = touch.clientY;
+                        touchMoved = false;
+                      };
+
+                      const onTouchMove = (e) => {
+                        const touch = e.touches[0];
+                        const deltaX = Math.abs(touch.clientX - touchStartX);
+                        const deltaY = Math.abs(touch.clientY - touchStartY);
+                        if (deltaX > TAP_THRESHOLD || deltaY > TAP_THRESHOLD) {
+                          touchMoved = true;
+                        }
+                      };
+
+                      const onTouchEnd = () => {
+                        if (!touchMoved && !isDisabled) {
+                          handleMemberToggle(member.id);
+                        }
+                      };
+
                       return (
                         <motion.div
                           key={member.id}
-                          className={`p-4 rounded-lg border-2 transition-all duration-300 ${
-                            index > 0 ? 'mt-3' : ''
-                          } ${
-                            isDisabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"
-                          } ${
-                            isSelected
+                          className={`p-4 rounded-lg border-2 transition-all duration-300 ${index > 0 ? "mt-3" : ""
+                            } ${isDisabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"} ${isSelected
                               ? "border-[#FFD587]/60 bg-[#FFD587]/10"
                               : "border-[#FFD587]/20 bg-black/40 hover:border-[#FFD587]/40"
-                          }`}
+                            }`}
+                          onTouchStart={onTouchStart}
+                          onTouchMove={onTouchMove}
+                          onTouchEnd={onTouchEnd}
                           onClick={() => !isDisabled && handleMemberToggle(member.id)}
                         >
                           <div className="flex items-center justify-between">
@@ -412,23 +438,18 @@ export default function EventRegistrationModal({
                                     <Crown className="w-4 h-4 text-[#FFD587] inline ml-2" />
                                   )}
                                 </p>
-                                <p className="text-[#F6F1E2]/60 text-sm">
-                                  {member.contact}
-                                </p>
+                                <p className="text-[#F6F1E2]/60 text-sm">{member.contact}</p>
                                 <p className="text-[#FFD587]/80 text-xs">
                                   {member.isLeader ? "Team Leader" : "Member"}
                                 </p>
                               </div>
                             </div>
-                            
-                            <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                              isSelected
-                                ? "border-[#FFD587] bg-[#FFD587]"
-                                : "border-[#FFD587]/40"
-                            }`}>
-                              {isSelected && (
-                                <UserCheck className="w-3 h-3 text-black" />
-                              )}
+
+                            <div
+                              className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${isSelected ? "border-[#FFD587] bg-[#FFD587]" : "border-[#FFD587]/40"
+                                }`}
+                            >
+                              {isSelected && <UserCheck className="w-3 h-3 text-black" />}
                             </div>
                           </div>
                         </motion.div>
@@ -436,12 +457,12 @@ export default function EventRegistrationModal({
                     })}
                   </div>
 
-                  <div className={`text-sm font-['Blinker'] ${
-                    selectedMembers.length >= minMembers && selectedMembers.length <= maxMembers
+
+                  <div className={`text-sm font-['Blinker'] ${selectedMembers.length >= minMembers && selectedMembers.length <= maxMembers
                       ? 'text-green-400'
                       : 'text-[#FF4D52]'
-                  }`}>
-                    Selected: {selectedMembers.length} of {team.members.length} members 
+                    }`}>
+                    Selected: {selectedMembers.length} of {team.members.length} members
                     {selectedMembers.length < minMembers && ` (Need at least ${minMembers})`}
                     {selectedMembers.length > maxMembers && ` (Maximum ${maxMembers} allowed)`}
                   </div>
@@ -462,7 +483,7 @@ export default function EventRegistrationModal({
                 >
                   Cancel
                 </motion.button>
-                
+
                 <motion.button
                   whileHover={{ scale: registering || selectedMembers.length < minMembers || selectedMembers.length > maxMembers ? 1 : 1.02 }}
                   whileTap={{ scale: registering || selectedMembers.length < minMembers || selectedMembers.length > maxMembers ? 1 : 0.98 }}
