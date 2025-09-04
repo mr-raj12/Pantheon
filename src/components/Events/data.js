@@ -400,32 +400,33 @@ export const Eventsday = [
     day: 3,
   },
   {
-    id: 15,
-    imgURL:
-      "https://res.cloudinary.com/testifywebdev/image/upload/v1756896503/Event_Template_Pantheon_2_tzubwa.png",
-    name: "Tech My World",
-    club: "NAPS & LITSOC",
-    category: "FORMAL",
-    prize: "120,100,80.",
-    theme: "Journalism",
-    description:
-      "The Press Conference. The News and Publication Society presents Beyond the Screen: The Press Conference, an exciting and immersive event where participants will step into the shoes of journalists covering a high stakes press conference in a fictional world. Fictional Worlds to Explore: 1. Friends – Dive into Ross and Rachel’s legendary “We were on a break” debate. 2. Taarak Mehta Ka Ooltah Chashmah – Interact with the Gokuldham Society members and uncover their daily dilemmas. 3. Money Heist – Challenge The Professor and his crew on their master heist strategies.Belief has consequences, and in this The Literary Society x N.A.P.S exclusive, we pry at the ethics beneath your charm. You'll either break the story, or you'll become it.The only question is: can we tech your word for it?",
-    rules: [
-      "The event is open to all interested participants, either as individuals or in teams.",
-      "Participants must register before the deadline.",
-      "Any form of misconduct, including inappropriate language or behavior, will lead to disqualification.",
-      "The decision of the judges and organizers will be final and binding.",
-      "Round 1: Participants must focus on a futuristic, technology-driven theme and create a news-like presentation.",
-      "Round 2: A tech press conference where participants role-play with judges and may be asked to create a short multimedia presentation.",
-    ],
-    judgement_criteria: [],
-    contact: ["Erina Firdos - 8250429116"],
-    venue: "Room No: 220",
-    time: "11:30 AM - 2:30PM",
-    min: 1,
-    max: 4,
-    day: 1,
-  },
+  id: 15,
+  imgURL:
+    "https://res.cloudinary.com/testifywebdev/image/upload/v1756896503/Event_Template_Pantheon_2_tzubwa.png",
+  name: "Tech My Word",
+  club: "NAPS & LITSOC",
+  category: "FORMAL",
+  prize: "120,100,80.",
+  theme: "Journalism",
+  description:
+    "TOP STORY - \n“FOR IMMEDIATE RELEASE”:\n\nWhispers in the tech world have turned into a roar. Sources confirm a clandestine convergence of future tech and narrative fiction is set for Pantheon '25, an event codenamed ‘Tech My Word '.\n\nInnovators and storytellers are being summoned to unveil their most audacious creations, draft scandalous press releases from 2050, and stitch fabricated sources and stats into narratives that read like hard-hitting features. Persuade us, unsettle us, make us believe – for the public is demanding answers, and the truth is officially “on-line”.\n\nBelief has consequences, and in this The Literary Society x N.A.P.S exclusive, we pry at the ethics beneath your charm. You'll either break the story, or you'll become it.\nThe only question is: can we tech your word for it?",
+  rules: [
+    "The event is open to all interested participants, either as individuals or in teams.",
+    "Participants must register before the deadline.",
+    "Any form of misconduct, including inappropriate language or behavior, will lead to disqualification.",
+    "The decision of the judges and organizers will be final and binding.",
+    "Round 1: Participants must focus on a futuristic, technology-driven theme and create a news-like presentation.",
+    "Round 2: A tech press conference where participants role-play with judges and may be asked to create a short multimedia presentation."
+  ],
+  judgement_criteria: [],
+  contact: ["Erina Firdos - 8250429116"],
+  venue: "Room No: 220",
+  time: "11:30 AM - 2:30PM",
+  min: 1,
+  max: 4,
+  day: 1
+}
+,
   {
     id: 16,
     imgURL:
@@ -744,33 +745,34 @@ export const Eventsday = [
     day: 1,
   },
   {
-    id: 28,
-    imgURL: "https://res.cloudinary.com/testifywebdev/image/upload/v1756991549/2_20250904_102107_0001_tdfir1.png",
-    name: "Analytica Decode with Data",
-    club: "180 DEGREES CONSULTING",
-    category: "FORMAL",
-    prize: "120, 100, 80",
-    theme: "Historical Strategy",
-    description: "Step into the shoes of a historical strategist! Participants will be transported to a randomly assigned historical era—be it the Roman Empire, Mughal Age, or Industrial Revolution—and will act as consultants to the ruler of that time. Their mission: to formulate innovative strategies to enhance the empire's trade, economy, and military strength using their knowledge of modern-day advancements while ensuring historical accuracy.",
-    rules: [
-      "Adherence to Historical Context: Proposals must align with the era's technological and societal constraints. Unfounded or anachronistic advancements (e.g., airplanes in the Mughal Era) will lead to penalties.",
-      "Originality & Creativity: Copying from historical case studies without innovation will be penalized. Teams must devise unique and practical solutions.",
-      "Presentation Guidelines: Each team gets 5 minutes to present their strategy, followed by a 5-minute Q&A. Visual aids (charts, diagrams) are encouraged but must be prepared within the event timeframe.",
-      "Time Management: Exceeding the allocated time for each stage will result in point deductions."
-    ],
-       judgement_criteria: [
-      "Historical accuracy and context adherence",
-      "Innovation and creativity in strategic solutions",
-      "Presentation quality and clarity",
-      "Practical applicability within historical constraints"
-    ],
-    contact: ["Amar: 7782951149"],
-    venue: "LH 2",
-    time: "11:00 AM- 3:00 PM",
-    min: 2,
-    max: 4,
-    day: 3,
-  },
+  id: 28,
+  imgURL: "https://res.cloudinary.com/testifywebdev/image/upload/v1756991549/2_20250904_102107_0001_tdfir1.png",
+  name: "Analytica Decode with Data",
+  club: "180 DEGREES CONSULTING",
+  category: "FORMAL",
+  prize: "120, 100, 80",
+  theme: "Data Analytics",
+  description: "The Data Analytics Workshop will be conducted by senior executives of 180 Degrees Consulting, BIT Mesra, as part of Pantheon 2025.\n\nThe session will begin with an interactive lecture where participants will be introduced to the fundamentals of data analytics, real-world applications, and problem-solving approaches.\n\nFollowing this, a quiz will be conducted to assess the participants’ grasp of the concepts covered in the session.\n\nThe workshop is designed to be both educational and competitive, giving participants a chance to learn and immediately apply their understanding.",
+  rules: [
+    "Each participant must carry their own laptop.",
+    "Participants are responsible for ensuring a stable internet connection during the workshop and quiz.",
+    "All answers during the quiz must be submitted individually (no group responses allowed).",
+    "Any form of unfair means (copying, use of external help, or malpractice) will lead to immediate disqualification.",
+    "Participants are expected to maintain discipline and decorum throughout the event."
+  ],
+  judgement_criteria: [
+    "Marks will be awarded based on speed and accuracy of responses.",
+    "In case of a tie, the overall consistency of performance during the quiz will be considered.",
+    "The final decision of the judging panel will be binding and non-negotiable."
+  ],
+  contact: ["Amar: 7782951149"],
+  venue: "LH 2",
+  time: "11:00 AM- 3:00 PM",
+  min: 2,
+  max: 4,
+  day: 3
+}
+,
   {
   id: 29,
   imgURL: "https://res.cloudinary.com/dtatsyjhf/image/upload/v1756999067/Commit_Storm_lvv1hc.png",
@@ -796,9 +798,38 @@ export const Eventsday = [
   min: 2,
   max: 4,
   day: 3
+},
+{
+  id: 30,
+  imgURL: "https://res.cloudinary.com/dm4zmekef/image/upload/v1757022396/Catalyst_Code_uyz5kt.jpg",
+  name: "The Catalyst Code",
+  club: "IIChE CLUB, BIT MESRA",
+  category: "INFORMAL",
+  prize: "50, 40, 30",
+  theme: "Chemical Problem Solving & Innovation",
+  description: "The Catalyst Code is a multi-round event designed to challenge participants’ analytical, problem-solving, and innovative thinking skills in the field of chemical engineering. Through estimation problems, industrial case studies, and creative presentations, teams will showcase their ability to think critically and propose impactful solutions.",
+  rules: [
+    "Team participation only; individuals cannot participate.",
+    "Round 1 (Role of Mind): 15 sequential estimation and basic math questions, timer-based elimination, +1 for correct answers. Top 7 advance.",
+    "Round 2 (Case Catalysis): Case study–based questions related to chemical industries. Same elimination rules, +1 for correct answers. Top 5 advance.",
+    "Round 3 (Innovation Ignition): Teams present on a random topic for 90 seconds. Evaluated on clarity, depth, data, social impact, and presentation. Bonus points for aligning with pre-decided key points.",
+    "Final results will be based on cumulative scoring across the rounds.",
+    "Time limits must be strictly adhered to; exceeding limits will result in penalties."
+  ],
+  judgement_criteria: [
+    "Accuracy in estimation and problem-solving",
+    "Analytical depth in case studies",
+    "Clarity, structure, and creativity in presentations",
+    "Social impact and relevance of proposed solutions",
+    "Overall presentation quality"
+  ],
+  contact: ["Shrijan: 9569836910", "Swati: 9471033720"],
+  venue: "Room 233A",
+  time: "10:00 AM",
+  min: 2,
+  max: 4,
+  day: 2
 }
-
-
 ];
 
 export const Eventsnight = [
