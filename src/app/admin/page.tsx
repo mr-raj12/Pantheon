@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Calendar, Users, Phone, ArrowLeft, Download, Eye } from "lucide-react"
 import { Session } from "next-auth"
 
-import {pocList , Heads} from "./pocList"
+import { pocList, Heads } from "./pocList"
 import { useSession } from "next-auth/react"
 import { useRouter } from "next/router"
 import { redirect } from "next/navigation"
@@ -18,27 +18,42 @@ export default function AdminPage() {
   const [isLoading, setIsLoading] = useState(false)
   const gradientRef = useRef(null)
   const { data: session, status } = useSession()
-//   const router = useRouter();
+  const [verifiedPOC, setVerifiedPOC] = useState([]);
+  //   const router = useRouter();
 
 
 
   useEffect(() => {
-    if (status === "loading") return  // wait until session loads
+    if (status === "loading") return; // wait until session loads
 
-    // Get the logged-in user email from session
-    const userEmail = session?.user?.email?.toLowerCase()
+    const userEmail = session?.user?.email?.toLowerCase();
 
-    // Check if userEmail exists in any club's emails
-    const foundClub = pocList.find(club =>
-      club.emails.some(e => e.email.toLowerCase() === userEmail)
-    ) || userEmail==="mr.raj.earth@gmail.com"
+    // Check if userEmail exists in Heads list (master access)
+    const isHead = Heads.some(head => head.email.toLowerCase() === userEmail);
 
-    if (!foundClub) {
-      // User not authorized: redirect to 404 page
-      redirect("/asdgasdg");
+    if (isHead) {
+      // User is a head; allow access to all clubs
+      setVerifiedPOC(pocList);
+    } else {
+      // User is not head; filter clubs where userEmail is in emails
+      const verifiedclubs = pocList.filter(club =>
+        club.emails.some(e => e.email.toLowerCase() === userEmail)
+      );
+
+      if (verifiedclubs.length === 0) {
+        // No clubs found for user email, redirect unauthorized
+        redirect("/asdgasdg");
+        return;
+      }
+
+      setVerifiedPOC(verifiedclubs);
     }
-    // else allow page to show
-  }, [session, status])
+
+    // Optional: You may log for debugging
+    console.log("verifiedPOC", verifiedPOC);
+
+  }, [session, status]);
+
 
   // Tech-themed animation effects
   useEffect(() => {
@@ -49,7 +64,7 @@ export default function AdminPage() {
       if (blobRef) {
         blobRef.style.transform = 'scale(0.6) rotate(-15deg)'
         blobRef.style.opacity = '0'
-        
+
         setTimeout(() => {
           blobRef.style.transform = 'scale(1) rotate(0deg)'
           blobRef.style.opacity = '0.9'
@@ -65,84 +80,81 @@ export default function AdminPage() {
     }
   }, [])
 
-  
+
 
   const handleSubmit = async () => {
-//   const maskedPocNumber = pocNumber ? "****" + pocNumber.slice(-4) : ""
-  setIsLoading(true)
+    setIsLoading(true);
 
-  // Check session email authorization
-  const userEmail = session?.user?.email?.toLowerCase()
-  const isAuthorized = pocList.some((club) =>
-  club.emails?.some((e) => e.email.toLowerCase() === userEmail) &&
-  club.events.some((event) => event.eventName === selectedEvent)
-)
+    const userEmail = session?.user?.email?.toLowerCase();
 
-  
+    // Check if the userEmail is in Heads (full access)
+    const isHead = Heads.some(head => head.email.toLowerCase() === userEmail);
 
-  if (!selectedClub || !selectedEvent) {
-    setIsLoading(false)
-    alert("Please fill all fields correctly.")
-    return
-  }
+    let isAuthorized = false;
 
-  const club = pocList.find((c) => c.clubName === selectedClub)
-  if (!club) {
-    setIsLoading(false)
-    alert("Club not found")
-    return
-  }
+    if (isHead) {
+      // Heads have access to all events
+      isAuthorized = true;
+    } else {
+      // Normal POCs are authorized only if they have their email in club and selectedEvent
+      isAuthorized = pocList.some(club =>
+        club.emails?.some(e => e.email.toLowerCase() === userEmail) &&
+        club.events.some(event => event.eventName === selectedEvent)
+      );
+    }
 
-  const eventDetails = club.events.find((e) => e.eventName === selectedEvent)
-  if (!eventDetails) {
-    setIsLoading(false)
-    alert("Event not found")
-    return
-  }
+    if (!isAuthorized) {
+      setIsLoading(false);
+      alert("You are not authorized to access this page.");
+      return;
+    }
 
-  // Validate POC phone number from event and all clubs
-//   const validPOCsFromEvent = eventDetails.poc.flatMap(c =>
-//     c.phone.match(/\d{10}/g) || []
-//   )
-//   const validPOCsFromAllClubs = pocList.flatMap(club =>
-//     club.events.flatMap(ev =>
-//       ev.poc.flatMap(c => c.phone.match(/\d{10}/g) || [])
-//     )
-//   )
-//   const validPOCs = [...new Set([...validPOCsFromEvent, ...validPOCsFromAllClubs])]
+    if (!selectedClub || !selectedEvent) {
+      setIsLoading(false);
+      alert("Please fill all fields correctly.");
+      return;
+    }
 
-//   if (!validPOCs.includes(pocNumber)) {
-//     setIsLoading(false)
-//     alert("Invalid POC number")
-//     return
-//   }
+    const club = pocList.find(c => c.clubName === selectedClub);
+    if (!club) {
+      setIsLoading(false);
+      alert("Club not found");
+      return;
+    }
 
-  // Mock API response simulation remaining same...
-  setTimeout(() => {
-    // Get the event id and log it
-    const club = pocList.find((c) => c.clubName === selectedClub)
-    const event = club?.events.find((e) => e.eventName === selectedEvent)
-    // if (event) {
-    //   console.log("Event ID:", event.id)
-    // }
+    const eventDetails = club.events.find(e => e.eventName === selectedEvent);
+    if (!eventDetails) {
+      setIsLoading(false);
+      alert("Event not found");
+      return;
+    }
 
-    fetch(`/api/admin/${event?.id}/registrations`)
-    // fetch(`/api/admin/events/1/registrations`)
-      .then(res => res.json())
-      .then(data => {
-        setResponseData(data)
-        console.log("Fetched Data:", data)
-      })
-      .catch(err => {
-        alert("Failed to fetch event registrations.")
-        setResponseData(null)
-      })
+    console.log(eventDetails);
 
-    setResponseData(null);
-    setIsDataFetched(true);
-    setIsLoading(false);
-  }, 2000)
-}
+    setTimeout(() => {
+      const club = pocList.find(c => c.clubName === selectedClub);
+      const event = club?.events.find(e => e.eventName === selectedEvent);
+      if (event) {
+        console.log("Event ID:", event.id);
+      }
+
+      fetch(`/api/admin/events/${event?.id}/registrations`)
+        .then(res => res.json())
+        .then(data => {
+          setResponseData(data);
+          console.log("Fetched Data:", data);
+        })
+        .catch(err => {
+          alert("Failed to fetch event registrations.");
+          setResponseData(null);
+        });
+
+      setResponseData(null);
+      setIsDataFetched(true);
+      setIsLoading(false);
+    }, 2000);
+  };
+
 
   const displayTeamMembers = (uuid) => {
     alert(`Team members for UUID: ${uuid}\n\nThis would show detailed team member information in a modal or toast.`)
@@ -153,8 +165,8 @@ export default function AdminPage() {
       <div className='bg-white/10 backdrop-blur-xl p-8 rounded-2xl border border-[#FFD587]/20 relative'>
         {/* Back Button */}
         <div className='absolute top-4 left-4'>
-          <button 
-            onClick={() => window.location.reload()} 
+          <button
+            onClick={() => window.location.reload()}
             className='flex items-center space-x-2 text-[#FFD587] hover:text-[#FFD587]/80 transition duration-300'
           >
             <ArrowLeft className="w-6 h-6" />
@@ -164,7 +176,7 @@ export default function AdminPage() {
 
         {/* Event Title */}
         <h1 className='text-5xl md:text-7xl text-center font-bold tracking-wide mb-10 font-["PriceDown"]'>
-          <span 
+          <span
             className='bg-clip-text text-transparent'
             style={{
               background: 'radial-gradient(circle at center, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)',
@@ -207,7 +219,7 @@ export default function AdminPage() {
             </button>
           </div>
           <p className='text-white/60 mb-4 text-lg font-["Blinker"]'>Click on a team to view its members.</p>
-          
+
           <div className='overflow-x-auto'>
             <table className='w-full border-collapse border border-[#FFD587]/20 text-[#F6F1E2]'>
               <thead>
@@ -265,7 +277,7 @@ export default function AdminPage() {
               <span>Export</span>
             </button>
           </div>
-          
+
           <div className='overflow-x-auto'>
             <table className='w-full border-collapse border border-[#FFD587]/20 text-[#F6F1E2]'>
               <thead>
@@ -278,8 +290,8 @@ export default function AdminPage() {
               </thead>
               <tbody>
                 {responseData?.eventRegistrarList?.map((registrar: { _id: Key | null | undefined; name: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; rollNumber: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; mobileNumber: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined }, index: number) => (
-                  <motion.tr 
-                    key={registrar._id} 
+                  <motion.tr
+                    key={registrar._id}
                     className='border border-[#FFD587]/20 hover:bg-white/10 transition-colors duration-300'
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -403,6 +415,7 @@ export default function AdminPage() {
       </div>
     );
   };
+
   const EventDashboard = ({ responseData }) => {
   const teamsRegistered = responseData.teams?.map((team) => ({
     _id: team.id,
@@ -412,7 +425,7 @@ export default function AdminPage() {
   }));
 
   return (
-    <div className="bg-white/10 backdrop-blur-xl p-8 rounded-2xl border border-[#FFD587]/20 relative">
+    <div className="bg-white/10 backdrop-blur-xl p-8 rounded-2xl border border-[#FFD587]/20 relative max-w-full overflow-x-auto">
       {/* Back Button */}
       <div className="absolute top-4 left-4">
         <button
@@ -420,12 +433,12 @@ export default function AdminPage() {
           className="flex items-center space-x-2 text-[#FFD587] hover:text-[#FFD587]/80 transition duration-300"
         >
           <ArrowLeft className="w-6 h-6" />
-          <span className='text-lg font-semibold font-["Blinker"]'>Back</span>
+          <span className="text-lg font-semibold font-['Blinker']">Back</span>
         </button>
       </div>
 
       {/* Event Title */}
-      <h1 className='text-5xl md:text-7xl text-center font-bold tracking-wide mb-10 font-["PriceDown"]'>
+      <h1 className="text-3xl sm:text-5xl md:text-7xl text-center font-bold tracking-wide mb-10 font-['PriceDown']">
         <span
           className="bg-clip-text text-transparent"
           style={{
@@ -440,9 +453,9 @@ export default function AdminPage() {
       </h1>
 
       {/* Teams Registered */}
-      <div className="backdrop-blur-sm p-8 rounded-2xl border border-[#FFD587]/20 mb-8 text-center bg-black/30">
-        <div className="flex justify-between items-center mb-4">
-          <h2 className='text-3xl font-bold text-[#FFD587] font-["Blinker"]'>
+      <div className="backdrop-blur-sm p-4 sm:p-8 rounded-2xl border border-[#FFD587]/20 mb-8 text-center bg-black/30 max-w-full overflow-x-auto">
+        <div className="flex flex-col sm:flex-row justify-between items-center mb-4 gap-4 sm:gap-0">
+          <h2 className="text-xl sm:text-3xl font-bold text-[#FFD587] font-['Blinker']">
             Total Registered Teams:{" "}
             <span className="text-white">{teamsRegistered?.length || 0}</span>
           </h2>
@@ -453,12 +466,12 @@ export default function AdminPage() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse border border-[#FFD587]/20 text-[#F6F1E2]">
+          <table className="min-w-full border-collapse border border-[#FFD587]/20 text-[#F6F1E2] text-sm sm:text-base">
             <thead>
               <tr className="bg-gradient-to-r from-[#FFD587]/20 to-[#9D2F6A]/20 border border-[#FFD587]/20 text-[#FFD587]">
-                <th className='px-4 py-3 font-["Blinker"]'>#</th>
-                <th className='px-4 py-3 font-["Blinker"]'>Team Name</th>
-                <th className='px-4 py-3 font-["Blinker"]'>Members</th>
+                <th className="px-2 sm:px-4 py-2 font-['Blinker'] w-12">#</th>
+                <th className="px-2 sm:px-4 py-2 font-['Blinker'] text-left">Team Name</th>
+                <th className="px-2 sm:px-4 py-2 font-['Blinker'] text-left">Members</th>
               </tr>
             </thead>
             <tbody>
@@ -470,21 +483,21 @@ export default function AdminPage() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.1 }}
                 >
-                  <td className="px-4 py-3 text-white/70">{index + 1}</td>
-                  <td className="px-4 py-3 font-medium text-[#FFD587]">
+                  <td className="px-2 sm:px-4 py-2 text-white/70 text-center">{index + 1}</td>
+                  <td className="px-2 sm:px-4 py-2 font-medium text-[#FFD587] whitespace-nowrap">
                     {team.teamName}
                   </td>
-                  <td className="px-4 py-3 text-white/70 text-left">
+                  <td className="px-2 sm:px-4 py-2 text-white/70 text-left">
                     <ul className="space-y-1">
                       {team.members.map((member) => (
                         <li
                           key={member.id}
-                          className="flex justify-between border-b border-[#FFD587]/10 pb-1"
+                          className="flex flex-col sm:flex-row justify-between border-b border-[#FFD587]/10 pb-1"
                         >
                           <span>👤 {member.memberName}</span>
                           <a
                             href={`tel:${member.contact}`}
-                            className="hover:text-[#FFD587] transition-colors"
+                            className="hover:text-[#FFD587] transition-colors break-all"
                           >
                             {member.contact}
                           </a>
@@ -503,8 +516,9 @@ export default function AdminPage() {
 };
 
 
+
   return (
-    <div 
+    <div
       className="min-h-screen relative overflow-hidden text-[#F6F1E2]"
       style={{
         background: `
@@ -517,14 +531,14 @@ export default function AdminPage() {
       }}
     >
       {/* Background Elements */}
-      <div 
+      <div
         className="absolute inset-0 opacity-5 bg-no-repeat bg-center"
         style={{
           backgroundImage: "url('/pantheon/pantheon_Emblem_White.png')",
           backgroundSize: "800px",
         }}
       />
-      
+
       {/* Blueprint Grid Overlay */}
       <div className="absolute inset-0 opacity-10">
         <div className="w-full h-full" style={{
@@ -571,7 +585,7 @@ export default function AdminPage() {
           ) : (
             <>
               {/* Header and loading states */}
-              <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} className='text-center space-y-4 mb-12'>
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className='text-center space-y-4 mb-12'>
                 <h1 className='text-5xl md:text-7xl font-bold tracking-wider mb-4 font-["PriceDown"]'
                   style={{
                     background: 'radial-gradient(circle at center, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)',
@@ -589,9 +603,9 @@ export default function AdminPage() {
               <AnimatePresence>
                 {isLoading && (
                   <motion.div
-                    initial={{opacity:0,scale:0.9}}
-                    animate={{opacity:1,scale:1}}
-                    exit={{opacity:0,scale:0.9}}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
                     className='relative flex h-[480px] w-full flex-col items-center justify-center border border-[#FFD587]/20 rounded-3xl bg-white/5 backdrop-blur-xl shadow-xl hover:border-[#FFD587]/40 transition-all duration-300 group overflow-hidden max-w-[480px] mx-auto mb-8'
                   >
                     <div className="text-center space-y-4">
@@ -605,8 +619,8 @@ export default function AdminPage() {
 
               {!isLoading && !isDataFetched && (
                 <motion.div
-                  initial={{opacity:0,scale:0.95}}
-                  animate={{opacity:1,scale:1}}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
                   className='bg-white/10 backdrop-blur-xl p-8 rounded-2xl border border-[#FFD587]/20 max-w-[600px] mx-auto relative'
                   style={{
                     boxShadow: `
@@ -628,27 +642,47 @@ export default function AdminPage() {
                       <select
                         value={selectedClub}
                         onChange={(e) => {
-                          setSelectedClub(e.target.value)
-                          setSelectedEvent("") // Reset event when club changes
+                          setSelectedClub(e.target.value);
+                          setSelectedEvent(""); // Reset event when club changes
                         }}
-                        className='w-full p-4 bg-white/5 border border-[#FFD587]/20 rounded-xl text-white focus:outline-none focus:border-[#FFD587]/50 transition-all duration-300 font-["Blinker"] hover:bg-white/10'
+                        className="
+    w-full 
+    p-4 
+    bg-white/5 
+    border 
+    border-[#FFD587]/20 
+    rounded-xl 
+    text-white 
+    focus:outline-none 
+    focus:border-[#FFD587]/50 
+    transition-all 
+    duration-300 
+    font-['Blinker'] 
+    hover:bg-white/10
+    sm:text-sm 
+    md:text-base 
+    lg:text-lg
+  "
                       >
-                        <option value='' className='text-black bg-white'>Choose a club...</option>
-                        {pocList.map((club, idx) => (
-                          <option key={idx} value={club.clubName} className='text-black bg-white'>
+                        <option value="" className="text-black bg-white" >
+                          Choose a club...
+                        </option>
+                        {verifiedPOC.map((club, idx) => (
+                          <option key={idx} value={club.clubName} className="text-black bg-white">
                             {club.clubName}
                           </option>
                         ))}
                       </select>
+
                     </div>
 
                     {/* Select Event */}
                     <AnimatePresence>
                       {selectedClub && (
                         <motion.div
-                          initial={{opacity:0,height:0}}
-                          animate={{opacity:1,height:"auto"}}
-                          exit={{opacity:0,height:0}}
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
                           className='space-y-2'
                         >
                           <label className='text-xl font-semibold text-[#FFD587] mb-2 font-["Blinker"] flex items-center space-x-2'>
@@ -691,10 +725,10 @@ export default function AdminPage() {
                     <motion.button
                       onClick={handleSubmit}
                       className='w-full px-6 py-4 rounded-xl font-semibold transition-all duration-300 text-[#F6F1E2] font-["Blinker"] tracking-wide relative overflow-hidden group'
-                      style={{background: 'linear-gradient(135deg, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)'}}
+                      style={{ background: 'linear-gradient(135deg, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)' }}
                       disabled={isLoading}
-                      whileHover={{scale: 1.02}}
-                      whileTap={{scale: 0.98}}
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
                     >
                       <span className="relative z-10">
                         {isLoading ? "Loading..." : "Access Event Data"}
