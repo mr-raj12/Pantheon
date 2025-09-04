@@ -330,7 +330,7 @@ export const Eventsday = [
     time: "2nd Day Night",
     min: 5,
     max: 5,
-    day: 2,
+    day: 1,
   },
   {
     id: 12,
