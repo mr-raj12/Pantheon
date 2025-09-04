@@ -98,11 +98,19 @@ export const pocList = [
   },
   {
     "clubName": "UNESQUO",
-    "emails": [],
+    "emails": [
+      {
+        "email": "btech10509.23@bitmeara.ac.in"
+      }
+    ],
     "events": [
       {
         "eventName": "Pantheon Quiz",
         "id": 5
+      },
+      {
+        "eventName": "ROBOTS IN DISGUISE",
+        "id": 16
       }
     ]
   },
@@ -110,7 +118,7 @@ export const pocList = [
     "clubName": "EEESoc",
     "emails": [
       {
-        "email": "btech10863.23@bitmeara.ac.in"
+        "email": "sk4saurav@gmail.com"
       },
       {
         "email": "btech10863.23@bitmeara.ac.in"
@@ -527,26 +535,6 @@ export const pocList = [
       {
         "eventName": "TECH TAMBOLA",
         "id": null
-      }
-    ]
-  },
-  {
-    "clubName": "Abhinav Kumar",
-    "emails": [
-      {
-        "email": "btech10509.23@bitmesra.ac.in, imh10006.23@bitmesra.ac.in"
-      },
-      {
-        "email": "btech10509.23@bitmesra.ac.in"
-      },
-      {
-        "email": "btech10318.23@bitmesra.ac.in"
-      }
-    ],
-    "events": [
-      {
-        "eventName": "ROBOTS IN DISGUISE",
-        "id": 16
       }
     ]
   }
