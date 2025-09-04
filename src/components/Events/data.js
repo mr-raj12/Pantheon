@@ -746,7 +746,7 @@ export const Eventsday = [
   {
     id: 28,
     imgURL: "https://res.cloudinary.com/testifywebdev/image/upload/v1756991549/2_20250904_102107_0001_tdfir1.png",
-    name: "Workshop On Data Analytics",
+    name: "Analytica Decode with Data",
     club: "180 DEGREES CONSULTING",
     category: "FORMAL",
     prize: "120, 100, 80",
@@ -771,6 +771,33 @@ export const Eventsday = [
     max: 4,
     day: 3,
   },
+  {
+  id: 29,
+  imgURL: "https://res.cloudinary.com/dtatsyjhf/image/upload/v1756999067/Commit_Storm_lvv1hc.png",
+  name: "Commit Storm",
+  club: "IETE",
+  category: "INFORMAL",
+  prize: "50, 40, 30",
+  theme: "Commit Storm - Crack the Problem, Own the Build",
+  description: "A two-round technical competition that tests participants' problem-solving abilities, coding expertise, and rapid development skills, fostering both analytical thinking and creativity among students.",
+  rules: [
+    "Round 1 - Coding Challenge: Participants will solve a set of logic-based programming problems within a fixed time. This round will assess their algorithmic thinking and coding proficiency.",
+    "Round 2 - Rapid Development (Vibe Coding): Qualified participants will be tasked with creating a functional web page or feature from scratch under strict time constraints. They will be judged on speed, functionality, and overall execution."
+  ],
+  judgement_criteria: [
+    "Algorithmic thinking and coding proficiency",
+    "Creativity and innovation in development",
+    "Execution speed and functionality",
+    "Overall presentation and quality of build"
+  ],
+  contact: ["Parv Chaturvedi: 8817976622"],
+  venue: "Room No. 220, 215",
+  time: "9:00 AM - 1:30 AM",
+  min: 2,
+  max: 4,
+  day: 3
+}
+
 
 ];
 
