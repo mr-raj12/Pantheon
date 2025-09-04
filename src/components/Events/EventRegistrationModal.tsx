@@ -74,9 +74,14 @@ export default function EventRegistrationModal({
     if (isOpen) {
       document.body.style.overflow = 'hidden';
       
-      // Prevent touchmove on body for mobile
+      // Prevent touchmove on body for mobile, but allow it within modal
       const preventTouchMove = (e: TouchEvent) => {
-        e.preventDefault();
+        // Only prevent if the touch is not within the modal content
+        const target = e.target as Element;
+        const modalContent = target.closest('[data-modal-content]');
+        if (!modalContent) {
+          e.preventDefault();
+        }
       };
       
       document.addEventListener('touchmove', preventTouchMove, { passive: false });
@@ -230,6 +235,7 @@ export default function EventRegistrationModal({
           exit={{ scale: 0.9, opacity: 0 }}
           onClick={(e) => e.stopPropagation()}
           onWheel={(e) => e.stopPropagation()}
+          onTouchMove={(e) => e.stopPropagation()}
           className="w-full max-w-2xl max-h-[90vh] flex flex-col bg-gradient-to-br from-[#101625] via-[#1B1828] to-[#111117] rounded-2xl border border-[#FFD587]/20 shadow-2xl overflow-hidden"
           style={{
             boxShadow: `
@@ -275,10 +281,12 @@ export default function EventRegistrationModal({
           <div 
             className="flex-1 overflow-y-auto p-6" 
             onWheel={(e) => e.stopPropagation()}
-            style={{ 
-              WebkitOverflowScrolling: 'touch',
-              scrollBehavior: 'smooth'
+            onTouchMove={(e) => {
+              // Allow touch scrolling within this div
+              e.stopPropagation();
             }}
+            style={{ WebkitOverflowScrolling: 'touch' }}
+            data-modal-content
           >
             {!session?.user ? (
               <div className="text-center py-8">
@@ -375,15 +383,8 @@ export default function EventRegistrationModal({
                     </h3>
                   </div>
                   
-                  <div 
-                    className="max-h-60 overflow-y-auto overflow-x-hidden" 
-                    onWheel={(e) => e.stopPropagation()}
-                    style={{ 
-                      WebkitOverflowScrolling: 'touch',
-                      scrollBehavior: 'smooth'
-                    }}
-                  >
-                    {team.members.map((member, index) => {
+                  <div className="space-y-3">
+                    {team.members.map((member) => {
                       const isSelected = selectedMembers.includes(member.id);
                       const canSelect = selectedMembers.length < maxMembers;
                       // Always allow deselection, only prevent selection if at max
@@ -393,8 +394,6 @@ export default function EventRegistrationModal({
                         <motion.div
                           key={member.id}
                           className={`p-4 rounded-lg border-2 transition-all duration-300 ${
-                            index > 0 ? 'mt-3' : ''
-                          } ${
                             isDisabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"
                           } ${
                             isSelected
