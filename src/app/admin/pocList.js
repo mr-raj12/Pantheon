@@ -497,4 +497,13 @@ export const Heads = [
   {
     email: "rinshpranav12@gmail.com",
   },
+  {
+    email: "btech10355.23@bitmesra.ac.in",
+  },
+  {
+    email: "rishavkamal@gmail.com",
+  },
+  {
+    email: "vaibhavanandsingh24@gmail.com",
+  },
 ];
