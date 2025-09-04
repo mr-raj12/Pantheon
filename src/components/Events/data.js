@@ -543,7 +543,7 @@ export const Eventsday = [
     time: "Round 1- 11.30 AM - 12:30 PM, Round 2 - 12.30 PM - 2:30 PM",
     min: 4,
     max: 4,
-    day: 2,
+    day: 1,
   },
   {
     id: 21,
