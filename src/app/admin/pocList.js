@@ -154,7 +154,7 @@ export const pocList = [
     ],
     events: [
       {
-        eventName: "Armorig un",
+        eventName: "Among us",
         id: 9,
       },
     ],
@@ -193,26 +193,7 @@ export const pocList = [
       },
     ],
   },
-  {
-    clubName: "EPAC",
-    emails: [
-      {
-        email: "btech10673.23@bitmes",
-      },
-      {
-        email: "btech10673.23@bitmest",
-      },
-      {
-        email: "ied10021:22@bitmesra",
-      },
-    ],
-    events: [
-      {
-        eventName: "Jungle Joust",
-        id: 20,
-      },
-    ],
-  },
+
   {
     clubName: "Finance",
     emails: [
@@ -242,7 +223,7 @@ export const pocList = [
     ],
     events: [
       {
-        eventName: "Wilo Wars",
+        eventName: "WiKi-Wars",
         id: 22,
       },
     ],
@@ -320,26 +301,6 @@ export const pocList = [
     ],
   },
   {
-    clubName: "NAPS & LITSOC",
-    emails: [
-      {
-        email: "bac10003:23@bitmesra",
-      },
-      {
-        email: "bsc10003 23bmers",
-      },
-      {
-        email: "samkumar 291004@gma",
-      },
-    ],
-    events: [
-      {
-        eventName: "Tech My Word",
-        id: 15,
-      },
-    ],
-  },
-  {
     clubName: "PSOC",
     emails: [
       {
@@ -377,27 +338,7 @@ export const pocList = [
     ],
   },
   {
-    clubName: "Sports and Adventure Chi",
-    emails: [
-      {
-        email: "mahendemayak0824 gr",
-      },
-      {
-        email: "mahendemayak0824@g",
-      },
-      {
-        email: "asmkg55555@gmail.com",
-      },
-    ],
-    events: [
-      {
-        eventName: "ValoVerse & Athletech",
-        id: 11,
-      },
-    ],
-  },
-  {
-    clubName: "ENVIRONMENT AND PROTECTION AWARNESS CLUB",
+    clubName: "EPAC",
     emails: [
       {
         email: "btech10673.23@bitmesra.ac.in",
@@ -409,7 +350,7 @@ export const pocList = [
     events: [
       {
         eventName: "Jungle Joust",
-        // id: 12,
+        id: 20,
       },
     ],
   },
@@ -426,12 +367,12 @@ export const pocList = [
     events: [
       {
         eventName: "Tech - My - Word",
-        id: null,
+        id: 15,
       },
     ],
   },
   {
-    clubName: "Sports and Adventure Club ",
+    clubName: "Sports and Adventure Club",
     emails: [
       {
         email: "asmkg55555@gmail.com",
