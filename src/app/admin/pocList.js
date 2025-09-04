@@ -1,490 +1,552 @@
 export const pocList = [
   {
-    clubName: "Robolution",
-    emails: [
+    "clubName": "Robolution",
+    "emails": [
       {
-        email: "sahuashutosh8105@gmail.com",
+        "email": "sahuashutosh8105@gmail.com"
       },
       {
-        email: "ayushofficial2407@gmail.com",
+        "email": "sahuashutosh8105@gmail.com"
       },
+      {
+        "email": "ayushofficial2407@gmail.com"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "Droid Trooper",
-        id: 1,
+        "eventName": "Droid Tropper",
+        "id": 1
       },
       {
-        eventName: "Zipline",
-        id: 10,
-      },
-    ],
+        "eventName": "Zipline",
+        "id": 10
+      }
+    ]
   },
   {
-    clubName: "ACM",
-    emails: [
+    "clubName": "ACM",
+    "emails": [
       {
-        email: "varun50299@gmail.com",
+        "email": "btech10155.23@bitmesra.ac.in"
       },
       {
-        email: "priyanshuranjan005@gmail.com",
+        "email": "priyanshuranjan005@gmail.com"
       },
+      {
+        "email": "varun50299@gmail.com"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "Codezilla",
-        id: 2,
-      },
-    ],
+        "eventName": "Codezilla",
+        "id": 2
+      }
+    ]
   },
   {
-    clubName: "IEI CIVIL",
-    emails: [
+    "clubName": "IEI CIVIL",
+    "emails": [
       {
-        email: "richikkumar47@gmail.com",
+        "email": "richikkumar47@gmail.com"
       },
       {
-        email: "amritashh21@gmail.com",
+        "email": "richikkumar47@gmail.com"
       },
+      {
+        "email": "amritashh21@gmail.com"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "Cube de cemento",
-        id: 3,
-      },
-    ],
+        "eventName": "Cube de cemento",
+        "id": 3
+      }
+    ]
   },
   {
-    clubName: "Leo",
-    emails: [
+    "clubName": "Leo Club",
+    "emails": [
       {
-        email: "btech10974.23@bitmesra.ac.in",
+        "email": "umang1gb@gmail.com"
       },
       {
-        email: "harishmiri58@gmail.com",
+        "email": "btech10974.23@bitmesra.ac.in"
       },
       {
-        email: "nzaditisingh2@gmail.com",
+        "email": "harishmiri58@gmail.com"
       },
       {
-        email: "prajuktamandal21@gmail.com",
+        "email": "umang1gb@gmail.com"
       },
+      {
+        "email": "nzaditisingh2@gmail.com"
+      },
+      {
+        "email": "prajuktamandal21@gmail.com"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "Mr. And Miss Pantheon",
-        id: 4,
+        "eventName": "Mr. And Miss Pantheon",
+        "id": 4
       },
       {
-        eventName: "Murder Mystery",
-        id: 27,
-      },
-    ],
+        "eventName": "Murder Mystery",
+        "id": 27
+      }
+    ]
   },
   {
-    clubName: "UNESQUO",
-    emails: [],
-    events: [
+    "clubName": "UNESQUO",
+    "emails": [],
+    "events": [
       {
-        eventName: "Pantheon Quiz",
-        id: 5,
-      },
-      {
-        eventName: "Robots In Disguise",
-        id: 16,
-      },
-    ],
+        "eventName": "Pantheon Quiz",
+        "id": 5
+      }
+    ]
   },
   {
-    clubName: "EEESOC",
-    emails: [
+    "clubName": "EEESoc",
+    "emails": [
       {
-        email: "btech10863.23@bitmesra.ac.in",
+        "email": "btech10863.23@bitmeara.ac.in"
       },
       {
-        email: "Btech10847.23@bitmesra.ac.in",
+        "email": "btech10863.23@bitmeara.ac.in"
       },
+      {
+        "email": "Btech10847.23@bitmesra.ac.in"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "BOT SOCCER",
-        id: 6,
-      },
-    ],
+        "eventName": "BOT SOCCER",
+        "id": 6
+      }
+    ]
   },
   {
-    clubName: "IET",
-    emails: [
+    "clubName": "IET",
+    "emails": [
       {
-        email: "shubhraj625@gmail.com",
+        "email": "raunaktripathi749@gmail.com"
       },
       {
-        email: "kripanshu877@gmail.com",
+        "email": "shubhraj625@gmail.com"
       },
+      {
+        "email": "kripanshu877@gmail.com"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "Blind Coding",
-        id: 7,
-      },
-    ],
+        "eventName": "Blind Coding",
+        "id": 7
+      }
+    ]
   },
   {
-    clubName: "CIVIL ENGINEERING SOCIETY",
-    emails: [
+    "clubName": "Civil engineering society",
+    "emails": [
       {
-        email: "Btech10954.23@bitmesra.ac.in",
+        "email": "btech10926.23@bitmesra.ac.in"
       },
       {
-        email: "btech10787.23@bitmesra.ac.in",
+        "email": "Btech10954.23@bitmesra.ac.in"
       },
+      {
+        "email": "btech10787.23@bitmesra.ac.in"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "Plane crash",
-        id: 8,
-      },
-    ],
+        "eventName": "Plane crash",
+        "id": 8
+      }
+    ]
   },
   {
-    clubName: "Rotaract",
-    emails: [
+    "clubName": "Rotaract",
+    "emails": [
       {
-        email: "hrishabhraj710@gmail.com",
+        "email": "purushottamm00@gmail.com"
       },
       {
-        email: "purushottamm00@gmail.com",
+        "email": "hrishabhraj710@gmail.com"
       },
+      {
+        "email": "purushottamm00@gmail.com"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "Among us",
-        id: 9,
-      },
-    ],
+        "eventName": "Among us",
+        "id": 9
+      }
+    ]
   },
   {
-    clubName: "IEEE",
-    emails: [
+    "clubName": "IEEE",
+    "emails": [
       {
-        email: "akshatgupta9612@gmail.com",
+        "email": "faique.official695@gmail.com"
       },
       {
-        email: "faique.official695@gmail.com",
+        "email": "akshatgupta9612@gmail.com"
       },
+      {
+        "email": "faique.official695@gmail.com"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "Capture The Flag",
-        id: 18,
-      },
-    ],
+        "eventName": "Capture The Flag",
+        "id": 18
+      }
+    ]
   },
   {
-    clubName: "Team Srijan",
-    emails: [
+    "clubName": "Team Srijan",
+    "emails": [
       {
-        email: "keshriayush0503@gmail.com",
+        "email": "pranshuarya291@gmail.com"
       },
       {
-        email: "kshitij.shah@gmail.com",
+        "email": "keshriayush0503@gmail.com"
       },
+      {
+        "email": "kshitij.shah@gmail.com"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "Mind On Stage",
-        id: 19,
-      },
-    ],
-  },
-
-  {
-    clubName: "Finance",
-    emails: [
-      {
-        email: "kumarpushkar441@gmail.com",
-      },
-      {
-        email: "btech10339.23@bitmesra.ac.in",
-      },
-    ],
-    events: [
-      {
-        eventName: "Trail of Deception",
-        id: 21,
-      },
-    ],
+        "eventName": "Mind On Stage",
+        "id": 19
+      }
+    ]
   },
   {
-    clubName: "BIOTS",
-    emails: [
+    "clubName": "ENVIRONMENT AND PROTECTION AWARNESS CLUB",
+    "emails": [
       {
-        email: "btech10018.23@bitmesra.ac.in",
+        "email": "btech10673.23@bitmesra.ac.in"
       },
       {
-        email: "btech10018.23@bitmesra.ac.in",
+        "email": "btech10673.23@bitmesra.ac.in"
       },
+      {
+        "email": "ied10021.22@bitmesra.ac.in"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "WiKi-Wars",
-        id: 22,
-      },
-    ],
+        "eventName": "Jungle Joust",
+        "id": 20
+      }
+    ]
   },
   {
-    clubName: "Dhwani",
-    emails: [
+    "clubName": "Finance Club",
+    "emails": [
       {
-        email: "ramendrapriyanshu@gmail.com",
+        "email": "kumarpushkar441@gmail.com"
       },
       {
-        email: "anujnayak108@gmail.com",
+        "email": "kumarpushkar441@gmail.com"
       },
+      {
+        "email": "btech10339.23@bitmesra.ac.in"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "Lyncraft",
-        id: 23,
-      },
-    ],
+        "eventName": "Trail of Deception",
+        "id": 21
+      }
+    ]
   },
   {
-    clubName: "SDS",
-    emails: [
+    "clubName": "BIOTS",
+    "emails": [
       {
-        email: "rachitbansal023@gmail.com",
+        "email": "btech10018.23@bitmesra.ac.in"
       },
       {
-        email: "himanshukr72830@gmail.com",
+        "email": "btech10018.23@bitmesra.ac.in"
       },
+      {
+        "email": "btech10022.23@bitmesra.ac.in"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "Talking Prompt",
-        id: 24,
-      },
-      {
-        eventName: "Render Replicas",
-        id: null,
-      },
-    ],
+        "eventName": "Wiki - Wars",
+        "id": 22
+      }
+    ]
   },
   {
-    clubName: "ECESoc",
-    emails: [
+    "clubName": "Dhwani",
+    "emails": [
       {
-        email: "prathamperiwal5@gmail.com",
+        "email": "sarthakshreshtha345@gmail.com"
       },
       {
-        email: "jainvibhu2004@gmail.com",
+        "email": "ramendrapriyanshu@gmail.com"
       },
+      {
+        "email": "anujnayak108@gmail.com"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "BYTE BATTLES",
-        id: 26,
-      },
-    ],
+        "eventName": "Lyricraft",
+        "id": 23
+      }
+    ]
   },
   {
-    clubName: "SPICMACAY",
-    emails: [
+    "clubName": "Society for Data Science",
+    "emails": [
       {
-        email: "vaishsdeka@gmail.com",
+        "email": "vaibhavraj73400@gmail.com"
       },
       {
-        email: "btech10318.23@bitmesra.ac.in",
+        "email": "rachitbansal023@gmail.com"
       },
+      {
+        "email": "himanshukr72830@gmail.com"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "Blurred Out",
-        id: 14,
-      },
-      {
-        eventName: "Robots In Disguise",
-        id: 16,
-      },
-    ],
+        "eventName": "Talking Prompt, Render Replicas",
+        "id": 24
+      }
+    ]
   },
   {
-    clubName: "PSOC",
-    emails: [
+    "clubName": "ECESoc",
+    "emails": [
       {
-        email: "Sakshardaksh04@gmail",
+        "email": "ishaan12rkumar@gmail.com"
       },
       {
-        email: "kushwanthkilaparti @ami",
+        "email": "prathamperiwal5@gmail.com"
       },
       {
-        email: "honeyreddy@gmail.cor",
-      },
+        "email": "jainvibhu2004@gmail.com"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "FRAMETECH",
-        id: 17,
-      },
-    ],
+        "eventName": "BYTE BATTLES",
+        "id": 26
+      }
+    ]
   },
   {
-    clubName: "Aerospace Society",
-    emails: [
+    "clubName": "Spic Macay",
+    "emails": [
       {
-        email: "adarsh14032005kumar@gmail.com",
+        "email": "btech10318.23@bitmesra.ac.in"
       },
       {
-        email: "prakritik016@gmail.com",
+        "email": "vaishsdeka@gmail.com"
       },
+      {
+        "email": "btech10318.23@bitmesra.ac.in"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "Altitude Adventure",
-        id: 13,
-      },
-    ],
+        "eventName": "Blurred Out",
+        "id": 14
+      }
+    ]
   },
   {
-    clubName: "EPAC",
-    emails: [
+    "clubName": "Photographic Society",
+    "emails": [
       {
-        email: "btech10673.23@bitmesra.ac.in",
+        "email": "Sakshardaksh04@gmail.com"
       },
       {
-        email: "ied10021.22@bitmesra.ac.in",
+        "email": "kushwanthkilaparti@gmail.com"
       },
+      {
+        "email": "s.honeyreddy@gmail.com"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "Jungle Joust",
-        id: 20,
-      },
-    ],
+        "eventName": "FRAMETECH",
+        "id": 17
+      }
+    ]
   },
   {
-    clubName: "The Literary Society and N.A.P.S",
-    emails: [
+    "clubName": "Aerospace Society",
+    "emails": [
       {
-        email: "bsc10003.23@bitmesra.ac.in",
+        "email": "adarsh14032005kumar@gmail.com"
       },
       {
-        email: "samkumar291004@gmail.com",
+        "email": "adarsh14032005kumar@gmail.com"
       },
+      {
+        "email": "prakritik016@gmail.com"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "Tech - My - Word",
-        id: 15,
-      },
-    ],
+        "eventName": "Altitude Adventure",
+        "id": 13
+      }
+    ]
   },
   {
-    clubName: "Sports and Adventure Club",
-    emails: [
+    "clubName": "The Literary Society and N.A.P.S",
+    "emails": [
       {
-        email: "asmkg55555@gmail.com",
+        "email": "bsc10003.23@bitmesra.ac.in, samkumar291004@gmail.com"
       },
       {
-        email: "mahendernayak0824@gmail.com",
+        "email": "bsc10003.23@bitmesra.ac.in"
       },
+      {
+        "email": "samkumar291004@gmail.com"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "ValoVerse & Athletech",
-        id: null,
-      },
-    ],
-  },
-  // {
-  //   "clubName": "BCHE",
-  //   "emails": [
-  //     {
-  //       "email": "shrijandubey1406@gmai"
-  //     },
-  //     {
-  //       "email": "shijanitubey 1406@gmai"
-  //     },
-  //     {
-  //       "email": "swatisingh221006@gma"
-  //     }
-  //   ],
-  //   "events": [
-  //     {
-  //       "eventName": "The Catalyst Code",
-  //       "id": null
-  //     }
-  //   ]
-  // },
-  {
-    clubName: "IICHE",
-    emails: [
-      {
-        email: "shrijandubey1406@gmail.com",
-      },
-      {
-        email: "shrijandubey1406@gmail.com",
-      },
-    ],
-    events: [
-      {
-        eventName: "The Catalyst Code",
-        id: null,
-      },
-    ],
+        "eventName": "Tech - My - Word",
+        "id": 15
+      }
+    ]
   },
   {
-    clubName: "IETE",
-    emails: [
+    "clubName": "Sports and Adventure Club",
+    "emails": [
       {
-        email: "vir24112004@gmail.com",
+        "email": "mahendernayak0824@gmail.com"
       },
       {
-        email: "parvchaturvedi2005@gmail.com",
+        "email": "mahendernayak0824@gmail.com"
       },
+      {
+        "email": "asmkg55555@gmail.com"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "Commit Storm",
-        id: null,
-      },
-    ],
+        "eventName": "ValoVerse & Athletech",
+        "id": null
+      }
+    ]
   },
   {
-    clubName: "180DC BIT Mesra",
-    emails: [
+    "clubName": "IIChE",
+    "emails": [
       {
-        email: "anjanraj1133@gmail.com",
+        "email": "shrijandubey1406@gmail.com"
       },
       {
-        email: "rahuldba8078@gmail.com",
+        "email": "shrijandubey1406@gmail.com"
       },
+      {
+        "email": "swatisingh221006@gmail.com"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "ANALYTICA Decode with Data",
-        id: null,
-      },
-    ],
+        "eventName": "The Catalyst Code",
+        "id": null
+      }
+    ]
   },
   {
-    clubName: "SIME",
-    emails: [
+    "clubName": "IETE CLUB",
+    "emails": [
       {
-        email: "utkarsh.sinha18418@gmail.com",
+        "email": "vir24112004@gmail.com"
       },
       {
-        email: "btech10839.23@bitmesra.ac.in",
+        "email": "vir24112004@gmail.com"
       },
+      {
+        "email": "parvchaturvedi2005@gmail.com"
+      }
     ],
-    events: [
+    "events": [
       {
-        eventName: "TECH TAMBOLA",
-        id: null,
-      },
-    ],
+        "eventName": "Commit Storm",
+        "id": null
+      }
+    ]
   },
-];
+  {
+    "clubName": "180DC BIT Mesra",
+    "emails": [
+      {
+        "email": "Amarkr197@gmail.com"
+      },
+      {
+        "email": "anjanraj1133@gmail.com"
+      },
+      {
+        "email": "rahuldba8078@gmail.com"
+      }
+    ],
+    "events": [
+      {
+        "eventName": "ANALYTICA Decode with Data",
+        "id": null
+      }
+    ]
+  },
+  {
+    "clubName": "SIME",
+    "emails": [
+      {
+        "email": "btech11026.23@bitmesra.ac.in"
+      },
+      {
+        "email": "utkarsh.sinha18418@gmail.com"
+      },
+      {
+        "email": "btech10839.23@bitmesra.ac.in"
+      }
+    ],
+    "events": [
+      {
+        "eventName": "TECH TAMBOLA",
+        "id": null
+      }
+    ]
+  },
+  {
+    "clubName": "Abhinav Kumar",
+    "emails": [
+      {
+        "email": "btech10509.23@bitmesra.ac.in, imh10006.23@bitmesra.ac.in"
+      },
+      {
+        "email": "btech10509.23@bitmesra.ac.in"
+      },
+      {
+        "email": "btech10318.23@bitmesra.ac.in"
+      }
+    ],
+    "events": [
+      {
+        "eventName": "ROBOTS IN DISGUISE",
+        "id": 16
+      }
+    ]
+  }
+]
 
 export const Heads = [
   {
