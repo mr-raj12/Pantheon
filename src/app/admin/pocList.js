@@ -89,6 +89,10 @@ export const pocList = [
         eventName: "Pantheon Quiz",
         id: 5,
       },
+      {
+        eventName: "Robots In Disguise",
+        id: 16,
+      },
     ],
   },
   {
@@ -295,8 +299,12 @@ export const pocList = [
     ],
     events: [
       {
-        eventName: "Blumed Out",
+        eventName: "Blurred Out",
         id: 14,
+      },
+      {
+        eventName: "Robots In Disguise",
+        id: 16,
       },
     ],
   },
