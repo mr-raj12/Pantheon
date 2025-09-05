@@ -727,22 +727,24 @@ function TeamDetailsSection({
             {teamActionLoading === 'delete' ? 'DELETING...' : 'DELETE TEAM'}
           </motion.button>
         ) : (
-          <motion.button
-            onClick={onLeaveTeam}
-            disabled={teamActionLoading === 'leave'}
-            className="flex-1 flex items-center justify-center gap-2 px-6 py-3 border border-orange-500/30 rounded-lg font-['BlinkerB'] text-orange-400 transition-all duration-300 disabled:opacity-50"
-            style={{
-              background: 'radial-gradient(circle at center, rgba(249,115,22,0.2) 0%, rgba(234,88,12,0.2) 100%)'
-            }}
-            whileHover={{ 
-              scale: 1.02,
-              background: 'radial-gradient(circle at center, rgba(249,115,22,0.3) 0%, rgba(234,88,12,0.3) 100%)'
-            }}
-            whileTap={{ scale: 0.98 }}
-          >
-            <LogOut className="w-4 h-4" />
-            {teamActionLoading === 'leave' ? 'LEAVING...' : 'LEAVE TEAM'}
-          </motion.button>
+          // Commented out Leave Team button
+          // <motion.button
+          //   onClick={onLeaveTeam}
+          //   disabled={teamActionLoading === 'leave'}
+          //   className="flex-1 flex items-center justify-center gap-2 px-6 py-3 border border-orange-500/30 rounded-lg font-['BlinkerB'] text-orange-400 transition-all duration-300 disabled:opacity-50"
+          //   style={{
+          //     background: 'radial-gradient(circle at center, rgba(249,115,22,0.2) 0%, rgba(234,88,12,0.2) 100%)'
+          //   }}
+          //   whileHover={{ 
+          //     scale: 1.02,
+          //     background: 'radial-gradient(circle at center, rgba(249,115,22,0.3) 0%, rgba(234,88,12,0.3) 100%)'
+          //   }}
+          //   whileTap={{ scale: 0.98 }}
+          // >
+          //   <LogOut className="w-4 h-4" />
+          //   {teamActionLoading === 'leave' ? 'LEAVING...' : 'LEAVE TEAM'}
+          // </motion.button>
+          <div></div> // Placeholder to maintain layout
         )}
       </div>
     </motion.div>

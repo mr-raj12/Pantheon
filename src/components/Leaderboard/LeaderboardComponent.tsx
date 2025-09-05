@@ -164,7 +164,7 @@ export default function LeaderboardComponent() {
       toast.custom(
         (t) => (
           <div className='bg-gradient-to-br from-[#1c1829]/90 via-[#1b1828]/90 to-[#111117]/90 text-[#F6F1E2] backdrop-blur-md rounded-lg p-4 border border-[#FFD587]/30 max-w-[90vw] sm:max-w-[400px] text-center relative shadow-2xl'>
-            <button onClick={() => toast.dismiss(t.id)} className='absolute top-2 right-2 text-[#F6F1E2] bg-transparent hover:text-[#FFD587] transition duration-200'>
+            <button onClick={() => toast.dismiss(t.id)} className='absolute top-2 right-2 text-[#F6F1E2] bg-transparent hover:text-[#FFD587] transition duration-200 cursor-pointer'>
               ✖
             </button>
             <p className='text-lg sm:text-2xl font-["pricedown"] text-[#FFD587] mb-1 tracking-wide'>
@@ -238,8 +238,41 @@ export default function LeaderboardComponent() {
 
   if (loading) {
     return (
-      <div className='min-h-screen bg-gradient-to-br from-[#1c1829] via-[#1b1828] via-[#19172c] via-[#161520] via-[#14131c] via-[#121218] to-[#111117] flex items-center justify-center pt-20 px-4'>
-        <div className='relative flex h-[300px] sm:h-[400px] w-full flex-col items-center justify-center border border-[#FFD587]/20 rounded-3xl bg-gradient-to-br from-[#1c1829]/50 via-[#1b1828]/50 to-[#111117]/50 backdrop-blur-xl shadow-xl hover:border-[#FFD587]/40 transition-all duration-300 group overflow-hidden max-w-[480px] mx-auto'>
+      <div 
+        className="min-h-screen relative overflow-hidden text-[#F6F1E2] flex items-center justify-center pt-20 px-4"
+        style={{
+          background: `
+            radial-gradient(circle at 20% 30%, 
+              rgba(255,213,133,0.12) 0%, 
+              rgba(247,77,82,0.08) 35%, 
+              rgba(145,42,105,0.1) 70%, 
+              rgba(32,31,66,1) 100%)
+          `,
+        }}
+      >
+        {/* Background Elements */}
+        <div
+          className="absolute inset-0 opacity-5 bg-no-repeat bg-center"
+          style={{
+            backgroundImage: "url('/pantheon/pantheon_Emblem_White.png')",
+            backgroundSize: "800px",
+          }}
+        />
+
+        {/* Blueprint Grid Overlay */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="w-full h-full" style={{
+            backgroundImage: `
+              linear-gradient(rgba(255,213,133,0.4) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(255,213,133,0.4) 1px, transparent 1px),
+              linear-gradient(rgba(145,42,105,0.2) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(145,42,105,0.2) 1px, transparent 1px)
+            `,
+            backgroundSize: '60px 60px, 60px 60px, 120px 120px, 120px 120px'
+          }} />
+        </div>
+
+        <div className='relative z-10 flex h-[300px] sm:h-[400px] w-full flex-col items-center justify-center border border-[#FFD587]/20 rounded-3xl bg-gradient-to-br from-[#1c1829]/50 via-[#1b1828]/50 to-[#111117]/50 backdrop-blur-xl shadow-xl hover:border-[#FFD587]/40 transition-all duration-300 group overflow-hidden max-w-[480px] mx-auto'>
           <p className='text-[#F6F1E2] text-lg sm:text-xl mb-6 font-["Blinker"] tracking-wide'>Loading Leaderboard...</p>
           <motion.div
             className='w-32 sm:w-40 lg:w-48 mx-auto opacity-80 group-hover:opacity-100 transition-all duration-300 relative z-10 drop-shadow-2xl transform group-hover:scale-110'
@@ -278,9 +311,67 @@ export default function LeaderboardComponent() {
   const teamsWithRanks = computeRanksWithTies()
 
   return (
-    <div className='min-h-screen bg-gradient-to-br from-[#1c1829] via-[#1b1828] via-[#19172c] via-[#161520] via-[#14131c] via-[#121218] to-[#111117] pt-20 px-4 sm:px-6 lg:px-8 pb-8'>
-      <div className='max-w-7xl mx-auto'>
-        <div className='bg-gradient-to-br from-[#1c1829]/30 via-[#1b1828]/30 to-[#111117]/30 backdrop-blur-xl p-4 sm:p-6 lg:p-8 rounded-2xl border border-[#FFD587]/10 shadow-xl'>
+    <div 
+      className="min-h-screen relative overflow-hidden text-[#F6F1E2] pt-20 px-4 sm:px-6 lg:px-8 pb-8"
+      style={{
+        background: `
+          radial-gradient(circle at 20% 30%, 
+            rgba(255,213,133,0.12) 0%, 
+            rgba(247,77,82,0.08) 35%, 
+            rgba(145,42,105,0.1) 70%, 
+            rgba(32,31,66,1) 100%)
+        `,
+      }}
+    >
+      {/* Background Elements */}
+      <div
+        className="absolute inset-0 opacity-5 bg-no-repeat bg-center"
+        style={{
+          backgroundImage: "url('/pantheon/pantheon_Emblem_White.png')",
+          backgroundSize: "800px",
+        }}
+      />
+
+      {/* Blueprint Grid Overlay */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="w-full h-full" style={{
+          backgroundImage: `
+            linear-gradient(rgba(255,213,133,0.4) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,213,133,0.4) 1px, transparent 1px),
+            linear-gradient(rgba(145,42,105,0.2) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(145,42,105,0.2) 1px, transparent 1px)
+          `,
+          backgroundSize: '60px 60px, 60px 60px, 120px 120px, 120px 120px'
+        }} />
+      </div>
+
+      {/* Floating Orbs */}
+      <motion.div
+        className="absolute top-20 left-[10%] w-32 h-32 rounded-full blur-xl opacity-30"
+        style={{
+          background: 'radial-gradient(circle, #FFD587 0%, transparent 70%)'
+        }}
+        animate={{
+          y: [-20, 20, -20],
+          x: [-10, 10, -10],
+        }}
+        transition={{
+          duration: 8,
+          repeat: Infinity,
+          ease: "easeInOut"
+        }}
+      />
+
+      {/* Animated Gradient Blob */}
+      <div
+        className="absolute top-1/2 left-1/2 w-96 h-96 rounded-full blur-3xl opacity-20 -translate-x-1/2 -translate-y-1/2"
+        style={{
+          background: 'radial-gradient(circle, #FFD587 0%, #9D2F6A 50%, transparent 100%)',
+        }}
+      />
+
+      <div className='relative z-10 max-w-7xl mx-auto'>
+        <div className='bg-white/10 backdrop-blur-xl p-8 rounded-2xl border border-[#FFD587]/20 relative max-w-full overflow-x-auto'>
           
           {/* Header */}
           <div className='flex flex-col items-center justify-center mb-6 sm:mb-8'>
@@ -397,15 +488,15 @@ export default function LeaderboardComponent() {
           </div>
 
           {/* Teams Table */}
-          <div className='backdrop-blur-sm p-3 sm:p-4 lg:p-6 rounded-2xl border border-[#FFD587]/10 mb-6 bg-gradient-to-br from-[#1c1829]/20 via-[#1b1828]/20 to-[#111117]/20 overflow-x-auto'>
+          <div className='backdrop-blur-sm p-4 sm:p-8 rounded-2xl border border-[#FFD587]/20 mb-8 text-center bg-black/30 max-w-full overflow-x-auto'>
             <span className='text-[#F6F1E2]/60 pl-1 text-xs sm:text-sm mb-4 block font-["Blinker"]'>Click on Team Name to view Members</span>
-            <table className='w-full border-collapse text-[#F6F1E2]/90 min-w-[600px]'>
+            <table className='min-w-full border-collapse border border-[#FFD587]/20 text-[#F6F1E2] text-sm sm:text-base'>
               <thead>
-                <tr className='bg-gradient-to-br from-[#1c1829]/50 via-[#1b1828]/50 to-[#111117]/50 border-b border-[#FFD587]/10'>
-                  <th className='px-3 sm:px-4 lg:px-6 py-3 sm:py-4 text-left text-xs font-["Blinker"] font-medium uppercase tracking-wider text-[#FFD587]'>Rank</th>
-                  <th className='px-3 sm:px-4 lg:px-6 py-3 sm:py-4 text-left text-xs font-["Blinker"] font-medium uppercase tracking-wider text-[#FFD587]'>Team</th>
-                  <th className='px-3 sm:px-4 lg:px-6 py-3 sm:py-4 text-left text-xs font-["Blinker"] font-medium uppercase tracking-wider text-[#FFD587]'>Leader</th>
-                  <th className='px-3 sm:px-4 lg:px-6 py-3 sm:py-4 text-left text-xs font-["Blinker"] font-medium uppercase tracking-wider text-[#FFD587]'>Points</th>
+                <tr className='bg-gradient-to-r from-[#FFD587]/20 to-[#9D2F6A]/20 border border-[#FFD587]/20 text-[#FFD587]'>
+                  <th className='px-2 sm:px-4 py-2 font-["Blinker"] text-left'>Rank</th>
+                  <th className='px-2 sm:px-4 py-2 font-["Blinker"] text-left'>Team</th>
+                  <th className='px-2 sm:px-4 py-2 font-["Blinker"] text-left'>Leader</th>
+                  <th className='px-2 sm:px-4 py-2 font-["Blinker"] text-left'>Points</th>
                 </tr>
               </thead>
               <tbody>
@@ -424,39 +515,34 @@ export default function LeaderboardComponent() {
                   return (
                     <motion.tr 
                       key={team._id} 
-                      className={`${rowHighlight} transition-all duration-500 cursor-pointer`}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3, delay: index * 0.1 }}
-                      whileHover={{ scale: 1.01 }}
+                      className={`${rowHighlight} border border-[#FFD587]/20 hover:bg-white/10 transition-colors duration-300`}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.1 }}
                     >
-                      <td className='px-3 sm:px-4 lg:px-6 py-3 sm:py-4 whitespace-nowrap'>
-                        <div className='flex items-center'>
-                          <div
-                            className={`
-                            flex-shrink-0 h-8 w-8 sm:h-10 sm:w-10 rounded-full flex items-center justify-center font-["Blinker"] font-bold border text-xs sm:text-sm
-                            ${rank <= 3 && rankColors[rank] ? rankColors[rank] : "bg-gradient-to-br from-[#1c1829]/50 to-[#111117]/50 border-[#FFD587]/10 text-[#F6F1E2]/70"}
-                          `}
-                          >
-                            {rank}
-                          </div>
+                      <td className='px-2 sm:px-4 py-2 text-left whitespace-nowrap'>
+                        <div
+                          className={`
+                          inline-flex h-8 w-8 sm:h-10 sm:w-10 rounded-full items-center justify-center font-["Blinker"] font-bold border text-xs sm:text-sm
+                          ${rank <= 3 && rankColors[rank] ? rankColors[rank] : "bg-gradient-to-br from-[#1c1829]/50 to-[#111117]/50 border-[#FFD587]/10 text-[#F6F1E2]/70"}
+                        `}
+                        >
+                          {rank}
                         </div>
                       </td>
-                      <td className='px-3 sm:px-4 lg:px-6 py-3 sm:py-4 whitespace-nowrap'>
-                        <div 
-                          className='text-xs sm:text-sm font-["Blinker"] font-medium text-[#FFD587] hover:text-[#F6F1E2] transition-colors duration-300 cursor-pointer' 
+                      <td className='px-2 sm:px-4 py-2 text-left font-medium text-[#FFD587] whitespace-nowrap'>
+                        <button 
+                          className='hover:text-[#F6F1E2] transition-colors duration-300 cursor-pointer text-xs sm:text-sm font-["Blinker"] text-left' 
                           onClick={() => displayTeamMembers(team.teamCode)}
                         >
                           {team.teamName}
-                        </div>
+                        </button>
                       </td>
-                      <td className='px-3 sm:px-4 lg:px-6 py-3 sm:py-4 whitespace-nowrap'>
-                        <div className='text-xs sm:text-sm font-["Blinker"] text-[#F6F1E2]/80'>{team.leaderName}</div>
+                      <td className='px-2 sm:px-4 py-2 text-left text-white/70 whitespace-nowrap'>
+                        <span className='text-xs sm:text-sm font-["Blinker"]'>{team.leaderName}</span>
                       </td>
-                      <td className='px-3 sm:px-4 lg:px-6 py-3 sm:py-4 whitespace-nowrap text-xs sm:text-sm font-medium'>
-                        <span className='px-2 sm:px-3 py-1 inline-flex text-xs leading-5 font-["Blinker"] font-semibold rounded-full bg-gradient-to-r from-[#1c1829]/50 to-[#111117]/50 text-[#FFD587] border border-[#FFD587]/20'>
-                          {team.points} pts
-                        </span>
+                      <td className='px-2 sm:px-4 py-2 text-left text-white/70 whitespace-nowrap'>
+                        <span className='text-xs sm:text-sm font-["Blinker"]'>{team.points} pts</span>
                       </td>
                     </motion.tr>
                   )

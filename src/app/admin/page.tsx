@@ -1,24 +1,84 @@
 "use client"
-import { useState, useEffect, useRef, AwaitedReactNode, JSXElementConstructor, Key, ReactElement, ReactNode, ReactPortal, AwaitedReactNode, JSXElementConstructor, Key, ReactElement, ReactNode, ReactPortal } from "react"
+import { useState, useEffect, useRef, AwaitedReactNode, JSXElementConstructor, Key, ReactElement, ReactNode, ReactPortal } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Calendar, Users, Phone, ArrowLeft, Download, Eye } from "lucide-react"
 import { Session } from "next-auth"
+import toast from "react-hot-toast"
 
 import { pocList, Heads } from "./pocList"
 import { useSession } from "next-auth/react"
 import { useRouter } from "next/router"
 import { redirect } from "next/navigation"
 
+// Type definitions
+interface POCEmail {
+  email: string;
+}
+
+interface POCEvent {
+  eventName: string;
+  id: number | null;
+}
+
+interface POCClub {
+  clubName: string;
+  emails: POCEmail[];
+  events: POCEvent[];
+}
+
+interface TeamMember {
+  _id?: string;
+  memberName?: string;
+  contact?: string;
+  role?: string;
+  user?: {
+    name?: string;
+    rollNumber?: string;
+  };
+}
+
+interface Team {
+  _id?: string;
+  name?: string;
+  teamCode?: string;
+  teamName?: string;
+  leaderName?: string;
+  leaderMobileNumber?: string;
+  rollNumber?: string;
+  members?: TeamMember[];
+}
+
+interface EventRegistrar {
+  _id?: string;
+  name?: string;
+  rollNumber?: string;
+  mobileNumber?: string;
+  uuid?: string;
+}
+
+interface ResponseData {
+  eventName?: string;
+  eventClub?: string;
+  eventVenue?: string;
+  eventTime?: string;
+  teams?: Team[];
+  teamsRegistered?: Team[];
+  eventRegistrarList?: EventRegistrar[];
+  event?: {
+    name?: string;
+  };
+}
+
 export default function AdminPage() {
   const [selectedClub, setSelectedClub] = useState("")
   const [selectedEvent, setSelectedEvent] = useState("")
   const [pocNumber, setPocNumber] = useState("")
   const [isDataFetched, setIsDataFetched] = useState(false)
-  const [responseData, setResponseData] = useState(null)
+  const [responseData, setResponseData] = useState<ResponseData | null>(null)
   const [isLoading, setIsLoading] = useState(false)
-  const gradientRef = useRef(null)
+  const gradientRef = useRef<HTMLDivElement>(null)
   const { data: session, status } = useSession()
-  const [verifiedPOC, setVerifiedPOC] = useState([]);
+  const [verifiedPOC, setVerifiedPOC] = useState<POCClub[]>([]);
   //   const router = useRouter();
 
 
@@ -90,8 +150,8 @@ export default function AdminPage() {
       // Flatten teams into rows: one row per member
       const rows: any[] = [];
 
-      (responseData.teams || []).forEach((team: any) => {
-        (team.members || []).forEach((m: any) => {
+      (responseData.teams || []).forEach((team: Team) => {
+        (team.members || []).forEach((m: TeamMember) => {
           rows.push({
             "Team Name": team.name,
             "Team Code": team.teamCode,
@@ -197,11 +257,71 @@ export default function AdminPage() {
   };
 
 
-  const displayTeamMembers = (uuid) => {
-    alert(`Team members for UUID: ${uuid}\n\nThis would show detailed team member information in a modal or toast.`)
+  const displayTeamMembers = async (team: Team) => {
+    if (!team || !team.teamCode) {
+      toast.error("Team data not available");
+      return;
+    }
+
+    try {
+      // Show loading toast
+      const loadingToast = toast.loading("Fetching team members...");
+
+      // Fetch all team members from the database using team code
+      const response = await fetch('/api/team/details', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ teamCode: team.teamCode }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to fetch team members');
+      }
+      
+      const data = await response.json();
+      const teamData = data.team;
+      
+      // Dismiss loading toast
+      toast.dismiss(loadingToast);
+      
+      if (!teamData.members || teamData.members.length === 0) {
+        toast.error("No team members found");
+        return;
+      }
+
+      // Format team members exactly like leaderboard
+      const teamMembers = teamData.members.map((member: TeamMember) => 
+        `${member.memberName || member.user?.name || 'Unknown'} , Mob: ${member.contact || 'No contact'}`
+      );
+
+      // Show toast with exact same UI as leaderboard
+      toast.custom(
+        (t) => (
+          <div className='bg-gradient-to-br from-[#1c1829]/90 via-[#1b1828]/90 to-[#111117]/90 text-[#F6F1E2] backdrop-blur-md rounded-lg p-4 border border-[#FFD587]/30 max-w-[90vw] sm:max-w-[400px] text-center relative shadow-2xl'>
+            <button onClick={() => toast.dismiss(t.id)} className='absolute top-2 right-2 text-[#F6F1E2] bg-transparent hover:text-[#FFD587] transition duration-200 cursor-pointer'>
+              ✖
+            </button>
+            <p className='text-lg sm:text-2xl font-["pricedown"] text-[#FFD587] mb-1 tracking-wide'>
+              Team Name:
+              <span className='font-["Blinker"] text-[#F6F1E2] ml-1'>{teamData.name}</span>
+            </p>
+
+            <p className='text-base sm:text-xl font-["pricedown"] text-[#FFD587] my-2 tracking-wide'>Team Members:</p>
+            <div className='text-[#F6F1E2]/80 text-xs sm:text-sm space-y-2 sm:space-y-4 font-["Blinker"]'>{teamMembers?.length ? teamMembers.map((member: string, index: number) => <div key={index}>{member}</div>) : <div>No members available.</div>}</div>
+          </div>
+        ),
+        { duration: Infinity }
+      );
+
+    } catch (error) {
+      console.error('Error fetching team members:', error);
+      toast.error("Failed to fetch team members");
+    }
   }
 
-  const EventDashboardOld = ({ responseData }) => {
+  const EventDashboardOld = ({ responseData }: { responseData: ResponseData }) => {
     return (
       <div className='bg-white/10 backdrop-blur-xl p-8 rounded-2xl border border-[#FFD587]/20 relative'>
         {/* Back Button */}
@@ -274,7 +394,7 @@ export default function AdminPage() {
                 </tr>
               </thead>
               <tbody>
-                {responseData?.teamsRegistered?.map((team: { _id: Key | null | undefined; teamName: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; leaderName: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; leaderMobileNumber: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; rollNumber: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined }, index: number) => (
+                {responseData?.teamsRegistered?.map((team, index) => (
                   <motion.tr
                     key={team._id}
                     className='border border-[#FFD587]/20 hover:bg-white/10 transition-colors duration-300'
@@ -293,7 +413,12 @@ export default function AdminPage() {
                     <td className='px-4 py-3 text-white/70'>{team.rollNumber}</td>
                     <td className='px-4 py-3'>
                       <button
-                        onClick={() => displayTeamMembers(responseData.eventRegistrarList[index]?.uuid)}
+                        onClick={() => {
+                          const teamData = responseData.eventRegistrarList?.[index];
+                          if (teamData) {
+                            displayTeamMembers(team);
+                          }
+                        }}
                         className='flex items-center space-x-1 bg-[#9D2F6A]/20 hover:bg-[#9D2F6A]/40 px-3 py-1 rounded-lg transition-all duration-300 text-[#FFD587]'
                       >
                         <Eye className="w-4 h-4" />
@@ -330,7 +455,7 @@ export default function AdminPage() {
                 </tr>
               </thead>
               <tbody>
-                {responseData?.eventRegistrarList?.map((registrar: { _id: Key | null | undefined; name: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; rollNumber: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined; mobileNumber: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | null | undefined }, index: number) => (
+                {responseData?.eventRegistrarList?.map((registrar, index) => (
                   <motion.tr
                     key={registrar._id}
                     className='border border-[#FFD587]/20 hover:bg-white/10 transition-colors duration-300'
@@ -355,16 +480,16 @@ export default function AdminPage() {
       </div>
     )
   }
-  const EventDashboard2 = ({ responseData }) => {
+  const EventDashboard2 = ({ responseData }: { responseData: ResponseData }) => {
     // Transform backend response into UI-friendly shape
-    const teamsRegistered = responseData.teams?.map((team) => {
-      const leader = team.members.find((m) => m.role === "LEADER");
+    const teamsRegistered = responseData.teams?.map((team: Team) => {
+      const leader = team.members?.find((m: TeamMember) => m.role === "LEADER");
       return {
-        _id: team.id,
+        _id: team._id,
         teamName: team.name,
         leaderName: leader?.memberName || "N/A",
         leaderMobileNumber: leader?.contact || "N/A",
-        rollNumber: leader?.rollNumber || "N/A", // only if your schema has rollNumber
+        rollNumber: leader?.user?.rollNumber || "N/A", // only if your schema has rollNumber
       };
     });
 
@@ -421,9 +546,9 @@ export default function AdminPage() {
                 </tr>
               </thead>
               <tbody>
-                {teamsRegistered?.map((team, index) => (
+                {teamsRegistered?.map((team: any, index: number) => (
                   <motion.tr
-                    key={team._id}
+                    key={team._id || `team2-${index}`}
                     className="border border-[#FFD587]/20 hover:bg-white/10 transition-colors duration-300"
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -457,9 +582,9 @@ export default function AdminPage() {
     );
   };
 
-  const EventDashboard = ({ responseData }) => {
-    const teamsRegistered = responseData.teams?.map((team) => ({
-      _id: team.id,
+  const EventDashboard = ({ responseData }: { responseData: ResponseData }) => {
+    const teamsRegistered = responseData.teams?.map((team: Team) => ({
+      _id: team._id,
       teamName: team.name,
       teamCode: team.teamCode,
       members: team.members, // full list of members
@@ -518,9 +643,9 @@ export default function AdminPage() {
                 </tr>
               </thead>
               <tbody>
-                {teamsRegistered?.map((team, index) => (
+                {teamsRegistered?.map((team: any, index: number) => (
                   <motion.tr
-                    key={team._id}
+                    key={team._id || `team-${index}`}
                     className="border border-[#FFD587]/20 hover:bg-white/10 transition-colors duration-300"
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -528,13 +653,22 @@ export default function AdminPage() {
                   >
                     <td className="px-2 sm:px-4 py-2 text-white/70 text-center">{index + 1}</td>
                     <td className="px-2 sm:px-4 py-2 font-medium text-[#FFD587] whitespace-nowrap">
-                      {team.teamName}
+                      <button
+                        onClick={() => displayTeamMembers({
+                          teamName: team.teamName,
+                          teamCode: team.teamCode,
+                          members: team.members
+                        })}
+                        className="hover:text-[#FF4D52] transition-colors duration-300 cursor-pointer underline-offset-4 hover:underline"
+                      >
+                        {team.teamName}
+                      </button>
                     </td>
                     <td className="px-2 sm:px-4 py-2 text-white/70 text-left">
                       <ul className="space-y-1">
-                        {team.members.map((member) => (
+                        {team.members?.map((member: TeamMember, memberIndex: number) => (
                           <li
-                            key={member.id}
+                            key={member._id || memberIndex}
                             className="flex flex-col sm:flex-row justify-between border-b border-[#FFD587]/10 pb-1"
                           >
                             <span>👤 {member.memberName}</span>
