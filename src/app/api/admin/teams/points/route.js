@@ -94,10 +94,10 @@ export async function PUT(request) {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${authResult.token}`,
         },
       });
     } catch (error) {
+      // Silently handle last-update error
     }
 
     return NextResponse.json({

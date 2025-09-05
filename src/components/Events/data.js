@@ -263,7 +263,7 @@ export const Eventsday = [
       "Team size: 4",
       "There will be offline elimination round",
       "In case of excessive participation there will be an elimination round as well.",
-      "In case the elimination round takes place it will be of 30 minutes and in online mode.",
+      "In case the elimination round takes place it will be of 30 minutes and in offline mode.",
       "All the participants will be given some tasks (3-4) which are to be completed.",
       "All the participants will be given a specified number which will be placed on their backs.",
       "The participants will be accompanied by a volunteer to ensure smooth and fair play.",
