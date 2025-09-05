@@ -224,18 +224,6 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
                     >
                       Logout
                     </button>
-                    <a
-                      href="/profile"
-                      className="block px-4 py-2 text-sm text-slate-200 hover:bg-slate-700"
-                    >
-                      Profile
-                    </a>
-                    <a
-                      href="/settings"
-                      className="block px-4 py-2 text-sm text-slate-200 hover:bg-slate-700 rounded-b-lg"
-                    >
-                      Settings
-                    </a>
                   </div>
                 )}
               </div>
@@ -396,7 +384,7 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
                     {/* User Button */}
                     <button
                       onClick={() => setDropdownOpen(!dropdownOpen)}
-                      className="flex items-center gap-2 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 px-2 py-1 rounded-full shadow hover:scale-105 transition-transform"
+                      className="flex items-center gap-2 bg-gradient-to-r from-amber-400/80 via-amber-300/80 to-yellow-400/80 px-2 py-1 rounded-full shadow hover:scale-105 transition-transform cursor-pointer"
                     >
                       <Image
                         src={session.user?.image || "/default-user.png"}
@@ -424,22 +412,10 @@ export default function Navigation({ isOpen, setIsOpen, onToggle }: NavigationPr
                       <div className="absolute right-0 mt-2 w-40 bg-slate-800 border border-slate-700 rounded-lg shadow-lg z-50">
                         <button
                           onClick={() => signOut({ callbackUrl: "/" })}
-                          className="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-slate-700 rounded-t-lg"
+                          className="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-slate-700 rounded-t-lg cursor-pointer"
                         >
                           Logout
                         </button>
-                        <a
-                          href="/profile"
-                          className="block px-4 py-2 text-sm text-slate-200 hover:bg-slate-700"
-                        >
-                          Profile
-                        </a>
-                        <a
-                          href="/settings"
-                          className="block px-4 py-2 text-sm text-slate-200 hover:bg-slate-700 rounded-b-lg"
-                        >
-                          Settings
-                        </a>
                       </div>
                     )}
 

@@ -190,7 +190,6 @@ export const Eventsday = [
     ],
     contact: ["Lucky Kumar: 7544063758"],
     venue: "Seminar Hall 2 (R&D)",
-    // time: "Round 1: 12:30 PM - 2:30 PM",
     time: "Round 1: 10:00 AM (5th Sept), Round 2 10:00 AM (6th Sept)",
     min: 1,
     max: 4,
@@ -829,6 +828,35 @@ export const Eventsday = [
   min: 2,
   max: 4,
   day: 2
+},
+{
+  id: 31,
+  imgURL: "https://res.cloudinary.com/dm4zmekef/image/upload/v1757055172/Event_Template_Pantheon_sdxg4y.png",
+  name: "Tech Tambola",
+  club: "SIME",
+  category: "Informal",
+  prize: "TBD",
+  theme: "Technology Bingo",
+  description: "Join us for an exciting Tech Tambola event! A technology-themed twist on the classic game of Tambola/Bingo. Test your tech knowledge while having fun with this interactive gaming experience.",
+  rules: [
+    "Team participation allowed",
+    "Tech-themed numbers and terms will be called out",
+    "Mark your cards based on the technology terms announced",
+    "First to complete the pattern wins",
+    "Multiple rounds with different winning patterns",
+    "No electronic devices allowed during the game"
+  ],
+  judgement_criteria: [
+    "First to complete the winning pattern",
+    "Accuracy in marking the correct terms",
+    "Fair play and sportsmanship"
+  ],
+  contact: ["Utkarsh: 6204353260", "Aakash: 9351790177"],
+  venue: "Room No: 216",
+  time: "9:00 AM - 10:30 AM",
+  min: 1,
+  max: 4,
+  day: 3
 }
 ];
 
