@@ -36,7 +36,6 @@ export const authOptions = {
 
           return user;
         } catch (error) {
-          console.error("Prisma error in authorize:", error);
           return null;
         }
       },

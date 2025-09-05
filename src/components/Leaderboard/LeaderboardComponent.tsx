@@ -46,6 +46,8 @@ export default function LeaderboardComponent() {
   const [userUUID, setUserUUID] = useState<string | null>(null)
   const [user, setUser] = useState<any>(null)
   const [teamCode, setTeamCode] = useState<string | null>(null)
+  const [lastUpdated, setLastUpdated] = useState<string | null>(null)
+  const [refreshing, setRefreshing] = useState(false)
 
   useEffect(() => {
     const fetchTeams = async () => {
@@ -61,8 +63,8 @@ export default function LeaderboardComponent() {
 
         setTeams(data.teams)
         setTotalPages(data.totalPages)
+        setLastUpdated(data.lastUpdated)
       } catch (error) {
-        console.error("Error fetching teams:", error)
         setError(error instanceof Error ? error.message : "Failed to fetch teams")
       } finally {
         setLoading(false)
@@ -70,6 +72,42 @@ export default function LeaderboardComponent() {
     }
 
     fetchTeams()
+  }, [currentPage, teamsPerPage])
+
+  // Auto-refresh leaderboard every 30 seconds and when tab becomes visible
+  useEffect(() => {
+    const refreshData = async () => {
+      try {
+        setRefreshing(true)
+        const response = await fetch(`/api/team/leaderboard?page=${currentPage}&limit=${teamsPerPage}`)
+        if (response.ok) {
+          const data = await response.json()
+          setTeams(data.teams)
+          setTotalPages(data.totalPages)
+          setLastUpdated(data.lastUpdated)
+        }
+      } catch (error) {
+      } finally {
+        setRefreshing(false)
+      }
+    }
+
+    // Set up interval for auto-refresh every 30 seconds
+    const interval = setInterval(refreshData, 30000)
+
+    // Refresh when tab becomes visible
+    const handleVisibilityChange = () => {
+      if (!document.hidden) {
+        refreshData()
+      }
+    }
+
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+
+    return () => {
+      clearInterval(interval)
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
+    }
   }, [currentPage, teamsPerPage])
 
   // Fetch user data when session is available
@@ -90,7 +128,6 @@ export default function LeaderboardComponent() {
             }
           }
         } catch (error) {
-          console.error("Error fetching user data:", error)
         } finally {
           setUserTeamLoading(false)
         }
@@ -126,49 +163,50 @@ export default function LeaderboardComponent() {
 
       toast.custom(
         (t) => (
-          <div className='bg-gradient-to-br from-[#1c1829]/90 via-[#1b1828]/90 to-[#111117]/90 text-[#F6F1E2] backdrop-blur-md rounded-lg p-4 border border-[#ff6b9d]/30 max-w-[400px] text-center relative shadow-2xl'>
-            <button onClick={() => toast.dismiss(t.id)} className='absolute top-2 right-2 text-[#F6F1E2] bg-transparent hover:text-[#ff6b9d] transition duration-200'>
+          <div className='bg-gradient-to-br from-[#1c1829]/90 via-[#1b1828]/90 to-[#111117]/90 text-[#F6F1E2] backdrop-blur-md rounded-lg p-4 border border-[#FFD587]/30 max-w-[90vw] sm:max-w-[400px] text-center relative shadow-2xl'>
+            <button onClick={() => toast.dismiss(t.id)} className='absolute top-2 right-2 text-[#F6F1E2] bg-transparent hover:text-[#FFD587] transition duration-200'>
               ✖
             </button>
-            <p className='text-2xl font-bold text-[#ff6b9d] mb-1'>
+            <p className='text-lg sm:text-2xl font-["pricedown"] text-[#FFD587] mb-1 tracking-wide'>
               Team Name:
-              <span className='font-normal text-[#F6F1E2] ml-1'>{teamName}</span>
+              <span className='font-["Blinker"] text-[#F6F1E2] ml-1'>{teamName}</span>
             </p>
 
-            <p className='text-xl font-bold text-[#ff6b9d] my-2'>Team Members:</p>
-            <div className='text-[#F6F1E2]/80 text-sm space-y-4'>{teamMembers?.length ? teamMembers.map((member, index) => <div key={index}>{member}</div>) : <div>No members available.</div>}</div>
+            <p className='text-base sm:text-xl font-["pricedown"] text-[#FFD587] my-2 tracking-wide'>Team Members:</p>
+            <div className='text-[#F6F1E2]/80 text-xs sm:text-sm space-y-2 sm:space-y-4 font-["Blinker"]'>{teamMembers?.length ? teamMembers.map((member, index) => <div key={index}>{member}</div>) : <div>No members available.</div>}</div>
           </div>
         ),
         { duration: Infinity }
       )
     } catch (error) {
-      console.error("Error displaying team members:", error)
       toast.error("Error displaying team members. Please try again.")
     }
   }
 
-  const calculateTimeDifference = (inputTime: string) => {
+  const formatLastUpdated = (lastUpdatedISO: string | null) => {
+    if (!lastUpdatedISO) {
+      return "Never"
+    }
+
     try {
+      const lastUpdateTime = new Date(lastUpdatedISO)
       const currentTime = new Date()
-      const [datePart, timePart] = inputTime.split(" ")
-      const [day, month] = datePart.split("/").map(Number)
-      const [hours, minutes] = timePart.split(":").map(Number)
+      const differenceInMs = currentTime.getTime() - lastUpdateTime.getTime()
+      const differenceInMinutes = Math.floor(differenceInMs / (1000 * 60))
+      const differenceInHours = Math.floor(differenceInMinutes / 60)
+      const differenceInDays = Math.floor(differenceInHours / 24)
 
-      if (isNaN(day) || isNaN(month) || isNaN(hours) || isNaN(minutes) || day < 1 || day > 31 || month < 1 || month > 12 || hours < 0 || hours > 23 || minutes < 0 || minutes > 59) {
-        return "Invalid time format"
+      if (differenceInMinutes < 1) {
+        return "Just now"
+      } else if (differenceInMinutes < 60) {
+        return `${differenceInMinutes}m ago`
+      } else if (differenceInHours < 24) {
+        return `${differenceInHours}h ${differenceInMinutes % 60}m ago`
+      } else {
+        return `${differenceInDays}d ${differenceInHours % 24}h ago`
       }
-
-      const targetTime = new Date(currentTime.getFullYear(), month - 1, day, hours, minutes, 0, 0)
-
-      const differenceInMilliseconds = targetTime.getTime() - currentTime.getTime()
-      const differenceInMinutes = Math.abs(Math.floor(differenceInMilliseconds / (1000 * 60)))
-      const hoursDifference = Math.floor(differenceInMinutes / 60)
-      const minutesDifference = differenceInMinutes % 60
-
-      return `${hoursDifference}h ${minutesDifference}m`
     } catch (error) {
-      console.error("Error in calculateTimeDifference:", error)
-      return "Error calculating time difference"
+      return "Unknown"
     }
   }
 
@@ -200,18 +238,22 @@ export default function LeaderboardComponent() {
 
   if (loading) {
     return (
-      <div className='min-h-screen bg-gradient-to-br from-[#1c1829] via-[#1b1828] via-[#19172c] via-[#161520] via-[#14131c] via-[#121218] to-[#111117] flex items-center justify-center'>
-        <div className='relative flex h-[480px] w-full flex-col items-center justify-center border border-[#ff6b9d]/20 rounded-3xl bg-gradient-to-br from-[#1c1829]/50 via-[#1b1828]/50 to-[#111117]/50 backdrop-blur-xl shadow-xl hover:border-[#ff6b9d]/40 transition-all duration-300 group overflow-hidden max-w-[480px] mx-auto'>
-          <p className='text-[#F6F1E2]/70 text-xl mb-4'>Loading Leaderboard...</p>
+      <div className='min-h-screen bg-gradient-to-br from-[#1c1829] via-[#1b1828] via-[#19172c] via-[#161520] via-[#14131c] via-[#121218] to-[#111117] flex items-center justify-center pt-20 px-4'>
+        <div className='relative flex h-[300px] sm:h-[400px] w-full flex-col items-center justify-center border border-[#FFD587]/20 rounded-3xl bg-gradient-to-br from-[#1c1829]/50 via-[#1b1828]/50 to-[#111117]/50 backdrop-blur-xl shadow-xl hover:border-[#FFD587]/40 transition-all duration-300 group overflow-hidden max-w-[480px] mx-auto'>
+          <p className='text-[#F6F1E2] text-lg sm:text-xl mb-6 font-["Blinker"] tracking-wide'>Loading Leaderboard...</p>
           <motion.div
-            className='w-56 mx-auto opacity-50 group-hover:opacity-100 transition-all duration-300 relative z-10 drop-shadow-2xl transform group-hover:scale-110'
+            className='w-32 sm:w-40 lg:w-48 mx-auto opacity-80 group-hover:opacity-100 transition-all duration-300 relative z-10 drop-shadow-2xl transform group-hover:scale-110'
             initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 0.5, scale: 1 }}
+            animate={{ opacity: 0.8, scale: 1 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="w-full h-56 bg-gradient-to-br from-[#ff6b9d] to-[#9d2f6a] rounded-full animate-pulse"></div>
+            <img 
+              src="/pantheon/pantheon_Emblem_White.png" 
+              alt="Pantheon Logo" 
+              className="w-full h-auto animate-pulse"
+            />
           </motion.div>
-          <div className='absolute inset-0 bg-gradient-to-r from-[#ff6b9d]/5 via-transparent to-[#ff6b9d]/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300'></div>
+          <div className='absolute inset-0 bg-gradient-to-r from-[#FFD587]/5 via-transparent to-[#FFD587]/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300'></div>
         </div>
       </div>
     )
@@ -219,12 +261,12 @@ export default function LeaderboardComponent() {
 
   if (error) {
     return (
-      <div className='min-h-screen bg-gradient-to-br from-[#1c1829] via-[#1b1828] via-[#19172c] via-[#161520] via-[#14131c] via-[#121218] to-[#111117] flex items-center justify-center px-6'>
-        <div className='backdrop-blur-sm p-6 rounded-2xl border border-red-500/20 mb-8 text-center bg-gradient-to-br from-[#1c1829]/70 via-[#1b1828]/70 to-[#111117]/70 text-red-400'>
-          <p>Error: {error}</p>
+      <div className='min-h-screen bg-gradient-to-br from-[#1c1829] via-[#1b1828] via-[#19172c] via-[#161520] via-[#14131c] via-[#121218] to-[#111117] flex items-center justify-center pt-20 px-4 sm:px-6'>
+        <div className='backdrop-blur-sm p-6 rounded-2xl border border-red-500/20 mb-8 text-center bg-gradient-to-br from-[#1c1829]/70 via-[#1b1828]/70 to-[#111117]/70 text-red-400 max-w-md w-full'>
+          <p className='font-["Blinker"] text-base sm:text-lg'>Error: {error}</p>
           <button
             onClick={() => window.location.reload()}
-            className='mt-2 bg-red-500/30 hover:bg-red-500/40 text-[#F6F1E2] font-bold py-1 px-4 rounded border border-red-500/20 transition-colors duration-300'
+            className='mt-4 bg-red-500/30 hover:bg-red-500/40 text-[#F6F1E2] font-["Blinker"] font-bold py-2 px-4 rounded border border-red-500/20 transition-colors duration-300'
           >
             Try Again
           </button>
@@ -236,37 +278,41 @@ export default function LeaderboardComponent() {
   const teamsWithRanks = computeRanksWithTies()
 
   return (
-    <div className='min-h-screen bg-gradient-to-br from-[#1c1829] via-[#1b1828] via-[#19172c] via-[#161520] via-[#14131c] via-[#121218] to-[#111117] p-4 md:p-8'>
+    <div className='min-h-screen bg-gradient-to-br from-[#1c1829] via-[#1b1828] via-[#19172c] via-[#161520] via-[#14131c] via-[#121218] to-[#111117] pt-20 px-4 sm:px-6 lg:px-8 pb-8'>
       <div className='max-w-7xl mx-auto'>
-        <div className='bg-gradient-to-br from-[#1c1829]/30 via-[#1b1828]/30 to-[#111117]/30 backdrop-blur-xl p-8 rounded-2xl border border-[#ff6b9d]/10 shadow-xl'>
+        <div className='bg-gradient-to-br from-[#1c1829]/30 via-[#1b1828]/30 to-[#111117]/30 backdrop-blur-xl p-4 sm:p-6 lg:p-8 rounded-2xl border border-[#FFD587]/10 shadow-xl'>
           
           {/* Header */}
-          <div className='flex flex-col items-center justify-center mb-8'>
+          <div className='flex flex-col items-center justify-center mb-6 sm:mb-8'>
             <motion.h1 
-              className='text-4xl md:text-6xl text-center font-bold tracking-wide mb-4'
+              className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-center font-["pricedown"] tracking-wider mb-4 text-transparent bg-clip-text'
+              style={{
+                background: 'radial-gradient(circle at center, #FFD587 0%, #FF4D52 50%, #9D2F6A 100%)',
+                WebkitBackgroundClip: 'text',
+                backgroundClip: 'text',
+                fontFamily: "PriceDown",
+              }}
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <span className='bg-clip-text text-transparent bg-gradient-to-r from-[#ff6b9d] via-[#F6F1E2] to-[#4ecdc4]'>
-                PANTHEON'25 LEADERBOARD
-              </span>
+              PANTHEON'25 LEADERBOARD
             </motion.h1>
-            <div className="w-32 sm:w-40 lg:w-48 h-1 bg-gradient-to-r from-[#ff6b9d] to-[#4ecdc4] mx-auto mb-4"></div>
-            <p className='text-xl text-[#F6F1E2]/60 text-center'>Rankings based on team points</p>
+            <div className="w-24 sm:w-32 lg:w-40 xl:w-48 h-1 bg-gradient-to-r from-[#FFD587] to-[#9D2F6A] mx-auto mb-4"></div>
+            <p className='text-base sm:text-lg lg:text-xl text-[#F6F1E2]/80 text-center font-["Blinker"] tracking-wide'>Rankings based on team points</p>
           </div>
 
           {/* Teams per page selector */}
-          <div className='flex justify-end mb-6'>
+          <div className='flex justify-center sm:justify-end mb-6'>
             <div className='flex items-center space-x-2'>
-              <label htmlFor='teamsPerPage' className='text-[#F6F1E2]/70 text-sm'>
+              <label htmlFor='teamsPerPage' className='text-[#F6F1E2]/70 text-sm font-["Blinker"]'>
                 Teams per page:
               </label>
               <select
                 id='teamsPerPage'
                 value={teamsPerPage}
                 onChange={handleTeamsPerPageChange}
-                className='bg-gradient-to-br from-[#1c1829] to-[#111117] border border-[#ff6b9d]/20 text-[#F6F1E2] rounded-md px-2 py-1 text-sm focus:outline-none focus:border-[#ff6b9d]/50'
+                className='bg-gradient-to-br from-[#1c1829] to-[#111117] border border-[#FFD587]/20 text-[#F6F1E2] rounded-md px-2 py-1 text-sm focus:outline-none focus:border-[#FFD587]/50 font-["Blinker"]'
               >
                 <option value='5'>5</option>
                 <option value='10'>10</option>
@@ -279,25 +325,25 @@ export default function LeaderboardComponent() {
           {/* Your Team Section - only show if user is authenticated and has a team */}
           {session && userTeam && (
             <div className='flex justify-center mb-6'>
-              <div className='text-center'>
-                <h2 className='text-2xl font-bold text-[#ff6b9d] mb-4'>Your Team</h2>
-                <div className='p-4 bg-gradient-to-br from-[#1c1829]/50 via-[#1b1828]/50 to-[#111117]/50 border border-[#ff6b9d]/20 rounded-lg backdrop-blur-sm'>
-                  <p className='text-lg font-semibold text-[#ff6b9d] mb-2'>
-                    Team Name: <span className='text-[#F6F1E2]/70'>{userTeam.teamName}</span>
+              <div className='text-center w-full max-w-md'>
+                <h2 className='text-xl sm:text-2xl font-["pricedown"] text-[#FFD587] mb-4 tracking-wide'>Your Team</h2>
+                <div className='p-4 bg-gradient-to-br from-[#1c1829]/50 via-[#1b1828]/50 to-[#111117]/50 border border-[#FFD587]/20 rounded-lg backdrop-blur-sm'>
+                  <p className='text-base sm:text-lg font-["Blinker"] text-[#FFD587] mb-2'>
+                    Team Name: <span className='text-[#F6F1E2]/80'>{userTeam.teamName}</span>
                   </p>
-                  <p className='text-md text-[#ff6b9d] mb-2'>
-                    Points: <span className='text-[#F6F1E2]/70'>{userTeam.points}</span>
+                  <p className='text-sm sm:text-base font-["Blinker"] text-[#FFD587] mb-2'>
+                    Points: <span className='text-[#F6F1E2]/80'>{userTeam.points}</span>
                   </p>
-                  <p className='text-md text-[#ff6b9d]'>
-                    Leader: <span className='text-[#F6F1E2]/70'>{userTeam.leaderName}</span>
+                  <p className='text-sm sm:text-base font-["Blinker"] text-[#FFD587]'>
+                    Leader: <span className='text-[#F6F1E2]/80'>{userTeam.leaderName}</span>
                   </p>
                   {/* Find and show the rank if the team is in current page */}
                   {(() => {
                     const teamsWithRanks = computeRanksWithTies()
                     const teamWithRank = teamsWithRanks.find((team) => team.teamCode === userTeam.teamCode)
                     return teamWithRank ? (
-                      <p className='text-md text-[#ff6b9d] mt-2'>
-                        Current Rank: <span className='text-[#F6F1E2]/70'>#{teamWithRank.rank}</span>
+                      <p className='text-sm sm:text-base font-["Blinker"] text-[#FFD587] mt-2'>
+                        Current Rank: <span className='text-[#F6F1E2]/80'>#{teamWithRank.rank}</span>
                       </p>
                     ) : null
                   })()}
@@ -309,10 +355,10 @@ export default function LeaderboardComponent() {
           {/* Loading state for user team */}
           {session && userTeamLoading && (
             <div className='flex justify-center mb-6'>
-              <div className='text-center'>
-                <h2 className='text-2xl font-bold text-[#ff6b9d] mb-4'>Your Team</h2>
-                <div className='p-4 bg-gradient-to-br from-[#1c1829]/50 via-[#1b1828]/50 to-[#111117]/50 border border-[#ff6b9d]/20 rounded-lg backdrop-blur-sm'>
-                  <p className='text-sm text-[#F6F1E2]/70'>Loading your team information...</p>
+              <div className='text-center w-full max-w-md'>
+                <h2 className='text-xl sm:text-2xl font-["pricedown"] text-[#FFD587] mb-4 tracking-wide'>Your Team</h2>
+                <div className='p-4 bg-gradient-to-br from-[#1c1829]/50 via-[#1b1828]/50 to-[#111117]/50 border border-[#FFD587]/20 rounded-lg backdrop-blur-sm'>
+                  <p className='text-sm font-["Blinker"] text-[#F6F1E2]/80'>Loading your team information...</p>
                 </div>
               </div>
             </div>
@@ -321,10 +367,10 @@ export default function LeaderboardComponent() {
           {/* No team message for authenticated users */}
           {session && !userTeam && !userTeamLoading && (
             <div className='flex justify-center mb-6'>
-              <div className='text-center'>
-                <h2 className='text-2xl font-bold text-[#ff6b9d] mb-4'>Your Team</h2>
-                <div className='p-4 bg-gradient-to-br from-[#1c1829]/50 via-[#1b1828]/50 to-[#111117]/50 border border-[#ff6b9d]/20 rounded-lg backdrop-blur-sm'>
-                  <p className='text-sm text-[#F6F1E2]/70'>You are not part of any team.</p>
+              <div className='text-center w-full max-w-md'>
+                <h2 className='text-xl sm:text-2xl font-["pricedown"] text-[#FFD587] mb-4 tracking-wide'>Your Team</h2>
+                <div className='p-4 bg-gradient-to-br from-[#1c1829]/50 via-[#1b1828]/50 to-[#111117]/50 border border-[#FFD587]/20 rounded-lg backdrop-blur-sm'>
+                  <p className='text-sm font-["Blinker"] text-[#F6F1E2]/80'>You are not part of any team.</p>
                 </div>
               </div>
             </div>
@@ -332,33 +378,48 @@ export default function LeaderboardComponent() {
 
           {/* Last Updated */}
           <div className='text-center mb-6'>
-            <span className='text-[#F6F1E2]/60 text-sm'>Last Updated: {calculateTimeDifference("04/09 18:00")}</span>
+            <motion.span 
+              className='text-[#F6F1E2]/60 text-sm font-["Blinker"] inline-flex items-center gap-2'
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5 }}
+            >
+              <motion.span 
+                className='text-[#FFD587]'
+                animate={refreshing ? { rotate: 360 } : {}}
+                transition={refreshing ? { duration: 1, repeat: Infinity, ease: "linear" } : {}}
+              >
+                🔄
+              </motion.span>
+              Last Updated: <span className='text-[#FFD587] font-semibold'>{formatLastUpdated(lastUpdated)}</span>
+              {refreshing && <span className='text-[#FFD587]/80 text-xs'>(refreshing...)</span>}
+            </motion.span>
           </div>
 
           {/* Teams Table */}
-          <div className='backdrop-blur-sm p-6 rounded-2xl border border-[#ff6b9d]/10 mb-6 bg-gradient-to-br from-[#1c1829]/20 via-[#1b1828]/20 to-[#111117]/20 overflow-x-auto'>
-            <span className='text-[#F6F1E2]/60 pl-1 text-sm mb-4 block'>Click on Team Name to view Members</span>
-            <table className='w-full border-collapse text-[#F6F1E2]/90'>
+          <div className='backdrop-blur-sm p-3 sm:p-4 lg:p-6 rounded-2xl border border-[#FFD587]/10 mb-6 bg-gradient-to-br from-[#1c1829]/20 via-[#1b1828]/20 to-[#111117]/20 overflow-x-auto'>
+            <span className='text-[#F6F1E2]/60 pl-1 text-xs sm:text-sm mb-4 block font-["Blinker"]'>Click on Team Name to view Members</span>
+            <table className='w-full border-collapse text-[#F6F1E2]/90 min-w-[600px]'>
               <thead>
-                <tr className='bg-gradient-to-br from-[#1c1829]/50 via-[#1b1828]/50 to-[#111117]/50 border-b border-[#ff6b9d]/10'>
-                  <th className='px-6 py-4 text-left text-xs font-medium uppercase tracking-wider text-[#ff6b9d]'>Rank</th>
-                  <th className='px-6 py-4 text-left text-xs font-medium uppercase tracking-wider text-[#ff6b9d]'>Team</th>
-                  <th className='px-6 py-4 text-left text-xs font-medium uppercase tracking-wider text-[#ff6b9d]'>Leader</th>
-                  <th className='px-6 py-4 text-left text-xs font-medium uppercase tracking-wider text-[#ff6b9d]'>Points</th>
+                <tr className='bg-gradient-to-br from-[#1c1829]/50 via-[#1b1828]/50 to-[#111117]/50 border-b border-[#FFD587]/10'>
+                  <th className='px-3 sm:px-4 lg:px-6 py-3 sm:py-4 text-left text-xs font-["Blinker"] font-medium uppercase tracking-wider text-[#FFD587]'>Rank</th>
+                  <th className='px-3 sm:px-4 lg:px-6 py-3 sm:py-4 text-left text-xs font-["Blinker"] font-medium uppercase tracking-wider text-[#FFD587]'>Team</th>
+                  <th className='px-3 sm:px-4 lg:px-6 py-3 sm:py-4 text-left text-xs font-["Blinker"] font-medium uppercase tracking-wider text-[#FFD587]'>Leader</th>
+                  <th className='px-3 sm:px-4 lg:px-6 py-3 sm:py-4 text-left text-xs font-["Blinker"] font-medium uppercase tracking-wider text-[#FFD587]'>Points</th>
                 </tr>
               </thead>
               <tbody>
                 {teamsWithRanks.map((team, index) => {
                   const rank = team.rank || 0
                   const rankColors: Record<number, string> = {
-                    1: "bg-gradient-to-r from-[#ff6b9d]/40 to-[#9d2f6a]/40 border-[#ff6b9d]/60 text-[#ff6b9d]",
+                    1: "bg-gradient-to-r from-[#FFD587]/40 to-[#ff6b9d]/40 border-[#FFD587]/60 text-[#FFD587]",
                     2: "bg-gradient-to-r from-[#C0C0C0]/30 to-[#808080]/30 border-[#C0C0C0]/50 text-[#C0C0C0]",
                     3: "bg-gradient-to-r from-[#CD7F32]/30 to-[#8B4513]/30 border-[#CD7F32]/50 text-[#CD7F32]",
                   }
 
                   const rowHighlight = rank <= 3 
-                    ? `border-b border-[#ff6b9d]/20 bg-gradient-to-r from-[#1c1829]/30 via-[#1b1828]/30 to-transparent hover:from-[#1c1829]/50` 
-                    : `border-b border-[#ff6b9d]/5 hover:bg-gradient-to-r hover:from-[#1c1829]/20 hover:to-transparent`
+                    ? `border-b border-[#FFD587]/20 bg-gradient-to-r from-[#1c1829]/30 via-[#1b1828]/30 to-transparent hover:from-[#1c1829]/50` 
+                    : `border-b border-[#FFD587]/5 hover:bg-gradient-to-r hover:from-[#1c1829]/20 hover:to-transparent`
 
                   return (
                     <motion.tr 
@@ -369,31 +430,31 @@ export default function LeaderboardComponent() {
                       transition={{ duration: 0.3, delay: index * 0.1 }}
                       whileHover={{ scale: 1.01 }}
                     >
-                      <td className='px-6 py-4 whitespace-nowrap'>
+                      <td className='px-3 sm:px-4 lg:px-6 py-3 sm:py-4 whitespace-nowrap'>
                         <div className='flex items-center'>
                           <div
                             className={`
-                            flex-shrink-0 h-10 w-10 rounded-full flex items-center justify-center font-bold border text-sm
-                            ${rank <= 3 && rankColors[rank] ? rankColors[rank] : "bg-gradient-to-br from-[#1c1829]/50 to-[#111117]/50 border-[#ff6b9d]/10 text-[#F6F1E2]/70"}
+                            flex-shrink-0 h-8 w-8 sm:h-10 sm:w-10 rounded-full flex items-center justify-center font-["Blinker"] font-bold border text-xs sm:text-sm
+                            ${rank <= 3 && rankColors[rank] ? rankColors[rank] : "bg-gradient-to-br from-[#1c1829]/50 to-[#111117]/50 border-[#FFD587]/10 text-[#F6F1E2]/70"}
                           `}
                           >
                             {rank}
                           </div>
                         </div>
                       </td>
-                      <td className='px-6 py-4 whitespace-nowrap'>
+                      <td className='px-3 sm:px-4 lg:px-6 py-3 sm:py-4 whitespace-nowrap'>
                         <div 
-                          className='text-sm font-medium text-[#ff6b9d] hover:text-[#F6F1E2] transition-colors duration-300 cursor-pointer' 
+                          className='text-xs sm:text-sm font-["Blinker"] font-medium text-[#FFD587] hover:text-[#F6F1E2] transition-colors duration-300 cursor-pointer' 
                           onClick={() => displayTeamMembers(team.teamCode)}
                         >
                           {team.teamName}
                         </div>
                       </td>
-                      <td className='px-6 py-4 whitespace-nowrap'>
-                        <div className='text-sm text-[#F6F1E2]/70'>{team.leaderName}</div>
+                      <td className='px-3 sm:px-4 lg:px-6 py-3 sm:py-4 whitespace-nowrap'>
+                        <div className='text-xs sm:text-sm font-["Blinker"] text-[#F6F1E2]/80'>{team.leaderName}</div>
                       </td>
-                      <td className='px-6 py-4 whitespace-nowrap text-sm font-medium'>
-                        <span className='px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-gradient-to-r from-[#1c1829]/50 to-[#111117]/50 text-[#ff6b9d] border border-[#ff6b9d]/20'>
+                      <td className='px-3 sm:px-4 lg:px-6 py-3 sm:py-4 whitespace-nowrap text-xs sm:text-sm font-medium'>
+                        <span className='px-2 sm:px-3 py-1 inline-flex text-xs leading-5 font-["Blinker"] font-semibold rounded-full bg-gradient-to-r from-[#1c1829]/50 to-[#111117]/50 text-[#FFD587] border border-[#FFD587]/20'>
                           {team.points} pts
                         </span>
                       </td>
@@ -405,18 +466,18 @@ export default function LeaderboardComponent() {
           </div>
 
           {/* Pagination controls */}
-          <div className='flex items-center justify-between'>
-            <div className='text-[#F6F1E2]/60 text-sm'>
+          <div className='flex flex-col sm:flex-row items-center justify-between gap-4'>
+            <div className='text-[#F6F1E2]/60 text-sm font-["Blinker"] order-2 sm:order-1'>
               Page {currentPage} of {totalPages}
             </div>
-            <div className='flex space-x-2'>
+            <div className='flex flex-wrap justify-center gap-2 order-1 sm:order-2'>
               <button
                 onClick={() => handlePageChange(1)}
                 disabled={currentPage === 1}
-                className={`px-4 py-2 rounded-md text-[#F6F1E2] text-sm border transition-all duration-300 ${
+                className={`px-3 sm:px-4 py-2 rounded-md text-[#F6F1E2] text-xs sm:text-sm border transition-all duration-300 font-["Blinker"] ${
                   currentPage === 1 
-                    ? "border-[#ff6b9d]/10 bg-gradient-to-br from-[#1c1829]/30 to-[#111117]/30 cursor-not-allowed opacity-50" 
-                    : "border-[#ff6b9d]/30 bg-gradient-to-br from-[#1c1829]/70 to-[#111117]/70 hover:bg-gradient-to-br hover:from-[#1c1829] hover:to-[#111117] hover:border-[#ff6b9d]/50 hover:scale-105"
+                    ? "border-[#FFD587]/10 bg-gradient-to-br from-[#1c1829]/30 to-[#111117]/30 cursor-not-allowed opacity-50" 
+                    : "border-[#FFD587]/30 bg-gradient-to-br from-[#1c1829]/70 to-[#111117]/70 hover:bg-gradient-to-br hover:from-[#1c1829] hover:to-[#111117] hover:border-[#FFD587]/50 hover:scale-105"
                 }`}
               >
                 First
@@ -424,10 +485,10 @@ export default function LeaderboardComponent() {
               <button
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className={`px-4 py-2 rounded-md text-[#F6F1E2] text-sm border transition-all duration-300 ${
+                className={`px-3 sm:px-4 py-2 rounded-md text-[#F6F1E2] text-xs sm:text-sm border transition-all duration-300 font-["Blinker"] ${
                   currentPage === 1 
-                    ? "border-[#ff6b9d]/10 bg-gradient-to-br from-[#1c1829]/30 to-[#111117]/30 cursor-not-allowed opacity-50" 
-                    : "border-[#ff6b9d]/30 bg-gradient-to-br from-[#1c1829]/70 to-[#111117]/70 hover:bg-gradient-to-br hover:from-[#1c1829] hover:to-[#111117] hover:border-[#ff6b9d]/50 hover:scale-105"
+                    ? "border-[#FFD587]/10 bg-gradient-to-br from-[#1c1829]/30 to-[#111117]/30 cursor-not-allowed opacity-50" 
+                    : "border-[#FFD587]/30 bg-gradient-to-br from-[#1c1829]/70 to-[#111117]/70 hover:bg-gradient-to-br hover:from-[#1c1829] hover:to-[#111117] hover:border-[#FFD587]/50 hover:scale-105"
                 }`}
               >
                 Previous
@@ -435,10 +496,10 @@ export default function LeaderboardComponent() {
               <button
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className={`px-4 py-2 rounded-md text-[#F6F1E2] text-sm border transition-all duration-300 ${
+                className={`px-3 sm:px-4 py-2 rounded-md text-[#F6F1E2] text-xs sm:text-sm border transition-all duration-300 font-["Blinker"] ${
                   currentPage === totalPages 
-                    ? "border-[#ff6b9d]/10 bg-gradient-to-br from-[#1c1829]/30 to-[#111117]/30 cursor-not-allowed opacity-50" 
-                    : "border-[#ff6b9d]/30 bg-gradient-to-br from-[#1c1829]/70 to-[#111117]/70 hover:bg-gradient-to-br hover:from-[#1c1829] hover:to-[#111117] hover:border-[#ff6b9d]/50 hover:scale-105"
+                    ? "border-[#FFD587]/10 bg-gradient-to-br from-[#1c1829]/30 to-[#111117]/30 cursor-not-allowed opacity-50" 
+                    : "border-[#FFD587]/30 bg-gradient-to-br from-[#1c1829]/70 to-[#111117]/70 hover:bg-gradient-to-br hover:from-[#1c1829] hover:to-[#111117] hover:border-[#FFD587]/50 hover:scale-105"
                 }`}
               >
                 Next
@@ -446,10 +507,10 @@ export default function LeaderboardComponent() {
               <button
                 onClick={() => handlePageChange(totalPages)}
                 disabled={currentPage === totalPages}
-                className={`px-4 py-2 rounded-md text-[#F6F1E2] text-sm border transition-all duration-300 ${
+                className={`px-3 sm:px-4 py-2 rounded-md text-[#F6F1E2] text-xs sm:text-sm border transition-all duration-300 font-["Blinker"] ${
                   currentPage === totalPages 
-                    ? "border-[#ff6b9d]/10 bg-gradient-to-br from-[#1c1829]/30 to-[#111117]/30 cursor-not-allowed opacity-50" 
-                    : "border-[#ff6b9d]/30 bg-gradient-to-br from-[#1c1829]/70 to-[#111117]/70 hover:bg-gradient-to-br hover:from-[#1c1829] hover:to-[#111117] hover:border-[#ff6b9d]/50 hover:scale-105"
+                    ? "border-[#FFD587]/10 bg-gradient-to-br from-[#1c1829]/30 to-[#111117]/30 cursor-not-allowed opacity-50" 
+                    : "border-[#FFD587]/30 bg-gradient-to-br from-[#1c1829]/70 to-[#111117]/70 hover:bg-gradient-to-br hover:from-[#1c1829] hover:to-[#111117] hover:border-[#FFD587]/50 hover:scale-105"
                 }`}
               >
                 Last

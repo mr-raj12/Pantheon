@@ -53,15 +53,32 @@ export async function GET(req) {
       };
     });
 
+    // Get last update time
+    let lastUpdated = new Date().toISOString();
+    try {
+      const lastUpdateResponse = await fetch(`${process.env.NEXTAUTH_URL || 'http://localhost:3000'}/api/admin/last-update`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      
+      if (lastUpdateResponse.ok) {
+        const lastUpdateData = await lastUpdateResponse.json();
+        lastUpdated = lastUpdateData.lastUpdated;
+      }
+    } catch (error) {
+    }
+
     return NextResponse.json({
       teams: transformedTeams,
       totalPages,
       currentPage: page,
       totalTeams,
+      lastUpdated,
     });
 
   } catch (error) {
-    console.error("Error fetching teams for leaderboard:", error);
     return NextResponse.json(
       { error: "Failed to fetch teams" },
       { status: 500 }
