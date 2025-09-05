@@ -73,7 +73,6 @@ export async function GET(
 
     return NextResponse.json(data, { status: 200 });
   } catch (error) {
-    console.error("Admin registrations route error:", error);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }
