@@ -458,11 +458,11 @@ export default function EventsPage() {
                       </Select>
 
                       {/* Club Selector */}
-                      {/* <Select value={selectedClub} onValueChange={setSelectedClub}>
+                      <Select value={selectedClub} onValueChange={setSelectedClub}>
                         <SelectTrigger className="w-48 bg-black/40 border-[#FFD587]/20 hover:border-[#FFD587]/50 transition-all duration-300 rounded-lg text-[#F6F1E2] font-['Blinker']">
                           <SelectValue placeholder="Select Club" />
                         </SelectTrigger>
-                        <SelectContent className="bg-black/90 border-[#FFD587]/20 text-[#F6F1E2] font-['Blinker']">
+                        <SelectContent className="bg-black/90 border-[#FFD587]/20 text-[#F6F1E2] font-['Blinker'] max-h-[300px] sm:max-h-[250px] overflow-y-auto scrollbar-thin scrollbar-thumb-[#FFD587]/30 scrollbar-track-transparent overscroll-contain">
                           <SelectItem value="All Clubs">All Clubs</SelectItem>
                           {clubs.map((club) => (
                             <SelectItem key={club} value={club}>
@@ -470,7 +470,7 @@ export default function EventsPage() {
                             </SelectItem>
                           ))}
                         </SelectContent>
-                      </Select> */}
+                      </Select>
                     </div>
                   </div>
                 </div>

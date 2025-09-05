@@ -30,24 +30,6 @@ const events = [
     image:
       "https://instagram.fpat1-2.fna.fbcdn.net/v/t39.30808-6/461294909_18253035913248152_6545239324337500226_n.webp?efg=eyJ2ZW5jb2RlX3RhZyI6ImltYWdlX3VybGdlbi4xNDQweDk1Ny5zZHIuZjMwODA4LmRlZmF1bHRfaW1hZ2UifQ&_nc_ht=instagram.fpat1-2.fna.fbcdn.net&_nc_cat=108&_nc_oc=Q6cZ2QEJ304UcYC3p99KA5kessS1oE4qNh1K6hLCWeeqv6Q-odQEaKZCJN7OR1QqfO89LQoOkBAR98qsZSRQ4kyeNNQq&_nc_ohc=h0HJZ9padq4Q7kNvgEAZj6H&_nc_gid=TzZS8x85d9ybFf6BzPf2yw&edm=APoiHPcAAAAA&ccb=7-5&ig_cache_key=MzQ2NDkxNzcxMzM5Mzc0Nzk2Mg%3D%3D.3-ccb7-5&oh=00_AYEzXdPHC6WcasVHEAv71tjY1Ohx8788KhOtvT7pQbZhAw&oe=67E04346&_nc_sid=22de04",
   },
-  {
-    day: "Day 4",
-    icon: "/day4.png",
-    title: "आवृति: Rock Night",
-    description:
-      "Experience the ultimate rock extravaganza with Bee Hive! Known for their high-octane performances and unmatched energy, Bee Hive will set the stage on fire with their electrifying music and captivating presence. Get ready to lose yourself in the rhythm and feel the adrenaline rush like never before!",
-    image:
-      "https://res.cloudinary.com/dntt0tha9/image/upload/v1742376735/WhatsApp_Image_2025-03-19_at_14.41.18_v8w0om.jpg",
-  },
-  {
-    day: "Day 5",
-    icon: "/day5.png",
-    title: "हस्ताक्षर: Pro Night",
-    description:
-      "Get ready for an unforgettable Pro Night with the sensational Meet Bros! Known for their chart-topping hits and electrifying performances, Meet Bros will set the stage ablaze with their high-energy music and captivating charisma. Join us for a night filled with foot-tapping beats, soulful melodies, and an experience that will leave you wanting more!",
-    image:
-      "https://res.cloudinary.com/dntt0tha9/image/upload/v1742366776/hq720_nmqufh.jpg",
-  },
 ];
 
 const zoomInAnimation = {

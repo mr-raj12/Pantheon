@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { adminAuth } from "@/lib/adminAuth"
+import { checkAdminAccess } from "@/lib/adminAuth"
 
 // In-memory storage for last update time (in production, use Redis or database)
 let lastUpdateTime = new Date().toISOString()
@@ -21,13 +21,8 @@ export async function GET() {
 export async function POST(request) {
   try {
     // Check admin access
-    const authResult = await adminAuth(request)
-    if (authResult.error) {
-      return NextResponse.json(
-        { error: authResult.error },
-        { status: authResult.status }
-      )
-    }
+    const accessCheck = await checkAdminAccess();
+    if (accessCheck) return accessCheck;
 
     // Update the last update time
     lastUpdateTime = new Date().toISOString()
