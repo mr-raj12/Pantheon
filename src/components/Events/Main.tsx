@@ -319,6 +319,26 @@ export default function EventsPage() {
             <p className="text-[#F6F1E2]/80 text-lg font-['Blinker'] tracking-wide">
               Explore cutting-edge competitions & showcases
             </p>
+            <motion.div
+              className="relative backdrop-blur-xl border border-[#FFD587]/20 rounded-xl px-6 py-3 mt-4 max-w-md mx-auto"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              style={{
+              boxShadow: '0 0 20px rgba(255,213,133,0.1)',
+              background: 'linear-gradient(135deg, rgba(255,77,82,0.1) 0%, rgba(157,47,106,0.1) 100%)',
+              }}
+            >
+              {/* Corner Decorations */}
+              <div className="absolute top-2 left-2 w-4 h-4 border-l border-t border-red-500/60" />
+              <div className="absolute top-2 right-2 w-4 h-4 border-r border-t border-red-500/60" />
+              <div className="absolute bottom-2 left-2 w-4 h-4 border-l border-b border-red-500/60" />
+              <div className="absolute bottom-2 right-2 w-4 h-4 border-r border-b border-red-500/60" />
+              
+              <p className="text-red-500 text-base font-['Blinker'] tracking-wide">
+              Note: Day scholars are not allowed to attend night events.
+              </p>
+            </motion.div>
           </motion.div>
 
           {/* Tab Navigation */}
